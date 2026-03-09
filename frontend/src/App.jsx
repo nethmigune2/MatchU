@@ -1,0 +1,46 @@
+import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
+import { AuthProvider, useAuth } from './context/AuthContext';
+import { SocketProvider } from './context/SocketContext';
+import Navbar from './components/layout/Navbar';
+import LoginPage from './pages/LoginPage';
+import RegisterPage from './pages/RegisterPage';
+import DashboardPage from './pages/DashboardPage';
+import EventsPage from './pages/EventsPage';
+import EventDetailPage from './pages/EventDetailPage';
+import CreateEventPage from './pages/CreateEventPage';
+import BuddyRequestsPage from './pages/BuddyRequestsPage';
+
+// Protect routes that require login
+const PrivateRoute = ({ children }) => {
+  const { user } = useAuth();
+  return user ? children : <Navigate to="/login" replace />;
+};
+
+function AppLayout() {
+  const { user } = useAuth();
+  return (
+    <SocketProvider>
+      <Navbar />
+      <Routes>
+        <Route path="/login" element={user ? <Navigate to="/dashboard" /> : <LoginPage />} />
+        <Route path="/register" element={user ? <Navigate to="/dashboard" /> : <RegisterPage />} />
+        <Route path="/dashboard" element={<PrivateRoute><DashboardPage /></PrivateRoute>} />
+        <Route path="/events" element={<PrivateRoute><EventsPage /></PrivateRoute>} />
+        <Route path="/events/create" element={<PrivateRoute><CreateEventPage /></PrivateRoute>} />
+        <Route path="/events/:id" element={<PrivateRoute><EventDetailPage /></PrivateRoute>} />
+        <Route path="/buddy-requests" element={<PrivateRoute><BuddyRequestsPage /></PrivateRoute>} />
+        <Route path="*" element={<Navigate to="/dashboard" />} />
+      </Routes>
+    </SocketProvider>
+  );
+}
+
+export default function App() {
+  return (
+    <BrowserRouter>
+      <AuthProvider>
+        <AppLayout />
+      </AuthProvider>
+    </BrowserRouter>
+  );
+}
