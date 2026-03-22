@@ -52,7 +52,11 @@ io.on('connection', (socket) => {
 
 // MongoDB connection
 mongoose
-  .connect(process.env.MONGO_URI)
+  .connect(process.env.MONGO_URI, {
+    serverSelectionTimeoutMS: 5000,
+    socketTimeoutMS: 45000,
+    family: 4
+  })
   .then(() => {
     console.log('✅ MongoDB connected');
     server.listen(process.env.PORT || 5000, () => {
