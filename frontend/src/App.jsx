@@ -9,8 +9,8 @@ import EventsPage from './pages/EventsPage';
 import EventDetailPage from './pages/EventDetailPage';
 import CreateEventPage from './pages/CreateEventPage';
 import BuddyRequestsPage from './pages/BuddyRequestsPage';
+import ProfilePage from './pages/ProfilePage';
 
-// Protect routes that require login
 const PrivateRoute = ({ children }) => {
   const { user } = useAuth();
   return user ? children : <Navigate to="/login" replace />;
@@ -29,6 +29,7 @@ function AppLayout() {
         <Route path="/events/create" element={<PrivateRoute><CreateEventPage /></PrivateRoute>} />
         <Route path="/events/:id" element={<PrivateRoute><EventDetailPage /></PrivateRoute>} />
         <Route path="/buddy-requests" element={<PrivateRoute><BuddyRequestsPage /></PrivateRoute>} />
+        <Route path="/profile" element={<PrivateRoute><ProfilePage /></PrivateRoute>} />
         <Route path="*" element={<Navigate to="/dashboard" />} />
       </Routes>
     </SocketProvider>
@@ -44,3 +45,4 @@ export default function App() {
     </BrowserRouter>
   );
 }
+
