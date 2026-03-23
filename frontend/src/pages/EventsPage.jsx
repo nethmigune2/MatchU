@@ -23,13 +23,13 @@ export default function EventsPage() {
 
   return (
     <div className="page fade-in">
-      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '1.5rem', flexWrap: 'wrap', gap: '1rem' }}>
-        <h1 style={{ fontSize: '1.8rem', fontWeight: 800 }}>Campus Events</h1>
+      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '1.25rem', flexWrap: 'wrap', gap: '1rem' }}>
+        <h1 style={{ fontSize: '2rem', fontWeight: 800 }}>Campus Events</h1>
         <Link to="/events/create" className="btn btn-primary">+ Create Event</Link>
       </div>
 
       {/* Filter tabs */}
-      <div style={{ display: 'flex', gap: '0.5rem', flexWrap: 'wrap', marginBottom: '1.5rem' }}>
+      <div style={{ display: 'flex', gap: '0.5rem', flexWrap: 'wrap', marginBottom: '1.25rem' }}>
         {categories.map((cat) => (
           <button key={cat} onClick={() => setFilter(cat)}
             className={filter === cat ? 'btn btn-primary btn-sm' : 'btn btn-outline btn-sm'}
@@ -46,7 +46,7 @@ export default function EventsPage() {
           <p style={{ color: 'var(--text-muted)' }}>No events found.</p>
         </div>
       ) : (
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(300px, 1fr))', gap: '1.25rem' }}>
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(300px, 1fr))', gap: '1rem' }}>
           {filtered.map((event) => {
             const isJoined = event.participants?.some(p => p._id === user?._id);
             const isPast = new Date(event.date) < new Date();
