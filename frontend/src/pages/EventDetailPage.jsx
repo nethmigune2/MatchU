@@ -85,11 +85,11 @@ export default function EventDetailPage() {
   return (
     <div className="page fade-in">
       {/* Back */}
-      <button onClick={() => navigate('/events')} className="btn btn-outline btn-sm" style={{ marginBottom: '1.5rem' }}>
+      <button onClick={() => navigate('/events')} className="btn btn-outline btn-sm" style={{ marginBottom: '1.25rem' }}>
         ← Back to Events
       </button>
 
-      <div style={{ display: 'grid', gridTemplateColumns: '1fr 340px', gap: '1.5rem', alignItems: 'start' }}>
+      <div style={{ display: 'grid', gridTemplateColumns: '1fr 320px', gap: '1.25rem', alignItems: 'start' }}>
         {/* Left: Event details */}
         <div>
           <div className="card" style={{ marginBottom: '1.5rem' }}>

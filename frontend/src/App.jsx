@@ -8,6 +8,8 @@ import DashboardPage from './pages/DashboardPage';
 import EventsPage from './pages/EventsPage';
 import EventDetailPage from './pages/EventDetailPage';
 import CreateEventPage from './pages/CreateEventPage';
+import EditEventPage from './pages/EditEventPage';
+import MyEventsPage from './pages/MyEventsPage';
 import BuddyRequestsPage from './pages/BuddyRequestsPage';
 import ProfilePage from './pages/ProfilePage';
 
@@ -27,6 +29,8 @@ function AppLayout() {
         <Route path="/dashboard" element={<PrivateRoute><DashboardPage /></PrivateRoute>} />
         <Route path="/events" element={<PrivateRoute><EventsPage /></PrivateRoute>} />
         <Route path="/events/create" element={<PrivateRoute><CreateEventPage /></PrivateRoute>} />
+        <Route path="/events/my-events" element={<PrivateRoute><MyEventsPage /></PrivateRoute>} />
+        <Route path="/events/:id/edit" element={<PrivateRoute><EditEventPage /></PrivateRoute>} />
         <Route path="/events/:id" element={<PrivateRoute><EventDetailPage /></PrivateRoute>} />
         <Route path="/buddy-requests" element={<PrivateRoute><BuddyRequestsPage /></PrivateRoute>} />
         <Route path="/profile" element={<PrivateRoute><ProfilePage /></PrivateRoute>} />

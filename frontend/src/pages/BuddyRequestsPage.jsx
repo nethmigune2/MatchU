@@ -49,10 +49,10 @@ export default function BuddyRequestsPage() {
 
   return (
     <div className="page fade-in">
-      <h1 style={{ fontSize: '1.8rem', fontWeight: 800, marginBottom: '1.5rem' }}>Buddy Requests</h1>
+      <h1 style={{ fontSize: '2rem', fontWeight: 800, marginBottom: '1.25rem' }}>Buddy Requests</h1>
 
       {/* Tabs */}
-      <div style={{ display: 'flex', gap: '0.5rem', marginBottom: '1.5rem', borderBottom: '1px solid var(--border)', paddingBottom: '0' }}>
+      <div style={{ display: 'flex', gap: '0.5rem', marginBottom: '1.25rem', borderBottom: '1px solid var(--border)', paddingBottom: '0' }}>
         {[{ key: 'received', label: `Received (${received.filter(r => r.status === 'pending').length})` },
           { key: 'sent', label: `Sent (${sent.length})` }].map(({ key, label }) => (
           <button key={key} onClick={() => setTab(key)}
