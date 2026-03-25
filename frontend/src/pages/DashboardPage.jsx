@@ -151,7 +151,7 @@ export default function DashboardPage() {
                       <div style={{ flex: 1, minWidth: 0 }}>
                         <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem', marginBottom: '0.3rem', flexWrap: 'wrap' }}>
                           <span style={{ fontSize: '0.95rem', fontWeight: 700, color: '#F8F8FF', letterSpacing: '-0.01em' }}>{event.title}</span>
-                          <span style={{ fontSize: '0.72rem', padding: '0.18rem 0.6rem', borderRadius: 99, background: cat.bg, color: cat.color, border: `1px solid ${cat.border}`, fontWeight: 600, flexShrink: 0 }}>{event.category}</span>
+                          <span style={{ fontSize: '0.72rem', padding: '0.18rem 0.6rem', borderRadius: 99, background: cat.bg, color: cat.color, border: `1px solid ${cat.border}`, fontWeight: 600, flexShrink: 0 }}>{event.category?.charAt(0).toUpperCase() + event.category?.slice(1)}</span>
                         </div>
                         <div style={{ display: 'flex', gap: '1rem', fontSize: '0.8rem', color: 'rgba(248,248,255,0.35)', flexWrap: 'wrap' }}>
                           <span>📅 {new Date(event.date).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })}</span>

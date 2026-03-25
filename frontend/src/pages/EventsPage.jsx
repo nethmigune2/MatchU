@@ -59,7 +59,7 @@ export default function EventsPage() {
                   onMouseEnter={(e) => { e.currentTarget.style.borderColor = 'var(--primary)'; e.currentTarget.style.transform = 'translateY(-2px)'; }}
                   onMouseLeave={(e) => { e.currentTarget.style.borderColor = 'var(--border)'; e.currentTarget.style.transform = 'none'; }}>
                   <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: '1rem' }}>
-                    <span className="badge">{event.category}</span>
+                    <span className="badge">{event.category?.charAt(0).toUpperCase() + event.category?.slice(1)}</span>
                     {isJoined && <span style={{ fontSize: '0.75rem', color: 'var(--success)', fontWeight: 600 }}>✓ Joined</span>}
                     {isPast && <span style={{ fontSize: '0.75rem', color: 'var(--text-muted)' }}>Past</span>}
                   </div>
