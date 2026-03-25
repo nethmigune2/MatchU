@@ -1,6 +1,7 @@
 import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
 import { AuthProvider, useAuth } from './context/AuthContext';
 import { SocketProvider } from './context/SocketContext';
+import { ToastProvider } from './context/ToastContext';
 import Navbar from './components/layout/Navbar';
 import LoginPage from './pages/LoginPage';
 import RegisterPage from './pages/RegisterPage';
@@ -22,20 +23,22 @@ function AppLayout() {
   const { user } = useAuth();
   return (
     <SocketProvider>
-      <Navbar />
-      <Routes>
-        <Route path="/login" element={user ? <Navigate to="/dashboard" /> : <LoginPage />} />
-        <Route path="/register" element={user ? <Navigate to="/dashboard" /> : <RegisterPage />} />
-        <Route path="/dashboard" element={<PrivateRoute><DashboardPage /></PrivateRoute>} />
-        <Route path="/events" element={<PrivateRoute><EventsPage /></PrivateRoute>} />
-        <Route path="/events/create" element={<PrivateRoute><CreateEventPage /></PrivateRoute>} />
-        <Route path="/events/my-events" element={<PrivateRoute><MyEventsPage /></PrivateRoute>} />
-        <Route path="/events/:id/edit" element={<PrivateRoute><EditEventPage /></PrivateRoute>} />
-        <Route path="/events/:id" element={<PrivateRoute><EventDetailPage /></PrivateRoute>} />
-        <Route path="/buddy-requests" element={<PrivateRoute><BuddyRequestsPage /></PrivateRoute>} />
-        <Route path="/profile" element={<PrivateRoute><ProfilePage /></PrivateRoute>} />
-        <Route path="*" element={<Navigate to="/dashboard" />} />
-      </Routes>
+      <ToastProvider>
+        <Navbar />
+        <Routes>
+          <Route path="/login" element={user ? <Navigate to="/dashboard" /> : <LoginPage />} />
+          <Route path="/register" element={user ? <Navigate to="/dashboard" /> : <RegisterPage />} />
+          <Route path="/dashboard" element={<PrivateRoute><DashboardPage /></PrivateRoute>} />
+          <Route path="/events" element={<PrivateRoute><EventsPage /></PrivateRoute>} />
+          <Route path="/events/create" element={<PrivateRoute><CreateEventPage /></PrivateRoute>} />
+          <Route path="/events/my-events" element={<PrivateRoute><MyEventsPage /></PrivateRoute>} />
+          <Route path="/events/:id/edit" element={<PrivateRoute><EditEventPage /></PrivateRoute>} />
+          <Route path="/events/:id" element={<PrivateRoute><EventDetailPage /></PrivateRoute>} />
+          <Route path="/buddy-requests" element={<PrivateRoute><BuddyRequestsPage /></PrivateRoute>} />
+          <Route path="/profile" element={<PrivateRoute><ProfilePage /></PrivateRoute>} />
+          <Route path="*" element={<Navigate to="/dashboard" />} />
+        </Routes>
+      </ToastProvider>
     </SocketProvider>
   );
 }
