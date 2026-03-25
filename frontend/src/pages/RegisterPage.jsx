@@ -15,42 +15,129 @@ const INTERESTS = [
 
 const steps = ['Account', 'Profile', 'Interests'];
 
+// Validation helper functions
+const validators = {
+  name: (value) => {
+    if (!value.trim()) return { valid: false, message: 'Full name is required' };
+    if (value.trim().length < 2) return { valid: false, message: 'Name must be at least 2 characters' };
+    if (value.trim().length > 50) return { valid: false, message: 'Name cannot exceed 50 characters' };
+    if (!/^[a-zA-Z\s]+$/.test(value)) return { valid: false, message: 'Only letters and spaces are allowed' };
+    return { valid: true, message: '' };
+  },
+  email: (value) => {
+    if (!value.trim()) return { valid: false, message: 'Email is required' };
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!emailRegex.test(value)) return { valid: false, message: 'Please enter a valid email address' };
+    return { valid: true, message: '' };
+  },
+  password: (value) => {
+    if (!value) return { valid: false, message: 'Password is required' };
+    if (value.length < 6) return { valid: false, message: 'Password must be at least 6 characters' };
+    return { valid: true, message: '' };
+  },
+  faculty: (value) => {
+    if (!value) return { valid: false, message: 'Please select your faculty' };
+    return { valid: true, message: '' };
+  },
+  year: (value) => {
+    if (!value) return { valid: false, message: 'Please select your year' };
+    return { valid: true, message: '' };
+  },
+  interests: (value) => {
+    if (value.length === 0) return { valid: false, message: 'Select at least one interest' };
+    if (value.length > 5) return { valid: false, message: 'Maximum 5 interests allowed' };
+    return { valid: true, message: '' };
+  },
+};
+
+const getPasswordStrength = (password) => {
+  if (!password) return { level: 'weak', label: 'Weak', color: '#EF4444' };
+  if (password.length < 6) return { level: 'weak', label: 'Weak', color: '#EF4444' };
+  if (password.length < 10) return { level: 'medium', label: 'Medium', color: '#F97316' };
+  const hasUpper = /[A-Z]/.test(password);
+  const hasLower = /[a-z]/.test(password);
+  const hasNum = /[0-9]/.test(password);
+  const hasSpecial = /[!@#$%^&*(),.?":{}|<>]/.test(password);
+  const strength = [hasUpper, hasLower, hasNum, hasSpecial].filter(Boolean).length;
+  return strength >= 2 ? { level: 'strong', label: 'Strong', color: '#10B981' } : { level: 'medium', label: 'Medium', color: '#F97316' };
+};
+
 export default function RegisterPage() {
   const [step, setStep] = useState(0);
   const [form, setForm] = useState({
     name: '', email: '', password: '', faculty: '', year: '', interests: [],
   });
+  const [fieldErrors, setFieldErrors] = useState({
+    name: '', email: '', password: '', faculty: '', year: '', interests: '',
+  });
+  const [showPassword, setShowPassword] = useState(false);
   const [error, setError] = useState('');
   const { register, loading } = useAuth();
   const navigate = useNavigate();
 
-  const toggleInterest = (id) => {
-    setForm(prev => ({
+  const validateField = (fieldName, value) => {
+    const validation = validators[fieldName](value);
+    setFieldErrors(prev => ({
       ...prev,
-      interests: prev.interests.includes(id)
-        ? prev.interests.filter(i => i !== id)
-        : [...prev.interests, id],
+      [fieldName]: validation.message,
     }));
+    return validation.valid;
+  };
+
+  const handleInputChange = (fieldName, value) => {
+    setForm(prev => ({ ...prev, [fieldName]: value }));
+    validateField(fieldName, value);
+  };
+
+  const toggleInterest = (id) => {
+    const newInterests = form.interests.includes(id)
+      ? form.interests.filter(i => i !== id)
+      : form.interests.length < 5 ? [...form.interests, id] : form.interests;
+    
+    setForm(prev => ({ ...prev, interests: newInterests }));
+    
+    if (newInterests.length > 5) {
+      setFieldErrors(prev => ({ ...prev, interests: 'Maximum 5 interests allowed' }));
+    } else if (newInterests.length === 0) {
+      setFieldErrors(prev => ({ ...prev, interests: 'Select at least one interest' }));
+    } else {
+      setFieldErrors(prev => ({ ...prev, interests: '' }));
+    }
+  };
+
+  const isStep0Valid = () => {
+    const nameValid = validators.name(form.name).valid;
+    const emailValid = validators.email(form.email).valid;
+    const passwordValid = validators.password(form.password).valid;
+    return nameValid && emailValid && passwordValid;
+  };
+
+  const isStep1Valid = () => {
+    const facultyValid = validators.faculty(form.faculty).valid;
+    const yearValid = validators.year(form.year).valid;
+    return facultyValid && yearValid;
   };
 
   const nextStep = () => {
     setError('');
     if (step === 0) {
-      if (!form.name.trim() || form.name.trim().length < 2) return setError('Name must be at least 2 characters');
-      if (!form.email.trim()) return setError('Email is required');
-      if (!form.email.includes('@')) return setError('Enter a valid email address');
-      if (form.password.length < 6) return setError('Password must be at least 6 characters');
+      validateField('name', form.name);
+      validateField('email', form.email);
+      validateField('password', form.password);
+      if (!isStep0Valid()) return;
     }
     if (step === 1) {
-      if (!form.faculty) return setError('Please select your faculty');
-      if (!form.year) return setError('Please select your year');
+      validateField('faculty', form.faculty);
+      validateField('year', form.year);
+      if (!isStep1Valid()) return;
     }
     setStep(s => s + 1);
   };
 
   const handleSubmit = async () => {
     setError('');
-    if (form.interests.length === 0) return setError('Select at least one interest for buddy matching');
+    validateField('interests', form.interests);
+    if (form.interests.length === 0) return;
     const result = await register(form);
     if (result.success) navigate('/dashboard');
     else setError(result.message);
@@ -69,12 +156,27 @@ export default function RegisterPage() {
         @keyframes fadeUp { from { opacity:0; transform:translateY(16px); } to { opacity:1; transform:translateY(0); } }
         @keyframes orb-float { 0%,100%{transform:translate(0,0);} 50%{transform:translate(20px,-15px);} }
         .reg-input {
-          width:100%; background:rgba(255,255,255,0.04); border:1px solid rgba(255,255,255,0.08);
+          width:100%; background:rgba(255,255,255,0.04); border:2px solid rgba(255,255,255,0.08);
           border-radius:12px; color:#F8F8FF; padding:0.85rem 1.1rem; font-size:0.95rem;
           transition:all 0.2s; outline:none; font-family:'Plus Jakarta Sans',sans-serif;
         }
-        .reg-input:focus { border-color:#7C3AED; background:rgba(124,58,237,0.08); box-shadow:0 0 0 3px rgba(124,58,237,0.15); }
+        .reg-input:focus { box-shadow:0 0 0 3px rgba(124,58,237,0.15); }
+        .reg-input.valid-input { border-color:#10B981; background:rgba(16,185,129,0.05); }
+        .reg-input.invalid-input { border-color:#EF4444; background:rgba(239,68,68,0.05); }
         .reg-input::placeholder { color:rgba(248,248,255,0.25); }
+        .field-wrapper { display:flex; flex-direction:column; gap:0.4rem; }
+        .field-label { display:flex; align-items:center; justify-content:space-between; font-size:0.83rem; fontWeight:600; color:rgba(248,248,255,0.5); margin-bottom:0.3rem; }
+        .field-status { display:flex; align-items:center; gap:0.4rem; font-size:0.75rem; }
+        .field-status.valid { color:#10B981; }
+        .field-status.invalid { color:#EF4444; }
+        .error-message { font-size:0.78rem; color:#FCA5A5; display:flex; align-items:center; gap:0.4rem; }
+        .valid-message { font-size:0.78rem; color:#86EFAC; display:flex; align-items:center; gap:0.4rem; }
+        .strength-indicator { display:flex; align-items:center; gap:0.6rem; margin-top:0.4rem; }
+        .strength-bar { flex:1; height:4px; background:rgba(255,255,255,0.1); border-radius:2px; overflow:hidden; }
+        .strength-fill { height:100%; border-radius:2px; transition:all 0.3s; }
+        .password-toggle { position:absolute; right:12px; top:50%; transform:translateY(-50%); background:none; border:none; cursor:pointer; color:rgba(248,248,255,0.4); transition:color 0.2s; padding:0.4rem; }
+        .password-toggle:hover { color:rgba(248,248,255,0.7); }
+        .password-wrapper { position:relative; }
         .interest-btn {
           display:flex; flex-direction:column; align-items:center; gap:0.4rem;
           padding:0.85rem 0.5rem; border-radius:14px; border:1px solid rgba(255,255,255,0.07);
@@ -86,6 +188,10 @@ export default function RegisterPage() {
           border-color:rgba(124,58,237,0.6); background:rgba(124,58,237,0.15);
           color:#A78BFA; box-shadow:0 0 16px rgba(124,58,237,0.2);
         }
+        .interest-btn:disabled {
+          opacity:0.5; cursor:not-allowed; border-color:rgba(255,255,255,0.07);
+          background:rgba(255,255,255,0.03);
+        }
         .next-btn {
           width:100%; padding:0.95rem; border-radius:12px; border:none;
           background:linear-gradient(135deg,#7C3AED 0%,#EC4899 100%);
@@ -93,7 +199,7 @@ export default function RegisterPage() {
           transition:all 0.25s; font-family:'Plus Jakarta Sans',sans-serif;
           box-shadow:0 4px 24px rgba(124,58,237,0.4); letter-spacing:-0.01em;
         }
-        .next-btn:hover { transform:translateY(-2px); box-shadow:0 8px 40px rgba(124,58,237,0.55); }
+        .next-btn:hover:not(:disabled) { transform:translateY(-2px); box-shadow:0 8px 40px rgba(124,58,237,0.55); }
         .next-btn:disabled { opacity:0.4; cursor:not-allowed; transform:none; }
       `}</style>
 
@@ -162,39 +268,125 @@ export default function RegisterPage() {
 
           {/* Step 0 — Account */}
           {step === 0 && (
-            <div style={{ display:'flex', flexDirection:'column', gap:'1rem' }}>
+            <div style={{ display:'flex', flexDirection:'column', gap:'1.25rem' }}>
               <div>
                 <h2 style={{ fontSize:'1.4rem', fontWeight:800, letterSpacing:'-0.02em', marginBottom:'0.3rem' }}>Create your account</h2>
                 <p style={{ color:'rgba(248,248,255,0.35)', fontSize:'0.88rem' }}>Join thousands of SLIIT students</p>
               </div>
-              <div>
-                <label style={{ display:'block', marginBottom:'0.5rem', fontSize:'0.83rem', fontWeight:600, color:'rgba(248,248,255,0.5)' }}>Full Name *</label>
-                <input className="reg-input" placeholder="Your full name" value={form.name} onChange={e => setForm({...form, name:e.target.value})} />
-                {form.name.length > 0 && form.name.length < 2 && <p style={{ fontSize:'0.78rem', color:'#FCA5A5', marginTop:'0.3rem' }}>Name must be at least 2 characters</p>}
+
+              {/* Full Name Field */}
+              <div className="field-wrapper">
+                <div className="field-label">
+                  <label>Full Name *</label>
+                  {form.name && validators.name(form.name).valid && <span className="field-status valid">✓ Valid</span>}
+                </div>
+                <input
+                  className={`reg-input ${validators.name(form.name).valid && form.name ? 'valid-input' : fieldErrors.name ? 'invalid-input' : ''}`}
+                  placeholder="Your full name (e.g., John Doe)"
+                  value={form.name}
+                  onChange={e => handleInputChange('name', e.target.value)}
+                />
+                {fieldErrors.name && <div className="error-message">✕ {fieldErrors.name}</div>}
+                {form.name && !fieldErrors.name && validators.name(form.name).valid && (
+                  <div className="valid-message">✓ Name is valid</div>
+                )}
               </div>
-              <div>
-                <label style={{ display:'block', marginBottom:'0.5rem', fontSize:'0.83rem', fontWeight:600, color:'rgba(248,248,255,0.5)' }}>Email *</label>
-                <input className="reg-input" type="email" placeholder="you@sliit.lk" value={form.email} onChange={e => setForm({...form, email:e.target.value})} />
+
+              {/* Email Field */}
+              <div className="field-wrapper">
+                <div className="field-label">
+                  <label>Email *</label>
+                  {form.email && validators.email(form.email).valid && <span className="field-status valid">✓ Valid</span>}
+                </div>
+                <input
+                  className={`reg-input ${validators.email(form.email).valid && form.email ? 'valid-input' : fieldErrors.email ? 'invalid-input' : ''}`}
+                  type="email"
+                  placeholder="you@sliit.lk"
+                  value={form.email}
+                  onChange={e => handleInputChange('email', e.target.value)}
+                />
+                {fieldErrors.email && <div className="error-message">✕ {fieldErrors.email}</div>}
+                {form.email && !fieldErrors.email && validators.email(form.email).valid && (
+                  <div className="valid-message">✓ Email is valid</div>
+                )}
               </div>
-              <div>
-                <label style={{ display:'block', marginBottom:'0.5rem', fontSize:'0.83rem', fontWeight:600, color:'rgba(248,248,255,0.5)' }}>Password * <span style={{ fontWeight:400, color:'rgba(248,248,255,0.25)' }}>(min. 6 characters)</span></label>
-                <input className="reg-input" type="password" placeholder="Create a strong password" value={form.password} onChange={e => setForm({...form, password:e.target.value})} />
-                {form.password.length > 0 && form.password.length < 6 && <p style={{ fontSize:'0.78rem', color:'#FCA5A5', marginTop:'0.3rem' }}>Password must be at least 6 characters</p>}
+
+              {/* Password Field */}
+              <div className="field-wrapper">
+                <div className="field-label">
+                  <label>Password *</label>
+                  {form.password && validators.password(form.password).valid && <span className="field-status valid">✓ {getPasswordStrength(form.password).label}</span>}
+                </div>
+                <div className="password-wrapper">
+                  <input
+                    className={`reg-input ${validators.password(form.password).valid && form.password ? 'valid-input' : fieldErrors.password ? 'invalid-input' : ''}`}
+                    type={showPassword ? 'text' : 'password'}
+                    placeholder="Create a strong password"
+                    value={form.password}
+                    onChange={e => handleInputChange('password', e.target.value)}
+                    style={{ paddingRight: '2.5rem' }}
+                  />
+                  {form.password && (
+                    <button
+                      type="button"
+                      className="password-toggle"
+                      onClick={() => setShowPassword(!showPassword)}
+                      title={showPassword ? 'Hide password' : 'Show password'}
+                    >
+                      {showPassword ? '👁️' : '👁️‍🗨️'}
+                    </button>
+                  )}
+                </div>
+                {fieldErrors.password && <div className="error-message">✕ {fieldErrors.password}</div>}
+                {form.password && (
+                  <div className="strength-indicator">
+                    <span style={{ fontSize:'0.75rem', color:'rgba(248,248,255,0.5)' }}>Strength:</span>
+                    <div className="strength-bar">
+                      <div
+                        className="strength-fill"
+                        style={{
+                          width: getPasswordStrength(form.password).level === 'weak' ? '33%' : getPasswordStrength(form.password).level === 'medium' ? '66%' : '100%',
+                          background: getPasswordStrength(form.password).color,
+                        }}
+                      />
+                    </div>
+                    <span style={{ fontSize:'0.75rem', color: getPasswordStrength(form.password).color, fontWeight:600 }}>
+                      {getPasswordStrength(form.password).label}
+                    </span>
+                  </div>
+                )}
               </div>
-              <button className="next-btn" onClick={nextStep} type="button">Continue →</button>
+
+              <button
+                className="next-btn"
+                onClick={nextStep}
+                disabled={!isStep0Valid()}
+                type="button"
+              >
+                Continue →
+              </button>
             </div>
           )}
 
           {/* Step 1 — Profile */}
           {step === 1 && (
-            <div style={{ display:'flex', flexDirection:'column', gap:'1rem' }}>
+            <div style={{ display:'flex', flexDirection:'column', gap:'1.25rem' }}>
               <div>
                 <h2 style={{ fontSize:'1.4rem', fontWeight:800, letterSpacing:'-0.02em', marginBottom:'0.3rem' }}>Your profile</h2>
                 <p style={{ color:'rgba(248,248,255,0.35)', fontSize:'0.88rem' }}>Help us personalize your experience</p>
               </div>
-              <div>
-                <label style={{ display:'block', marginBottom:'0.5rem', fontSize:'0.83rem', fontWeight:600, color:'rgba(248,248,255,0.5)' }}>Faculty *</label>
-                <select className="reg-input" value={form.faculty} onChange={e => setForm({...form, faculty:e.target.value})}>
+
+              {/* Faculty Field */}
+              <div className="field-wrapper">
+                <div className="field-label">
+                  <label>Faculty *</label>
+                  {form.faculty && validators.faculty(form.faculty).valid && <span className="field-status valid">✓ Selected</span>}
+                </div>
+                <select
+                  className={`reg-input ${validators.faculty(form.faculty).valid && form.faculty ? 'valid-input' : fieldErrors.faculty ? 'invalid-input' : ''}`}
+                  value={form.faculty}
+                  onChange={e => handleInputChange('faculty', e.target.value)}
+                >
                   <option value="">Select your faculty</option>
                   <option>Faculty of Computing</option>
                   <option>Faculty of Engineering</option>
@@ -202,17 +394,43 @@ export default function RegisterPage() {
                   <option>Faculty of Science</option>
                   <option>Faculty of Humanities</option>
                 </select>
+                {fieldErrors.faculty && <div className="error-message">✕ {fieldErrors.faculty}</div>}
               </div>
-              <div>
-                <label style={{ display:'block', marginBottom:'0.5rem', fontSize:'0.83rem', fontWeight:600, color:'rgba(248,248,255,0.5)' }}>Academic Year *</label>
-                <select className="reg-input" value={form.year} onChange={e => setForm({...form, year:e.target.value})}>
+
+              {/* Year Field */}
+              <div className="field-wrapper">
+                <div className="field-label">
+                  <label>Academic Year *</label>
+                  {form.year && validators.year(form.year).valid && <span className="field-status valid">✓ Selected</span>}
+                </div>
+                <select
+                  className={`reg-input ${validators.year(form.year).valid && form.year ? 'valid-input' : fieldErrors.year ? 'invalid-input' : ''}`}
+                  value={form.year}
+                  onChange={e => handleInputChange('year', e.target.value)}
+                >
                   <option value="">Select your year</option>
                   {[1,2,3,4,5].map(y => <option key={y} value={y}>Year {y}</option>)}
                 </select>
+                {fieldErrors.year && <div className="error-message">✕ {fieldErrors.year}</div>}
               </div>
+
               <div style={{ display:'flex', gap:'0.75rem' }}>
-                <button type="button" onClick={() => setStep(0)} style={{ flex:1, padding:'0.9rem', borderRadius:12, border:'1px solid rgba(255,255,255,0.08)', background:'rgba(255,255,255,0.03)', color:'rgba(248,248,255,0.5)', cursor:'pointer', fontFamily:'Plus Jakarta Sans,sans-serif', fontSize:'0.95rem', fontWeight:600 }}>← Back</button>
-                <button className="next-btn" style={{ flex:2 }} onClick={nextStep} type="button">Continue →</button>
+                <button
+                  type="button"
+                  onClick={() => setStep(0)}
+                  style={{ flex:1, padding:'0.9rem', borderRadius:12, border:'1px solid rgba(255,255,255,0.08)', background:'rgba(255,255,255,0.03)', color:'rgba(248,248,255,0.5)', cursor:'pointer', fontFamily:'Plus Jakarta Sans,sans-serif', fontSize:'0.95rem', fontWeight:600 }}
+                >
+                  ← Back
+                </button>
+                <button
+                  className="next-btn"
+                  style={{ flex:2 }}
+                  onClick={nextStep}
+                  disabled={!isStep1Valid()}
+                  type="button"
+                >
+                  Continue →
+                </button>
               </div>
             </div>
           )}
@@ -224,31 +442,58 @@ export default function RegisterPage() {
                 <h2 style={{ fontSize:'1.4rem', fontWeight:800, letterSpacing:'-0.02em', marginBottom:'0.3rem' }}>Your interests</h2>
                 <p style={{ color:'rgba(248,248,255,0.35)', fontSize:'0.88rem' }}>We'll match you with compatible buddies</p>
               </div>
-              <div style={{ display:'grid', gridTemplateColumns:'repeat(4, 1fr)', gap:'0.6rem' }}>
-                {INTERESTS.map(({ id, label, emoji }) => (
-                  <button
-                    key={id}
-                    type="button"
-                    className={`interest-btn ${form.interests.includes(id) ? 'selected' : ''}`}
-                    onClick={() => toggleInterest(id)}
-                  >
-                    <span style={{ fontSize:'1.4rem' }}>{emoji}</span>
-                    <span>{label}</span>
-                  </button>
-                ))}
-              </div>
-              {form.interests.length > 0 && (
-                <div style={{ display:'flex', alignItems:'center', gap:'0.5rem' }}>
-                  <div style={{ width:6, height:6, borderRadius:'50%', background:'#10B981' }} />
-                  <span style={{ fontSize:'0.8rem', color:'#10B981', fontWeight:600 }}>{form.interests.length} interest{form.interests.length > 1 ? 's' : ''} selected</span>
+
+              <div className="field-wrapper">
+                <div className="field-label">
+                  <label>Select Interests *</label>
+                  <span style={{ color: form.interests.length > 0 ? '#A78BFA' : 'rgba(248,248,255,0.5)' }}>
+                    {form.interests.length}/5 selected
+                  </span>
                 </div>
-              )}
-              {form.interests.length === 0 && (
-                <p style={{ fontSize:'0.8rem', color:'rgba(248,248,255,0.25)' }}>Select at least one to continue</p>
-              )}
+
+                {fieldErrors.interests && (
+                  <div className="error-message">✕ {fieldErrors.interests}</div>
+                )}
+
+                <div style={{ display:'grid', gridTemplateColumns:'repeat(4, 1fr)', gap:'0.6rem' }}>
+                  {INTERESTS.map(({ id, label, emoji }) => (
+                    <button
+                      key={id}
+                      type="button"
+                      className={`interest-btn ${form.interests.includes(id) ? 'selected' : ''}`}
+                      onClick={() => toggleInterest(id)}
+                      disabled={!form.interests.includes(id) && form.interests.length >= 5}
+                      title={!form.interests.includes(id) && form.interests.length >= 5 ? 'Maximum 5 interests allowed' : ''}
+                    >
+                      <span style={{ fontSize:'1.4rem' }}>{emoji}</span>
+                      <span>{label}</span>
+                    </button>
+                  ))}
+                </div>
+
+                {form.interests.length > 0 && (
+                  <div style={{ display:'flex', alignItems:'center', gap:'0.5rem' }}>
+                    <div style={{ width:6, height:6, borderRadius:'50%', background:'#10B981' }} />
+                    <span style={{ fontSize:'0.8rem', color:'#10B981', fontWeight:600 }}>✓ {form.interests.length} interest{form.interests.length > 1 ? 's' : ''} selected</span>
+                  </div>
+                )}
+              </div>
+
               <div style={{ display:'flex', gap:'0.75rem' }}>
-                <button type="button" onClick={() => setStep(1)} style={{ flex:1, padding:'0.9rem', borderRadius:12, border:'1px solid rgba(255,255,255,0.08)', background:'rgba(255,255,255,0.03)', color:'rgba(248,248,255,0.5)', cursor:'pointer', fontFamily:'Plus Jakarta Sans,sans-serif', fontSize:'0.95rem', fontWeight:600 }}>← Back</button>
-                <button className="next-btn" style={{ flex:2 }} onClick={handleSubmit} disabled={loading || form.interests.length === 0} type="button">
+                <button
+                  type="button"
+                  onClick={() => setStep(1)}
+                  style={{ flex:1, padding:'0.9rem', borderRadius:12, border:'1px solid rgba(255,255,255,0.08)', background:'rgba(255,255,255,0.03)', color:'rgba(248,248,255,0.5)', cursor:'pointer', fontFamily:'Plus Jakarta Sans,sans-serif', fontSize:'0.95rem', fontWeight:600 }}
+                >
+                  ← Back
+                </button>
+                <button
+                  className="next-btn"
+                  style={{ flex:2 }}
+                  onClick={handleSubmit}
+                  disabled={loading || form.interests.length === 0}
+                  type="button"
+                >
                   {loading ? 'Creating account...' : 'Join MatchU 🎉'}
                 </button>
               </div>
