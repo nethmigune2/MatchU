@@ -2,6 +2,14 @@ import { Link, useNavigate, useLocation } from 'react-router-dom';
 import { useAuth } from '../../context/AuthContext';
 import { useSocket } from '../../context/SocketContext';
 import { useState } from 'react';
+import {
+  LayoutDashboard,
+  CalendarDays,
+  BookMarked,
+  Users,
+  Bell,
+  LogOut,
+} from 'lucide-react';
 
 export default function Navbar() {
   const { user, logout } = useAuth();
@@ -14,10 +22,10 @@ export default function Navbar() {
   const isActive = (path) => location.pathname === path || location.pathname.startsWith(path + '/');
 
   const navLinks = [
-    { path: '/dashboard', label: 'Dashboard' },
-    { path: '/events', label: 'Events' },
-    { path: '/events/my-events', label: 'My Events' },
-    { path: '/buddy-requests', label: 'Buddy Requests' },
+    { path: '/dashboard',          label: 'Dashboard',      Icon: LayoutDashboard },
+    { path: '/events',             label: 'Events',         Icon: CalendarDays    },
+    { path: '/events/my-events',   label: 'My Events',      Icon: BookMarked      },
+    { path: '/buddy-requests',     label: 'Buddy Requests', Icon: Users           },
   ];
 
   return (
@@ -32,6 +40,9 @@ export default function Navbar() {
           transition: all 0.2s;
           white-space: nowrap;
           letter-spacing: -0.01em;
+          display: flex;
+          align-items: center;
+          gap: 0.4rem;
         }
         .nav-link-item:hover {
           color: rgba(248,248,255,0.8);
@@ -42,6 +53,7 @@ export default function Navbar() {
           background: rgba(124,58,237,0.15);
           font-weight: 600;
         }
+        .nav-link-item.active svg { color: #A78BFA; }
         .notif-panel {
           position: absolute;
           right: 0;
@@ -76,11 +88,12 @@ export default function Navbar() {
           border: 1px solid rgba(255,255,255,0.07);
           display: flex; align-items: center; justify-content: center;
           cursor: pointer; transition: all 0.2s;
-          font-size: 1rem;
+          color: rgba(248,248,255,0.5);
         }
         .bell-btn:hover {
           background: rgba(124,58,237,0.1);
           border-color: rgba(124,58,237,0.3);
+          color: #A78BFA;
         }
         .avatar-btn {
           width: 36px; height: 36px; border-radius: 10px;
@@ -106,11 +119,21 @@ export default function Navbar() {
           cursor: pointer;
           transition: all 0.2s;
           font-family: 'Plus Jakarta Sans', sans-serif;
+          display: flex; align-items: center; gap: 0.4rem;
         }
         .logout-btn:hover {
           background: rgba(239,68,68,0.08);
           border-color: rgba(239,68,68,0.2);
           color: #FCA5A5;
+        }
+        /* Logo icon mark */
+        .logo-mark {
+          width: 30px; height: 30px;
+          background: linear-gradient(135deg, #7C3AED, #EC4899);
+          border-radius: 8px;
+          display: flex; align-items: center; justify-content: center;
+          box-shadow: 0 4px 12px rgba(124,58,237,0.4);
+          flex-shrink: 0;
         }
       `}</style>
 
@@ -129,8 +152,15 @@ export default function Navbar() {
         <div style={{ maxWidth:1140, margin:'0 auto', display:'flex', alignItems:'center', height:60, gap:'1rem' }}>
 
           {/* Logo */}
-          <Link to="/dashboard" style={{ marginRight:'0.5rem', flexShrink:0 }}>
-            <span style={{ fontSize:'1.4rem', fontWeight:800, letterSpacing:'-0.03em', color:'#F8F8FF' }}>
+          <Link to="/dashboard" style={{ marginRight:'0.5rem', flexShrink:0, display:'flex', alignItems:'center', gap:'0.55rem' }}>
+            <div className="logo-mark">
+              {/* Link / connection SVG icon */}
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+                <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/>
+                <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>
+              </svg>
+            </div>
+            <span style={{ fontSize:'1.3rem', fontWeight:800, letterSpacing:'-0.03em', color:'#F8F8FF' }}>
               Match<span style={{ background:'linear-gradient(135deg,#A78BFA,#EC4899)', WebkitBackgroundClip:'text', WebkitTextFillColor:'transparent' }}>U</span>
             </span>
           </Link>
@@ -138,9 +168,10 @@ export default function Navbar() {
           {/* Nav links */}
           {user && (
             <div style={{ display:'flex', alignItems:'center', gap:'0.25rem', flex:1 }}>
-              {navLinks.map(({ path, label }) => (
+              {navLinks.map(({ path, label, Icon }) => (
                 <Link key={path} to={path}>
                   <div className={`nav-link-item ${isActive(path) ? 'active' : ''}`}>
+                    <Icon size={14} strokeWidth={2} />
                     {label}
                   </div>
                 </Link>
@@ -157,7 +188,7 @@ export default function Navbar() {
                   className="bell-btn"
                   onClick={() => { setShowNotifs(!showNotifs); if (!showNotifs) markAllRead(); }}
                 >
-                  🔔
+                  <Bell size={16} strokeWidth={2} />
                   {unreadCount > 0 && (
                     <span style={{
                       position:'absolute', top:-5, right:-5,
@@ -180,7 +211,9 @@ export default function Navbar() {
                     </div>
                     {notifications.length === 0 ? (
                       <div style={{ padding:'2rem', textAlign:'center' }}>
-                        <div style={{ fontSize:'1.8rem', marginBottom:'0.5rem' }}>🔔</div>
+                        <div style={{ display:'flex', justifyContent:'center', marginBottom:'0.75rem', opacity:0.3 }}>
+                          <Bell size={32} strokeWidth={1.5} />
+                        </div>
                         <p style={{ color:'rgba(248,248,255,0.3)', fontSize:'0.88rem' }}>No notifications yet</p>
                       </div>
                     ) : (
@@ -209,7 +242,10 @@ export default function Navbar() {
                 </button>
               </Link>
 
-              <button className="logout-btn" onClick={handleLogout}>Sign out</button>
+              <button className="logout-btn" onClick={handleLogout}>
+                <LogOut size={13} strokeWidth={2} />
+                Sign out
+              </button>
             </div>
           )}
         </div>

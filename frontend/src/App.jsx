@@ -5,6 +5,8 @@ import { ToastProvider } from './context/ToastContext';
 import Navbar from './components/layout/Navbar';
 import LoginPage from './pages/LoginPage';
 import RegisterPage from './pages/RegisterPage';
+import VerifyEmailPage from './pages/VerifyEmailPage';
+import ForgotPasswordPage from './pages/ForgotPasswordPage';
 import DashboardPage from './pages/DashboardPage';
 import EventsPage from './pages/EventsPage';
 import EventDetailPage from './pages/EventDetailPage';
@@ -26,8 +28,13 @@ function AppLayout() {
       <ToastProvider>
         <Navbar />
         <Routes>
+          {/* Public routes */}
           <Route path="/login" element={user ? <Navigate to="/dashboard" /> : <LoginPage />} />
           <Route path="/register" element={user ? <Navigate to="/dashboard" /> : <RegisterPage />} />
+          <Route path="/verify-email" element={<VerifyEmailPage />} />
+          <Route path="/forgot-password" element={<ForgotPasswordPage />} />
+
+          {/* Private routes */}
           <Route path="/dashboard" element={<PrivateRoute><DashboardPage /></PrivateRoute>} />
           <Route path="/events" element={<PrivateRoute><EventsPage /></PrivateRoute>} />
           <Route path="/events/create" element={<PrivateRoute><CreateEventPage /></PrivateRoute>} />
@@ -52,4 +59,5 @@ export default function App() {
     </BrowserRouter>
   );
 }
+
 
