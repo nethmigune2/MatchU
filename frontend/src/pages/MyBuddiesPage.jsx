@@ -15,6 +15,29 @@ export default function MyBuddiesPage() {
       .finally(() => setLoading(false));
   }, []);
 
+  const getMatchPct = (buddy) => {
+    const myInterests = user?.interests || [];
+    const theirInterests = buddy?.interests || [];
+    if (!myInterests.length || !theirInterests.length) return 0;
+    const shared = theirInterests.filter(i => myInterests.includes(i));
+    return Math.round((shared.length / Math.max(myInterests.length, theirInterests.length)) * 100);
+  };
+
+  const getSharedInterests = (buddy) => {
+    const myInterests = user?.interests || [];
+    return (buddy?.interests || []).filter(i => myInterests.includes(i));
+  };
+
+  const getMatchStyle = (pct) => {
+    if (pct >= 70) return { color: '#10B981', bg: 'rgba(16,185,129,0.12)', border: 'rgba(16,185,129,0.25)', barColor: 'linear-gradient(90deg,#10B981,#059669)', topBar: '#10B981' };
+    if (pct >= 40) return { color: '#06B6D4', bg: 'rgba(6,182,212,0.12)', border: 'rgba(6,182,212,0.25)', barColor: 'linear-gradient(90deg,#06B6D4,#0891B2)', topBar: '#06B6D4' };
+    return { color: '#A78BFA', bg: 'rgba(124,58,237,0.12)', border: 'rgba(124,58,237,0.25)', barColor: 'linear-gradient(90deg,#7C3AED,#6D28D9)', topBar: '#7C3AED' };
+  };
+
+  const avgMatch = buddies.length > 0
+    ? Math.round(buddies.reduce((sum, { buddy }) => sum + getMatchPct(buddy), 0) / buddies.length)
+    : 0;
+
   const categoryColors = {
     sports: '#10B981', music: '#EC4899', tech: '#06B6D4',
     art: '#F59E0B', gaming: '#A78BFA', photography: '#F87171',
@@ -26,124 +49,143 @@ export default function MyBuddiesPage() {
       <style>{`
         @keyframes fadeUp{from{opacity:0;transform:translateY(12px);}to{opacity:1;transform:translateY(0);}}
         @keyframes pulse{0%,100%{opacity:1;}50%{opacity:0.5;}}
-        .buddy-card{background:rgba(255,255,255,0.02);border:1px solid rgba(255,255,255,0.07);border-radius:20px;padding:1.5rem;transition:all 0.25s;animation:fadeUp 0.4s ease both;}
-        .buddy-card:hover{border-color:rgba(124,58,237,0.25);transform:translateY(-3px);box-shadow:0 8px 30px rgba(0,0,0,0.3);}
-        .chat-btn{display:flex;align-items:center;gap:0.5rem;padding:0.65rem 1.25rem;border-radius:10px;border:none;background:linear-gradient(135deg,#7C3AED,#EC4899);color:#fff;font-size:0.88rem;font-weight:700;cursor:pointer;transition:all 0.2s;font-family:inherit;box-shadow:0 4px 12px rgba(124,58,237,0.3);}
+        .buddy-card{background:rgba(255,255,255,0.02);border:1px solid rgba(255,255,255,0.07);border-radius:22px;overflow:hidden;transition:all 0.25s;animation:fadeUp 0.4s ease both;}
+        .buddy-card:hover{border-color:rgba(124,58,237,0.3);transform:translateY(-4px);box-shadow:0 12px 40px rgba(0,0,0,0.4);}
+        .chat-btn{display:flex;align-items:center;justify-content:center;gap:0.5rem;padding:0.7rem;border-radius:10px;border:none;background:linear-gradient(135deg,#7C3AED,#EC4899);color:#fff;font-size:0.88rem;font-weight:700;cursor:pointer;transition:all 0.2s;font-family:inherit;box-shadow:0 4px 12px rgba(124,58,237,0.3);flex:1;}
         .chat-btn:hover{transform:translateY(-1px);box-shadow:0 6px 20px rgba(124,58,237,0.45);}
-        .view-event-btn{display:flex;align-items:center;gap:0.5rem;padding:0.65rem 1.25rem;border-radius:10px;border:1px solid rgba(255,255,255,0.1);background:rgba(255,255,255,0.04);color:rgba(248,248,255,0.6);font-size:0.88rem;font-weight:600;cursor:pointer;transition:all 0.2s;font-family:inherit;text-decoration:none;}
-        .view-event-btn:hover{background:rgba(255,255,255,0.08);color:#F8F8FF;}
+        .event-btn{display:flex;align-items:center;justify-content:center;gap:0.4rem;padding:0.7rem;border-radius:10px;border:1px solid rgba(255,255,255,0.1);background:rgba(255,255,255,0.04);color:rgba(248,248,255,0.6);font-size:0.88rem;font-weight:600;cursor:pointer;transition:all 0.2s;font-family:inherit;text-decoration:none;}
+        .event-btn:hover{background:rgba(255,255,255,0.08);color:#F8F8FF;}
       `}</style>
 
       {/* Header */}
       <div style={{ marginBottom: '2rem' }}>
-        <h1 style={{ fontSize: '1.8rem', fontWeight: 800, letterSpacing: '-0.03em', marginBottom: '0.3rem' }}>
-          My Buddies
-        </h1>
-        <p style={{ color: 'rgba(248,248,255,0.4)', fontSize: '0.9rem' }}>
-          Students you've connected with at campus events
-        </p>
+        <h1 style={{ fontSize: '1.8rem', fontWeight: 800, letterSpacing: '-0.03em', marginBottom: '0.3rem' }}>My Buddies</h1>
+        <p style={{ color: 'rgba(248,248,255,0.4)', fontSize: '0.9rem' }}>Students you've connected with at campus events</p>
       </div>
 
       {/* Stats bar */}
-      <div style={{ background: 'rgba(124,58,237,0.06)', border: '1px solid rgba(124,58,237,0.12)', borderRadius: 16, padding: '1rem 1.5rem', marginBottom: '2rem', display: 'flex', alignItems: 'center', gap: '2rem' }}>
-        <div style={{ textAlign: 'center' }}>
-          <div style={{ fontSize: '1.6rem', fontWeight: 800, color: '#A78BFA', letterSpacing: '-0.02em' }}>{buddies.length}</div>
-          <div style={{ fontSize: '0.78rem', color: 'rgba(248,248,255,0.35)', fontWeight: 500 }}>Total Buddies</div>
-        </div>
-        <div style={{ width: 1, height: 40, background: 'rgba(255,255,255,0.08)' }} />
-        <div style={{ textAlign: 'center' }}>
-          <div style={{ fontSize: '1.6rem', fontWeight: 800, color: '#EC4899', letterSpacing: '-0.02em' }}>
-            {new Set(buddies.map(b => b.event?._id)).size}
+      <div style={{ background: 'rgba(124,58,237,0.06)', border: '1px solid rgba(124,58,237,0.12)', borderRadius: 18, padding: '1rem 1.5rem', marginBottom: '2rem', display: 'flex', alignItems: 'center', gap: '2rem', flexWrap: 'wrap' }}>
+        {[
+          { label: 'Total Buddies', value: buddies.length, color: '#A78BFA' },
+          { label: 'Events Together', value: new Set(buddies.map(b => b.event?._id)).size, color: '#EC4899' },
+          { label: 'Avg Match Score', value: `${avgMatch}%`, color: '#10B981' },
+        ].map(({ label, value, color }, i) => (
+          <div key={label} style={{ display: 'flex', alignItems: 'center', gap: i > 0 ? '2rem' : 0 }}>
+            {i > 0 && <div style={{ width: 1, height: 40, background: 'rgba(255,255,255,0.08)' }} />}
+            <div>
+              <div style={{ fontSize: '1.6rem', fontWeight: 800, color, letterSpacing: '-0.02em' }}>{value}</div>
+              <div style={{ fontSize: '0.78rem', color: 'rgba(248,248,255,0.35)', fontWeight: 500 }}>{label}</div>
+            </div>
           </div>
-          <div style={{ fontSize: '0.78rem', color: 'rgba(248,248,255,0.35)', fontWeight: 500 }}>Events Together</div>
-        </div>
+        ))}
         <div style={{ marginLeft: 'auto' }}>
-          <Link to="/events">
-            <button className="btn btn-primary btn-sm">Find More Buddies →</button>
-          </Link>
+          <Link to="/events"><button className="btn btn-primary btn-sm">Find More Buddies →</button></Link>
         </div>
       </div>
 
       {loading ? (
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill,minmax(300px,1fr))', gap: '1rem' }}>
-          {[1, 2, 3].map(i => (
-            <div key={i} style={{ height: 180, borderRadius: 20, background: 'rgba(255,255,255,0.02)', border: '1px solid rgba(255,255,255,0.05)', animation: 'pulse 1.5s ease-in-out infinite' }} />
-          ))}
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill,minmax(280px,1fr))', gap: '1.25rem' }}>
+          {[1,2,3].map(i => <div key={i} style={{ height: 280, borderRadius: 22, background: 'rgba(255,255,255,0.02)', border: '1px solid rgba(255,255,255,0.05)', animation: 'pulse 1.5s ease-in-out infinite' }} />)}
         </div>
       ) : buddies.length === 0 ? (
         <div style={{ textAlign: 'center', padding: '4rem 2rem', background: 'rgba(255,255,255,0.02)', border: '1px solid rgba(255,255,255,0.05)', borderRadius: 20 }}>
           <div style={{ fontSize: '3rem', marginBottom: '1rem' }}>🤝</div>
-          <h3 style={{ fontSize: '1.2rem', fontWeight: 700, marginBottom: '0.5rem', color: '#F8F8FF' }}>No buddies yet!</h3>
-          <p style={{ color: 'rgba(248,248,255,0.35)', marginBottom: '1.5rem', fontSize: '0.95rem' }}>
-            Join events and send buddy requests to connect with students who share your interests.
-          </p>
-          <Link to="/events">
-            <button className="btn btn-primary">Browse Events</button>
-          </Link>
+          <h3 style={{ fontSize: '1.2rem', fontWeight: 700, marginBottom: '0.5rem' }}>No buddies yet!</h3>
+          <p style={{ color: 'rgba(248,248,255,0.35)', marginBottom: '1.5rem', fontSize: '0.95rem' }}>Join events and send buddy requests to connect with students.</p>
+          <Link to="/events"><button className="btn btn-primary">Browse Events</button></Link>
         </div>
       ) : (
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill,minmax(320px,1fr))', gap: '1.25rem' }}>
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill,minmax(280px,1fr))', gap: '1.25rem' }}>
           {buddies.map(({ requestId, buddy, event, since }, idx) => {
+            const matchPct = getMatchPct(buddy);
+            const sharedInterests = getSharedInterests(buddy);
+            const ms = getMatchStyle(matchPct);
             const catColor = categoryColors[event?.category] || categoryColors.other;
+
             return (
               <div key={requestId} className="buddy-card" style={{ animationDelay: `${idx * 0.07}s` }}>
-                {/* Event tag */}
-                {event && (
-                  <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', marginBottom: '1rem', padding: '0.5rem 0.75rem', background: `${catColor}15`, border: `1px solid ${catColor}30`, borderRadius: 10 }}>
-                    <div style={{ width: 6, height: 6, borderRadius: '50%', background: catColor, flexShrink: 0 }} />
-                    <span style={{ fontSize: '0.78rem', color: catColor, fontWeight: 600, flex: 1 }}>{event.title}</span>
-                    <span style={{ fontSize: '0.72rem', color: 'rgba(248,248,255,0.3)' }}>
-                      {new Date(event.date).toLocaleDateString('en-US', { month: 'short', day: 'numeric' })}
-                    </span>
-                  </div>
-                )}
+                {/* Top colored bar based on match */}
+                <div style={{ height: 4, background: ms.barColor }} />
 
-                {/* Buddy info */}
-                <div style={{ display: 'flex', alignItems: 'center', gap: '1rem', marginBottom: '1rem' }}>
-                  <div style={{ width: 52, height: 52, borderRadius: 14, background: `hsl(${requestId.charCodeAt(0) * 7 % 360},60%,50%)`, display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '1.2rem', fontWeight: 800, color: '#fff', flexShrink: 0, position: 'relative' }}>
-                    {buddy?.name?.charAt(0).toUpperCase()}
-                    <div style={{ position: 'absolute', bottom: -2, right: -2, width: 14, height: 14, borderRadius: '50%', background: '#10B981', border: '2px solid #080812' }} />
-                  </div>
-                  <div style={{ flex: 1 }}>
-                    <div style={{ fontWeight: 700, fontSize: '1rem', color: '#F8F8FF', marginBottom: '0.2rem' }}>{buddy?.name}</div>
-                    <div style={{ fontSize: '0.78rem', color: 'rgba(248,248,255,0.35)' }}>
-                      {buddy?.faculty || 'SLIIT Student'}
-                      {buddy?.year ? ` · Year ${buddy.year}` : ''}
-                    </div>
-                  </div>
-                  <div style={{ fontSize: '0.72rem', color: 'rgba(248,248,255,0.2)', textAlign: 'right' }}>
-                    Since<br />
-                    {new Date(since).toLocaleDateString('en-US', { month: 'short', day: 'numeric' })}
+                {/* Match score badge */}
+                <div style={{ display: 'flex', justifyContent: 'center', marginTop: '-1px' }}>
+                  <div style={{ background: ms.bg, border: `1px solid ${ms.border}`, borderRadius: '0 0 12px 12px', padding: '0.2rem 1rem', fontSize: '0.82rem', fontWeight: 800, color: ms.color }}>
+                    {matchPct}% match
                   </div>
                 </div>
 
-                {/* Shared interests */}
-                {buddy?.interests?.length > 0 && (
-                  <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.3rem', marginBottom: '1rem' }}>
-                    {buddy.interests.slice(0, 4).map(interest => (
-                      <span key={interest} style={{ fontSize: '0.72rem', padding: '0.2rem 0.6rem', borderRadius: 99, background: 'rgba(124,58,237,0.1)', border: '1px solid rgba(124,58,237,0.2)', color: '#A78BFA', fontWeight: 600, textTransform: 'capitalize' }}>
-                        {interest}
-                      </span>
-                    ))}
-                  </div>
-                )}
-
-                {/* Action buttons */}
-                <div style={{ display: 'flex', gap: '0.6rem' }}>
-                  <button className="chat-btn" onClick={() => navigate(`/chat/${requestId}`)}>
-                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-                      <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
-                    </svg>
-                    Chat
-                  </button>
+                <div style={{ padding: '1rem 1.25rem' }}>
+                  {/* Event tag */}
                   {event && (
-                    <Link to={`/events/${event._id}`} className="view-event-btn">
-                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                        <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/>
-                      </svg>
-                      View Event
-                    </Link>
+                    <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', marginBottom: '1rem', padding: '0.45rem 0.75rem', background: `${catColor}15`, border: `1px solid ${catColor}30`, borderRadius: 10 }}>
+                      <div style={{ width: 6, height: 6, borderRadius: '50%', background: catColor, flexShrink: 0 }} />
+                      <span style={{ fontSize: '0.78rem', color: catColor, fontWeight: 600, flex: 1, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{event.title}</span>
+                      <span style={{ fontSize: '0.7rem', color: 'rgba(248,248,255,0.3)', flexShrink: 0 }}>
+                        {new Date(event.date).toLocaleDateString('en-US', { month: 'short', day: 'numeric' })}
+                      </span>
+                    </div>
                   )}
+
+                  {/* Buddy info */}
+                  <div style={{ display: 'flex', alignItems: 'center', gap: '0.85rem', marginBottom: '0.85rem' }}>
+                    <div style={{ position: 'relative', flexShrink: 0 }}>
+                      {buddy?.profilePhoto ? (
+                        <img src={buddy.profilePhoto} alt={buddy.name} style={{ width: 52, height: 52, borderRadius: 14, objectFit: 'cover', border: `2px solid ${ms.color}40` }} />
+                      ) : (
+                        <div style={{ width: 52, height: 52, borderRadius: 14, background: `hsl(${requestId.charCodeAt(0) * 7 % 360},60%,50%)`, display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '1.3rem', fontWeight: 800, color: '#fff', border: `2px solid ${ms.color}40` }}>
+                          {buddy?.name?.charAt(0).toUpperCase()}
+                        </div>
+                      )}
+                      <div style={{ position: 'absolute', bottom: -2, right: -2, width: 14, height: 14, borderRadius: '50%', background: '#10B981', border: '2px solid #080812' }} />
+                    </div>
+                    <div style={{ flex: 1 }}>
+                      <div style={{ fontWeight: 700, fontSize: '1rem', color: '#F8F8FF', marginBottom: '0.2rem' }}>{buddy?.name}</div>
+                      <div style={{ fontSize: '0.78rem', color: 'rgba(248,248,255,0.4)' }}>
+                        {buddy?.faculty || 'SLIIT'}{buddy?.year ? ` · Year ${buddy.year}` : ''}
+                      </div>
+                    </div>
+                    <div style={{ textAlign: 'right', fontSize: '0.7rem', color: 'rgba(248,248,255,0.25)' }}>
+                      Since<br />
+                      {new Date(since).toLocaleDateString('en-US', { month: 'short', day: 'numeric' })}
+                    </div>
+                  </div>
+
+                  {/* Match bar */}
+                  <div style={{ marginBottom: '0.75rem' }}>
+                    <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.72rem', color: 'rgba(248,248,255,0.3)', marginBottom: '0.3rem' }}>
+                      <span>Compatibility</span>
+                      <span style={{ color: ms.color, fontWeight: 600 }}>{sharedInterests.length} shared interest{sharedInterests.length !== 1 ? 's' : ''}</span>
+                    </div>
+                    <div style={{ height: 5, background: 'rgba(255,255,255,0.06)', borderRadius: 99, overflow: 'hidden' }}>
+                      <div style={{ height: '100%', width: `${matchPct}%`, background: ms.barColor, borderRadius: 99, transition: 'width 0.8s cubic-bezier(0.34,1.56,0.64,1)' }} />
+                    </div>
+                  </div>
+
+                  {/* Interests — shared highlighted */}
+                  {buddy?.interests?.length > 0 && (
+                    <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.3rem', marginBottom: '1rem' }}>
+                      {buddy.interests.slice(0, 5).map(interest => {
+                        const isShared = sharedInterests.includes(interest);
+                        return (
+                          <span key={interest} style={{ fontSize: '0.72rem', padding: '0.18rem 0.6rem', borderRadius: 99, background: isShared ? ms.bg : 'rgba(255,255,255,0.05)', border: `1px solid ${isShared ? ms.border : 'rgba(255,255,255,0.08)'}`, color: isShared ? ms.color : 'rgba(248,248,255,0.4)', fontWeight: isShared ? 700 : 400 }}>
+                            {isShared ? '✓ ' : ''}{interest}
+                          </span>
+                        );
+                      })}
+                    </div>
+                  )}
+
+                  {/* Action buttons */}
+                  <div style={{ display: 'flex', gap: '0.6rem' }}>
+                    <button className="chat-btn" onClick={() => navigate(`/chat/${requestId}`)}>
+                      💬 Chat
+                    </button>
+                    {event && (
+                      <Link to={`/events/${event._id}`} className="event-btn">
+                        📅 Event
+                      </Link>
+                    )}
+                  </div>
                 </div>
               </div>
             );
