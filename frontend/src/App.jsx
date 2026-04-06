@@ -14,6 +14,8 @@ import CreateEventPage from './pages/CreateEventPage';
 import EditEventPage from './pages/EditEventPage';
 import MyEventsPage from './pages/MyEventsPage';
 import BuddyRequestsPage from './pages/BuddyRequestsPage';
+import MyBuddiesPage from './pages/MyBuddiesPage';
+import ChatPage from './pages/ChatPage';
 import ProfilePage from './pages/ProfilePage';
 
 const PrivateRoute = ({ children }) => {
@@ -21,20 +23,31 @@ const PrivateRoute = ({ children }) => {
   return user ? children : <Navigate to="/login" replace />;
 };
 
+// Chat page has no navbar (full screen)
+function ChatLayout() {
+  return (
+    <Routes>
+      <Route path="/chat/:roomId" element={<PrivateRoute><ChatPage /></PrivateRoute>} />
+    </Routes>
+  );
+}
+
 function AppLayout() {
   const { user } = useAuth();
+  const isChatPage = window.location.pathname.startsWith('/chat/');
+
   return (
     <SocketProvider>
       <ToastProvider>
-        <Navbar />
+        {!isChatPage && <Navbar />}
         <Routes>
-          {/* Public routes */}
+          {/* Public */}
           <Route path="/login" element={user ? <Navigate to="/dashboard" /> : <LoginPage />} />
           <Route path="/register" element={user ? <Navigate to="/dashboard" /> : <RegisterPage />} />
           <Route path="/verify-email" element={<VerifyEmailPage />} />
           <Route path="/forgot-password" element={<ForgotPasswordPage />} />
 
-          {/* Private routes */}
+          {/* Private */}
           <Route path="/dashboard" element={<PrivateRoute><DashboardPage /></PrivateRoute>} />
           <Route path="/events" element={<PrivateRoute><EventsPage /></PrivateRoute>} />
           <Route path="/events/create" element={<PrivateRoute><CreateEventPage /></PrivateRoute>} />
@@ -42,6 +55,8 @@ function AppLayout() {
           <Route path="/events/:id/edit" element={<PrivateRoute><EditEventPage /></PrivateRoute>} />
           <Route path="/events/:id" element={<PrivateRoute><EventDetailPage /></PrivateRoute>} />
           <Route path="/buddy-requests" element={<PrivateRoute><BuddyRequestsPage /></PrivateRoute>} />
+          <Route path="/my-buddies" element={<PrivateRoute><MyBuddiesPage /></PrivateRoute>} />
+          <Route path="/chat/:roomId" element={<PrivateRoute><ChatPage /></PrivateRoute>} />
           <Route path="/profile" element={<PrivateRoute><ProfilePage /></PrivateRoute>} />
           <Route path="*" element={<Navigate to="/dashboard" />} />
         </Routes>
@@ -59,5 +74,6 @@ export default function App() {
     </BrowserRouter>
   );
 }
+
 
 
