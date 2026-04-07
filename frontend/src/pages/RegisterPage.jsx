@@ -87,16 +87,16 @@ export default function RegisterPage() {
     <div style={{ minHeight:'100vh', display:'flex', alignItems:'center', justifyContent:'center', padding:'2rem', background:'#080812', position:'relative', overflow:'hidden' }}>
       <style>{`
         @keyframes fadeUp{from{opacity:0;transform:translateY(16px);}to{opacity:1;transform:translateY(0);}}
-        .reg-input{width:100%;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08);border-radius:12px;color:#F8F8FF;padding:0.85rem 1.1rem;font-size:0.95rem;transition:all 0.2s;outline:none;font-family:inherit;}
+        .reg-input{width:100%;background:var(--bg-glass);border:1px solid var(--border);border-radius:12px;color:var(--text);padding:0.85rem 1.1rem;font-size:0.95rem;transition:all 0.2s;outline:none;font-family:inherit;}
         .reg-input:focus{border-color:#7C3AED;background:rgba(124,58,237,0.08);box-shadow:0 0 0 3px rgba(124,58,237,0.15);}
-        .reg-input::placeholder{color:rgba(248,248,255,0.25);}
-        .interest-btn{display:flex;flex-direction:column;align-items:center;gap:0.4rem;padding:0.85rem 0.5rem;border-radius:14px;border:1px solid rgba(255,255,255,0.07);background:rgba(255,255,255,0.03);cursor:pointer;transition:all 0.2s;font-family:inherit;color:rgba(248,248,255,0.5);font-size:0.78rem;font-weight:500;}
+        .reg-input::placeholder{color:var(--text-3);}
+        .interest-btn{display:flex;flex-direction:column;align-items:center;gap:0.4rem;padding:0.85rem 0.5rem;border-radius:14px;border:1px solid var(--border);background:var(--bg-glass);cursor:pointer;transition:all 0.2s;font-family:inherit;color:var(--text-2);font-size:0.78rem;font-weight:500;}
         .interest-btn:hover{border-color:rgba(124,58,237,0.3);background:rgba(124,58,237,0.06);}
         .interest-btn.selected{border-color:rgba(124,58,237,0.6);background:rgba(124,58,237,0.15);color:#A78BFA;}
         .next-btn{width:100%;padding:0.95rem;border-radius:12px;border:none;background:linear-gradient(135deg,#7C3AED,#EC4899);color:#fff;font-size:1rem;font-weight:700;cursor:pointer;transition:all 0.25s;font-family:inherit;box-shadow:0 4px 24px rgba(124,58,237,0.4);}
         .next-btn:hover{transform:translateY(-2px);}
         .next-btn:disabled{opacity:0.4;cursor:not-allowed;transform:none;}
-        .back-btn{flex:1;padding:0.9rem;border-radius:12px;border:1px solid rgba(255,255,255,0.08);background:rgba(255,255,255,0.03);color:rgba(248,248,255,0.5);cursor:pointer;font-family:inherit;font-size:0.95rem;font-weight:600;}
+        .back-btn{flex:1;padding:0.9rem;border-radius:12px;border:1px solid var(--border);background:var(--bg-glass);color:var(--text-2);cursor:pointer;font-family:inherit;font-size:0.95rem;font-weight:600;}
       `}</style>
 
       <div style={{ position:'fixed', top:'10%', right:'10%', width:250, height:250, borderRadius:'50%', background:'radial-gradient(circle,rgba(124,58,237,0.1) 0%,transparent 70%)', filter:'blur(35px)', pointerEvents:'none' }} />
@@ -107,11 +107,11 @@ export default function RegisterPage() {
         {/* Logo */}
         <div style={{ textAlign:'center', marginBottom:'1.75rem' }}>
           <Link to="/login" style={{ textDecoration:'none' }}>
-            <h1 style={{ fontSize:'1.9rem', fontWeight:800, letterSpacing:'-0.03em', color:'#F8F8FF' }}>
+            <h1 style={{ fontSize:'1.9rem', fontWeight:800, letterSpacing:'-0.03em', color:'var(--text)' }}>
               Match<span style={{ background:'linear-gradient(135deg,#A78BFA,#EC4899)', WebkitBackgroundClip:'text', WebkitTextFillColor:'transparent' }}>U</span>
             </h1>
           </Link>
-          <p style={{ color:'rgba(248,248,255,0.3)', fontSize:'0.85rem', marginTop:'0.3rem' }}>Campus Buddy Finder</p>
+          <p style={{ color:'var(--text-3)', fontSize:'0.85rem', marginTop:'0.3rem' }}>Campus Buddy Finder</p>
         </div>
 
         {/* Progress steps */}
@@ -119,20 +119,20 @@ export default function RegisterPage() {
           {steps.map((s, i) => (
             <div key={s} style={{ display:'flex', alignItems:'center', flex: i < steps.length - 1 ? 1 : 0 }}>
               <div style={{ display:'flex', alignItems:'center', gap:'0.4rem' }}>
-                <div style={{ width:28, height:28, borderRadius:'50%', background: i <= step ? 'linear-gradient(135deg,#7C3AED,#EC4899)' : 'rgba(255,255,255,0.06)', border: i === step ? '2px solid #A78BFA' : 'none', display:'flex', alignItems:'center', justifyContent:'center', fontSize:'0.75rem', fontWeight:700, color: i <= step ? '#fff' : 'rgba(248,248,255,0.25)', transition:'all 0.3s', boxShadow: i === step ? '0 0 16px rgba(124,58,237,0.4)' : 'none', flexShrink:0 }}>
+                <div style={{ width:28, height:28, borderRadius:'50%', background: i <= step ? 'linear-gradient(135deg,#7C3AED,#EC4899)' : 'var(--bg-glass-hover)', border: i === step ? '2px solid #A78BFA' : 'none', display:'flex', alignItems:'center', justifyContent:'center', fontSize:'0.75rem', fontWeight:700, color: i <= step ? '#fff' : 'var(--text-3)', transition:'all 0.3s', boxShadow: i === step ? '0 0 16px rgba(124,58,237,0.4)' : 'none', flexShrink:0 }}>
                   {i < step ? '✓' : i + 1}
                 </div>
-                <span style={{ fontSize:'0.82rem', color: i <= step ? 'rgba(248,248,255,0.8)' : 'rgba(248,248,255,0.25)', fontWeight: i === step ? 600 : 400, whiteSpace:'nowrap' }}>{s}</span>
+                <span style={{ fontSize:'0.82rem', color: i <= step ? 'var(--text)' : 'var(--text-3)', fontWeight: i === step ? 600 : 400, whiteSpace:'nowrap' }}>{s}</span>
               </div>
               {i < steps.length - 1 && (
-                <div style={{ flex:1, height:1, background: i < step ? 'rgba(124,58,237,0.5)' : 'rgba(255,255,255,0.06)', margin:'0 0.5rem', transition:'background 0.3s' }} />
+                <div style={{ flex:1, height:1, background: i < step ? 'rgba(124,58,237,0.5)' : 'var(--bg-glass-hover)', margin:'0 0.5rem', transition:'background 0.3s' }} />
               )}
             </div>
           ))}
         </div>
 
         {/* Card */}
-        <div style={{ background:'rgba(255,255,255,0.02)', border:'1px solid rgba(255,255,255,0.07)', borderRadius:24, padding:'2rem', position:'relative', overflow:'hidden' }}>
+        <div style={{ background:'var(--bg-glass)', border:'1px solid var(--border)', borderRadius:24, padding:'2rem', position:'relative', overflow:'hidden' }}>
           <div style={{ position:'absolute', top:0, left:0, right:0, height:1, background:'linear-gradient(90deg,transparent,rgba(124,58,237,0.4),transparent)' }} />
 
           {error && (
@@ -145,23 +145,23 @@ export default function RegisterPage() {
           {step === 0 && (
             <div style={{ display:'flex', flexDirection:'column', gap:'1rem' }}>
               <div>
-                <h2 style={{ fontSize:'1.4rem', fontWeight:800, letterSpacing:'-0.02em', marginBottom:'0.25rem', color:'#F8F8FF' }}>Create your account</h2>
-                <p style={{ color:'rgba(248,248,255,0.35)', fontSize:'0.88rem' }}>Join SLIIT students on MatchU</p>
+                <h2 style={{ fontSize:'1.4rem', fontWeight:800, letterSpacing:'-0.02em', marginBottom:'0.25rem', color:'var(--text)' }}>Create your account</h2>
+                <p style={{ color:'var(--text-3)', fontSize:'0.88rem' }}>Join SLIIT students on MatchU</p>
               </div>
               <div>
-                <label style={{ display:'block', marginBottom:'0.5rem', fontSize:'0.83rem', fontWeight:600, color:'rgba(248,248,255,0.5)' }}>Full Name *</label>
+                <label style={{ display:'block', marginBottom:'0.5rem', fontSize:'0.83rem', fontWeight:600, color:'var(--text-2)' }}>Full Name *</label>
                 <input className="reg-input" placeholder="Your full name" value={form.name} onChange={e => setForm({...form, name:e.target.value})} />
                 {form.name.length > 0 && form.name.length < 2 && (
                   <p style={{ fontSize:'0.78rem', color:'#FCA5A5', marginTop:'0.3rem' }}>At least 2 characters required</p>
                 )}
               </div>
               <div>
-                <label style={{ display:'block', marginBottom:'0.5rem', fontSize:'0.83rem', fontWeight:600, color:'rgba(248,248,255,0.5)' }}>Email Address *</label>
+                <label style={{ display:'block', marginBottom:'0.5rem', fontSize:'0.83rem', fontWeight:600, color:'var(--text-2)' }}>Email Address *</label>
                 <input className="reg-input" type="email" placeholder="you@gmail.com" value={form.email} onChange={e => setForm({...form, email:e.target.value})} />
-                <p style={{ fontSize:'0.75rem', color:'rgba(248,248,255,0.2)', marginTop:'0.3rem' }}>📧 A 6-digit verification code will be sent to this email</p>
+                <p style={{ fontSize:'0.75rem', color:'var(--text-3)', marginTop:'0.3rem' }}>📧 A 6-digit verification code will be sent to this email</p>
               </div>
               <div>
-                <label style={{ display:'block', marginBottom:'0.5rem', fontSize:'0.83rem', fontWeight:600, color:'rgba(248,248,255,0.5)' }}>Password *</label>
+                <label style={{ display:'block', marginBottom:'0.5rem', fontSize:'0.83rem', fontWeight:600, color:'var(--text-2)' }}>Password *</label>
                 <div style={{ position:'relative' }}>
                   <input className="reg-input" type={showPassword ? 'text' : 'password'} placeholder="Minimum 6 characters" value={form.password} onChange={e => setForm({...form, password:e.target.value})} style={{ paddingRight:'3rem' }} />
                   <button type="button" onClick={() => setShowPassword(!showPassword)} style={{ position:'absolute', right:'0.75rem', top:'50%', transform:'translateY(-50%)', background:'none', border:'none', cursor:'pointer', fontSize:'1rem' }}>
@@ -171,10 +171,10 @@ export default function RegisterPage() {
                 {form.password && (
                   <div style={{ marginTop:'0.5rem' }}>
                     <div style={{ display:'flex', justifyContent:'space-between', fontSize:'0.75rem', marginBottom:'0.25rem' }}>
-                      <span style={{ color:'rgba(248,248,255,0.3)' }}>Password strength</span>
+                      <span style={{ color:'var(--text-3)' }}>Password strength</span>
                       <span style={{ color:strength.color, fontWeight:600 }}>{strength.label}</span>
                     </div>
-                    <div style={{ height:3, background:'rgba(255,255,255,0.06)', borderRadius:99 }}>
+                    <div style={{ height:3, background:'var(--bg-glass-hover)', borderRadius:99 }}>
                       <div style={{ height:'100%', width:strength.width, background:strength.color, borderRadius:99, transition:'width 0.3s' }} />
                     </div>
                   </div>
@@ -188,11 +188,11 @@ export default function RegisterPage() {
           {step === 1 && (
             <div style={{ display:'flex', flexDirection:'column', gap:'1rem' }}>
               <div>
-                <h2 style={{ fontSize:'1.4rem', fontWeight:800, letterSpacing:'-0.02em', marginBottom:'0.25rem', color:'#F8F8FF' }}>Your profile</h2>
-                <p style={{ color:'rgba(248,248,255,0.35)', fontSize:'0.88rem' }}>Tell us about yourself</p>
+                <h2 style={{ fontSize:'1.4rem', fontWeight:800, letterSpacing:'-0.02em', marginBottom:'0.25rem', color:'var(--text)' }}>Your profile</h2>
+                <p style={{ color:'var(--text-3)', fontSize:'0.88rem' }}>Tell us about yourself</p>
               </div>
               <div>
-                <label style={{ display:'block', marginBottom:'0.5rem', fontSize:'0.83rem', fontWeight:600, color:'rgba(248,248,255,0.5)' }}>Faculty *</label>
+                <label style={{ display:'block', marginBottom:'0.5rem', fontSize:'0.83rem', fontWeight:600, color:'var(--text-2)' }}>Faculty *</label>
                 <select className="reg-input" value={form.faculty} onChange={e => setForm({...form, faculty:e.target.value})}>
                   <option value="">Select your faculty</option>
                   <option>Faculty of Computing</option>
@@ -203,7 +203,7 @@ export default function RegisterPage() {
                 </select>
               </div>
               <div>
-                <label style={{ display:'block', marginBottom:'0.5rem', fontSize:'0.83rem', fontWeight:600, color:'rgba(248,248,255,0.5)' }}>Academic Year *</label>
+                <label style={{ display:'block', marginBottom:'0.5rem', fontSize:'0.83rem', fontWeight:600, color:'var(--text-2)' }}>Academic Year *</label>
                 <select className="reg-input" value={form.year} onChange={e => setForm({...form, year:e.target.value})}>
                   <option value="">Select your year</option>
                   {[1,2,3,4,5].map(y => <option key={y} value={y}>Year {y}</option>)}
@@ -220,8 +220,8 @@ export default function RegisterPage() {
           {step === 2 && (
             <div style={{ display:'flex', flexDirection:'column', gap:'1.25rem' }}>
               <div>
-                <h2 style={{ fontSize:'1.4rem', fontWeight:800, letterSpacing:'-0.02em', marginBottom:'0.25rem', color:'#F8F8FF' }}>Your interests</h2>
-                <p style={{ color:'rgba(248,248,255,0.35)', fontSize:'0.88rem' }}>Select at least one for buddy matching</p>
+                <h2 style={{ fontSize:'1.4rem', fontWeight:800, letterSpacing:'-0.02em', marginBottom:'0.25rem', color:'var(--text)' }}>Your interests</h2>
+                <p style={{ color:'var(--text-3)', fontSize:'0.88rem' }}>Select at least one for buddy matching</p>
               </div>
               <div style={{ display:'grid', gridTemplateColumns:'repeat(4,1fr)', gap:'0.6rem' }}>
                 {INTERESTS.map(({ id, label, emoji }) => (
@@ -239,7 +239,7 @@ export default function RegisterPage() {
                   </span>
                 </div>
               ) : (
-                <p style={{ fontSize:'0.82rem', color:'rgba(248,248,255,0.25)' }}>Select at least one to continue</p>
+                <p style={{ fontSize:'0.82rem', color:'var(--text-3)' }}>Select at least one to continue</p>
               )}
               <div style={{ display:'flex', gap:'0.75rem' }}>
                 <button type="button" className="back-btn" onClick={() => setStep(1)}>← Back</button>
@@ -251,7 +251,7 @@ export default function RegisterPage() {
           )}
         </div>
 
-        <p style={{ textAlign:'center', marginTop:'1.25rem', fontSize:'0.88rem', color:'rgba(248,248,255,0.3)' }}>
+        <p style={{ textAlign:'center', marginTop:'1.25rem', fontSize:'0.88rem', color:'var(--text-3)' }}>
           Already have an account?{' '}
           <Link to="/login" style={{ color:'#A78BFA', fontWeight:600 }}>Sign in</Link>
         </p>

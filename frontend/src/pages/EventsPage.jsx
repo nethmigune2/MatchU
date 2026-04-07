@@ -48,7 +48,7 @@ export default function EventsPage() {
     gaming: { color: '#A78BFA', bg: 'rgba(124,58,237,0.12)', border: 'rgba(124,58,237,0.25)', emoji: '🎮' },
     photography: { color: '#F87171', bg: 'rgba(239,68,68,0.12)', border: 'rgba(239,68,68,0.25)', emoji: '📸' },
     food: { color: '#FB923C', bg: 'rgba(251,146,60,0.12)', border: 'rgba(251,146,60,0.25)', emoji: '🍜' },
-    other: { color: 'rgba(248,248,255,0.5)', bg: 'rgba(255,255,255,0.05)', border: 'rgba(255,255,255,0.1)', emoji: '✨' },
+    other: { color: 'var(--text-2)', bg: 'var(--bg-glass-hover)', border: 'rgba(255,255,255,0.1)', emoji: '✨' },
   };
 
   const formatDate = (dateStr) => {
@@ -67,14 +67,14 @@ export default function EventsPage() {
         @keyframes fadeUp{from{opacity:0;transform:translateY(12px);}to{opacity:1;transform:translateY(0);}}
         @keyframes pulse{0%,100%{opacity:1;}50%{opacity:0.5;}}
         .search-wrap{position:relative;margin-bottom:1rem;}
-        .search-input{width:100%;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.1);border-radius:14px;color:#F8F8FF;padding:0.85rem 1rem 0.85rem 2.75rem;font-size:0.95rem;outline:none;transition:all 0.2s;font-family:inherit;box-sizing:border-box;}
+        .search-input{width:100%;background:var(--bg-glass);border:1px solid rgba(255,255,255,0.1);border-radius:14px;color:var(--text);padding:0.85rem 1rem 0.85rem 2.75rem;font-size:0.95rem;outline:none;transition:all 0.2s;font-family:inherit;box-sizing:border-box;}
         .search-input:focus{border-color:#7C3AED;background:rgba(124,58,237,0.08);box-shadow:0 0 0 3px rgba(124,58,237,0.12);}
-        .search-input::placeholder{color:rgba(248,248,255,0.25);}
+        .search-input::placeholder{color:var(--text-3);}
         .cat-pill{padding:0.35rem 0.9rem;border-radius:99px;font-size:0.8rem;font-weight:600;border:1px solid;cursor:pointer;transition:all 0.15s;font-family:inherit;white-space:nowrap;display:flex;align-items:center;gap:0.3rem;}
-        .filter-select{background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.1);border-radius:10px;color:rgba(248,248,255,0.7);padding:0.6rem 0.9rem;font-size:0.85rem;outline:none;cursor:pointer;font-family:inherit;}
-        .toggle-btn{padding:0.5rem 1rem;border-radius:10px;border:1px solid rgba(255,255,255,0.1);background:rgba(255,255,255,0.04);color:rgba(248,248,255,0.5);font-size:0.82rem;font-weight:600;cursor:pointer;transition:all 0.2s;font-family:inherit;}
+        .filter-select{background:var(--bg-glass);border:1px solid rgba(255,255,255,0.1);border-radius:10px;color:var(--text-2);padding:0.6rem 0.9rem;font-size:0.85rem;outline:none;cursor:pointer;font-family:inherit;}
+        .toggle-btn{padding:0.5rem 1rem;border-radius:10px;border:1px solid rgba(255,255,255,0.1);background:var(--bg-glass);color:var(--text-2);font-size:0.82rem;font-weight:600;cursor:pointer;transition:all 0.2s;font-family:inherit;}
         .toggle-btn.active{background:rgba(124,58,237,0.15);border-color:rgba(124,58,237,0.4);color:#A78BFA;}
-        .event-card{background:rgba(255,255,255,0.02);border:1px solid rgba(255,255,255,0.07);border-radius:22px;overflow:hidden;cursor:pointer;transition:all 0.25s;text-decoration:none;display:block;animation:fadeUp 0.4s ease both;}
+        .event-card{background:var(--bg-glass);border:1px solid var(--border);border-radius:22px;overflow:hidden;cursor:pointer;transition:all 0.25s;text-decoration:none;display:block;animation:fadeUp 0.4s ease both;}
         .event-card:hover{border-color:rgba(124,58,237,0.3);transform:translateY(-5px);box-shadow:0 16px 48px rgba(0,0,0,0.5);}
         .join-badge{padding:0.2rem 0.65rem;border-radius:99px;font-size:0.72rem;font-weight:600;background:rgba(16,185,129,0.12);color:#10B981;border:1px solid rgba(16,185,129,0.25);}
         .full-badge{padding:0.2rem 0.65rem;border-radius:99px;font-size:0.72rem;font-weight:600;background:rgba(239,68,68,0.12);color:#EF4444;border:1px solid rgba(239,68,68,0.25);}
@@ -84,18 +84,18 @@ export default function EventsPage() {
       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '1.5rem', flexWrap: 'wrap', gap: '1rem' }}>
         <div>
           <h1 style={{ fontSize: '1.8rem', fontWeight: 800, letterSpacing: '-0.03em', marginBottom: '0.2rem' }}>Campus Events</h1>
-          <p style={{ color: 'rgba(248,248,255,0.4)', fontSize: '0.88rem' }}>{filtered.length} event{filtered.length !== 1 ? 's' : ''} found</p>
+          <p style={{ color: 'var(--text-3)', fontSize: '0.88rem' }}>{filtered.length} event{filtered.length !== 1 ? 's' : ''} found</p>
         </div>
         <Link to="/events/create"><button className="btn btn-primary">+ Create Event</button></Link>
       </div>
 
       {/* Search */}
       <div className="search-wrap">
-        <svg style={{ position: 'absolute', left: '1rem', top: '50%', transform: 'translateY(-50%)', color: 'rgba(248,248,255,0.3)', pointerEvents: 'none' }} width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+        <svg style={{ position: 'absolute', left: '1rem', top: '50%', transform: 'translateY(-50%)', color: 'var(--text-3)', pointerEvents: 'none' }} width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
           <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
         </svg>
         <input className="search-input" type="text" placeholder="Search by title, location or category..." value={search} onChange={e => setSearch(e.target.value)} />
-        {search && <button onClick={() => setSearch('')} style={{ position: 'absolute', right: '1rem', top: '50%', transform: 'translateY(-50%)', background: 'none', border: 'none', color: 'rgba(248,248,255,0.4)', cursor: 'pointer', fontSize: '1.2rem' }}>×</button>}
+        {search && <button onClick={() => setSearch('')} style={{ position: 'absolute', right: '1rem', top: '50%', transform: 'translateY(-50%)', background: 'none', border: 'none', color: 'var(--text-3)', cursor: 'pointer', fontSize: '1.2rem' }}>×</button>}
       </div>
 
       {/* Filters */}
@@ -105,7 +105,7 @@ export default function EventsPage() {
             const c = categoryConfig[cat];
             const isActive = categoryFilter === cat;
             return (
-              <button key={cat} className="cat-pill" onClick={() => setCategoryFilter(cat)} style={{ borderColor: isActive ? (c?.color || '#7C3AED') : 'rgba(255,255,255,0.1)', background: isActive ? (c?.bg || 'rgba(124,58,237,0.12)') : 'transparent', color: isActive ? (c?.color || '#A78BFA') : 'rgba(248,248,255,0.4)', textTransform: 'capitalize' }}>
+              <button key={cat} className="cat-pill" onClick={() => setCategoryFilter(cat)} style={{ borderColor: isActive ? (c?.color || '#7C3AED') : 'rgba(255,255,255,0.1)', background: isActive ? (c?.bg || 'rgba(124,58,237,0.12)') : 'transparent', color: isActive ? (c?.color || '#A78BFA') : 'var(--text-3)', textTransform: 'capitalize' }}>
                 {c?.emoji && cat !== 'all' && <span>{c.emoji}</span>}
                 {cat}
               </button>
@@ -126,12 +126,12 @@ export default function EventsPage() {
       {/* Events grid */}
       {loading ? (
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill,minmax(300px,1fr))', gap: '1.25rem' }}>
-          {[1,2,3,4,5,6].map(i => <div key={i} style={{ height: 260, borderRadius: 22, background: 'rgba(255,255,255,0.02)', border: '1px solid rgba(255,255,255,0.05)', animation: 'pulse 1.5s ease-in-out infinite' }} />)}
+          {[1,2,3,4,5,6].map(i => <div key={i} style={{ height: 260, borderRadius: 22, background: 'var(--bg-glass)', border: '1px solid var(--bg-glass-hover)', animation: 'pulse 1.5s ease-in-out infinite' }} />)}
         </div>
       ) : filtered.length === 0 ? (
-        <div style={{ textAlign: 'center', padding: '4rem 2rem', background: 'rgba(255,255,255,0.02)', border: '1px solid rgba(255,255,255,0.05)', borderRadius: 20 }}>
+        <div style={{ textAlign: 'center', padding: '4rem 2rem', background: 'var(--bg-glass)', border: '1px solid var(--bg-glass-hover)', borderRadius: 20 }}>
           <div style={{ fontSize: '2.5rem', marginBottom: '0.75rem' }}>🔍</div>
-          <p style={{ color: 'rgba(248,248,255,0.35)', marginBottom: '1rem' }}>No events found{search ? ` for "${search}"` : ''}</p>
+          <p style={{ color: 'var(--text-3)', marginBottom: '1rem' }}>No events found{search ? ` for "${search}"` : ''}</p>
           <button onClick={() => { setSearch(''); setCategoryFilter('all'); setSortBy('upcoming'); setShowJoinedOnly(false); }} className="btn btn-outline btn-sm">Clear filters</button>
         </div>
       ) : (
@@ -159,21 +159,21 @@ export default function EventsPage() {
                     <div style={{ display: 'flex', gap: '0.4rem', alignItems: 'center', flexWrap: 'wrap' }}>
                       {isJoined && <span className="join-badge">✓ Joined</span>}
                       {isFull && !isPast && <span className="full-badge">FULL</span>}
-                      {isPast && <span style={{ fontSize: '0.72rem', color: 'rgba(248,248,255,0.3)' }}>Past</span>}
+                      {isPast && <span style={{ fontSize: '0.72rem', color: 'var(--text-3)' }}>Past</span>}
                       {!isPast && !isFull && daysUntil <= 3 && daysUntil >= 0 && <span style={{ fontSize: '0.72rem', padding: '0.2rem 0.65rem', borderRadius: 99, background: 'rgba(245,158,11,0.12)', color: '#F59E0B', border: '1px solid rgba(245,158,11,0.25)', fontWeight: 600 }}>Soon!</span>}
                     </div>
                   </div>
 
                   {/* Title */}
-                  <h3 style={{ fontWeight: 800, fontSize: '1.05rem', marginBottom: '0.5rem', color: '#F8F8FF', letterSpacing: '-0.02em', lineHeight: 1.3 }}>{event.title}</h3>
+                  <h3 style={{ fontWeight: 800, fontSize: '1.05rem', marginBottom: '0.5rem', color: 'var(--text)', letterSpacing: '-0.02em', lineHeight: 1.3 }}>{event.title}</h3>
 
                   {/* Description */}
-                  <p style={{ fontSize: '0.82rem', color: 'rgba(248,248,255,0.4)', marginBottom: '1rem', lineHeight: 1.5, display: '-webkit-box', WebkitLineClamp: 2, WebkitBoxOrient: 'vertical', overflow: 'hidden' }}>
+                  <p style={{ fontSize: '0.82rem', color: 'var(--text-3)', marginBottom: '1rem', lineHeight: 1.5, display: '-webkit-box', WebkitLineClamp: 2, WebkitBoxOrient: 'vertical', overflow: 'hidden' }}>
                     {event.description || 'No description provided.'}
                   </p>
 
                   {/* Meta */}
-                  <div style={{ display: 'flex', gap: '0.75rem', fontSize: '0.8rem', color: 'rgba(248,248,255,0.4)', marginBottom: '1rem', flexWrap: 'wrap' }}>
+                  <div style={{ display: 'flex', gap: '0.75rem', fontSize: '0.8rem', color: 'var(--text-3)', marginBottom: '1rem', flexWrap: 'wrap' }}>
                     <span style={{ color: !isPast && daysUntil <= 3 ? '#F59E0B' : 'inherit' }}>📅 {formatDate(event.date)}</span>
                     <span>📍 {event.location}</span>
                   </div>
@@ -192,16 +192,16 @@ export default function EventsPage() {
                           </div>
                         ))}
                         {participants.length > 5 && (
-                          <div style={{ width: 24, height: 24, borderRadius: '50%', background: 'rgba(255,255,255,0.1)', border: '2px solid #080812', marginLeft: -8, display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '0.55rem', color: 'rgba(248,248,255,0.5)' }}>+{participants.length - 5}</div>
+                          <div style={{ width: 24, height: 24, borderRadius: '50%', background: 'rgba(255,255,255,0.1)', border: '2px solid #080812', marginLeft: -8, display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '0.55rem', color: 'var(--text-2)' }}>+{participants.length - 5}</div>
                         )}
                       </div>
-                      <span style={{ fontSize: '0.78rem', color: 'rgba(248,248,255,0.4)' }}>{participants.length} going</span>
+                      <span style={{ fontSize: '0.78rem', color: 'var(--text-3)' }}>{participants.length} going</span>
                     </div>
-                    <span style={{ fontSize: '0.75rem', color: isFull ? '#EF4444' : 'rgba(248,248,255,0.3)' }}>{participants.length}/{event.maxParticipants}</span>
+                    <span style={{ fontSize: '0.75rem', color: isFull ? '#EF4444' : 'var(--text-3)' }}>{participants.length}/{event.maxParticipants}</span>
                   </div>
 
                   {/* Capacity bar */}
-                  <div style={{ height: 3, background: 'rgba(255,255,255,0.06)', borderRadius: 99, marginTop: '0.5rem', overflow: 'hidden' }}>
+                  <div style={{ height: 3, background: 'var(--bg-glass-hover)', borderRadius: 99, marginTop: '0.5rem', overflow: 'hidden' }}>
                     <div style={{ height: '100%', width: `${capacityPct}%`, background: isFull ? '#EF4444' : cat.color, borderRadius: 99, transition: 'width 0.5s' }} />
                   </div>
                 </div>

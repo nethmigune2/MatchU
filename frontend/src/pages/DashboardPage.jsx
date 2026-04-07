@@ -12,10 +12,10 @@ const randomGreeting = greetings[Math.floor(Math.random() * greetings.length)];
 
 function SkeletonCard() {
   return (
-    <div style={{ background: 'rgba(255,255,255,0.02)', border: '1px solid rgba(255,255,255,0.05)', borderRadius: 18, padding: '1.25rem', animation: 'pulse 1.5s ease-in-out infinite' }}>
-      <div style={{ height: 12, background: 'rgba(255,255,255,0.05)', borderRadius: 6, width: '60%', marginBottom: 10 }} />
-      <div style={{ height: 10, background: 'rgba(255,255,255,0.04)', borderRadius: 6, width: '80%', marginBottom: 8 }} />
-      <div style={{ height: 10, background: 'rgba(255,255,255,0.04)', borderRadius: 6, width: '40%' }} />
+    <div style={{ background: 'var(--bg-glass)', border: '1px solid var(--bg-glass-hover)', borderRadius: 18, padding: '1.25rem', animation: 'pulse 1.5s ease-in-out infinite' }}>
+      <div style={{ height: 12, background: 'var(--bg-glass-hover)', borderRadius: 6, width: '60%', marginBottom: 10 }} />
+      <div style={{ height: 10, background: 'var(--bg-glass)', borderRadius: 6, width: '80%', marginBottom: 8 }} />
+      <div style={{ height: 10, background: 'var(--bg-glass)', borderRadius: 6, width: '40%' }} />
     </div>
   );
 }
@@ -72,7 +72,7 @@ export default function DashboardPage() {
     gaming: { color: '#A78BFA', bg: 'rgba(124,58,237,0.1)', border: 'rgba(124,58,237,0.2)' },
     photography: { color: '#F87171', bg: 'rgba(239,68,68,0.1)', border: 'rgba(239,68,68,0.2)' },
     food: { color: '#FB923C', bg: 'rgba(251,146,60,0.1)', border: 'rgba(251,146,60,0.2)' },
-    other: { color: 'rgba(248,248,255,0.5)', bg: 'rgba(255,255,255,0.05)', border: 'rgba(255,255,255,0.1)' },
+    other: { color: 'var(--text-2)', bg: 'var(--bg-glass-hover)', border: 'rgba(255,255,255,0.1)' },
   };
 
   const getActivityColor = (type) => {
@@ -116,17 +116,17 @@ export default function DashboardPage() {
         @keyframes fadeUp{from{opacity:0;transform:translateY(12px);}to{opacity:1;transform:translateY(0);}}
         @keyframes pulse{0%,100%{opacity:1;}50%{opacity:0.5;}}
         @keyframes livePing{0%{transform:scale(1);opacity:1;}75%,100%{transform:scale(2.5);opacity:0;}}
-        .stat-card{background:rgba(255,255,255,0.02);border:1px solid rgba(255,255,255,0.07);border-radius:20px;padding:1.5rem;transition:all 0.25s;animation:fadeUp 0.5s ease both;}
+        .stat-card{background:var(--bg-glass);border:1px solid var(--border);border-radius:20px;padding:1.5rem;transition:all 0.25s;animation:fadeUp 0.5s ease both;}
         .stat-card:hover{border-color:rgba(124,58,237,0.25);transform:translateY(-3px);background:rgba(124,58,237,0.04);}
-        .event-card{background:rgba(255,255,255,0.02);border:1px solid rgba(255,255,255,0.06);border-radius:18px;padding:1.25rem;cursor:pointer;transition:all 0.25s;animation:fadeUp 0.4s ease both;text-decoration:none;display:block;}
+        .event-card{background:var(--bg-glass);border:1px solid var(--bg-glass-hover);border-radius:18px;padding:1.25rem;cursor:pointer;transition:all 0.25s;animation:fadeUp 0.4s ease both;text-decoration:none;display:block;}
         .event-card:hover{border-color:rgba(124,58,237,0.25);transform:translateY(-3px);box-shadow:0 8px 30px rgba(0,0,0,0.3);}
         .activity-item{display:flex;align-items:center;gap:0.75rem;padding:0.75rem;border-radius:12px;transition:background 0.15s;}
-        .activity-item:hover{background:rgba(255,255,255,0.03);}
-        .quick-action{display:flex;align-items:center;gap:0.75rem;padding:1rem 1.25rem;border-radius:14px;border:1px solid rgba(255,255,255,0.07);background:rgba(255,255,255,0.02);cursor:pointer;transition:all 0.2s;text-decoration:none;color:rgba(248,248,255,0.7);}
-        .quick-action:hover{background:rgba(124,58,237,0.08);border-color:rgba(124,58,237,0.25);color:#F8F8FF;transform:translateX(4px);}
+        .activity-item:hover{background:var(--bg-glass);}
+        .quick-action{display:flex;align-items:center;gap:0.75rem;padding:1rem 1.25rem;border-radius:14px;border:1px solid var(--border);background:var(--bg-glass);cursor:pointer;transition:all 0.2s;text-decoration:none;color:var(--text-2);}
+        .quick-action:hover{background:rgba(124,58,237,0.08);border-color:rgba(124,58,237,0.25);color:var(--text);transform:translateX(4px);}
         .quick-action:hover .qa-icon{background:rgba(124,58,237,0.25);}
-        .qa-icon{width:36px;height:36px;border-radius:10px;background:rgba(255,255,255,0.05);display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:background 0.2s;}
-        .suggestion-card{background:rgba(255,255,255,0.02);border:1px solid rgba(255,255,255,0.07);border-radius:16px;padding:1rem;transition:all 0.2s;}
+        .qa-icon{width:36px;height:36px;border-radius:10px;background:var(--bg-glass-hover);display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:background 0.2s;}
+        .suggestion-card{background:var(--bg-glass);border:1px solid var(--border);border-radius:16px;padding:1rem;transition:all 0.2s;}
         .suggestion-card:hover{border-color:rgba(124,58,237,0.25);transform:translateY(-2px);}
         .send-btn{width:100%;padding:0.5rem;border-radius:8px;border:none;background:linear-gradient(135deg,#7C3AED,#EC4899);color:#fff;font-size:0.78rem;font-weight:700;cursor:pointer;font-family:inherit;transition:all 0.2s;}
         .send-btn:hover{opacity:0.9;}
@@ -141,7 +141,7 @@ export default function DashboardPage() {
           ))}
         </div>
         <div>
-          <p style={{ fontSize: '0.85rem', color: 'rgba(248,248,255,0.35)', fontWeight: 500, marginBottom: '0.25rem' }}>
+          <p style={{ fontSize: '0.85rem', color: 'var(--text-3)', fontWeight: 500, marginBottom: '0.25rem' }}>
             {new Date().toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' })}
           </p>
           <h1 style={{ fontSize: '2rem', fontWeight: 800, letterSpacing: '-0.03em', lineHeight: 1.2 }}>
@@ -150,7 +150,7 @@ export default function DashboardPage() {
               {user?.name?.split(' ')[0]}
             </span> 👋
           </h1>
-          <p style={{ color: 'rgba(248,248,255,0.4)', marginTop: '0.4rem', fontSize: '0.95rem' }}>Find your campus event buddy today</p>
+          <p style={{ color: 'var(--text-3)', marginTop: '0.4rem', fontSize: '0.95rem' }}>Find your campus event buddy today</p>
         </div>
         <Link to="/events"><button className="btn btn-glow">Browse Events →</button></Link>
       </div>
@@ -163,7 +163,7 @@ export default function DashboardPage() {
               <Icon size={20} strokeWidth={1.75} />
             </div>
             <div style={{ fontSize: '2rem', fontWeight: 800, color, letterSpacing: '-0.03em', lineHeight: 1, marginBottom: '0.4rem' }}>{value}</div>
-            <div style={{ fontSize: '0.82rem', color: 'rgba(248,248,255,0.35)', fontWeight: 500 }}>{label}</div>
+            <div style={{ fontSize: '0.82rem', color: 'var(--text-3)', fontWeight: 500 }}>{label}</div>
           </div>
         ))}
       </div>
@@ -202,26 +202,26 @@ export default function DashboardPage() {
 
             {loading ? (
               <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
-                {[1, 2, 3].map(i => <div key={i} style={{ height: 52, borderRadius: 12, background: 'rgba(255,255,255,0.02)', animation: 'pulse 1.5s ease-in-out infinite' }} />)}
+                {[1, 2, 3].map(i => <div key={i} style={{ height: 52, borderRadius: 12, background: 'var(--bg-glass)', animation: 'pulse 1.5s ease-in-out infinite' }} />)}
               </div>
             ) : activities.length === 0 ? (
-              <div style={{ padding: '2rem', textAlign: 'center', background: 'rgba(255,255,255,0.02)', border: '1px solid rgba(255,255,255,0.05)', borderRadius: 16 }}>
+              <div style={{ padding: '2rem', textAlign: 'center', background: 'var(--bg-glass)', border: '1px solid var(--bg-glass-hover)', borderRadius: 16 }}>
                 <div style={{ fontSize: '1.8rem', marginBottom: '0.5rem' }}>📭</div>
-                <p style={{ color: 'rgba(248,248,255,0.35)', fontSize: '0.88rem' }}>No activity yet — join an event to get started!</p>
+                <p style={{ color: 'var(--text-3)', fontSize: '0.88rem' }}>No activity yet — join an event to get started!</p>
               </div>
             ) : (
-              <div style={{ background: 'rgba(255,255,255,0.02)', border: '1px solid rgba(255,255,255,0.06)', borderRadius: 18, overflow: 'hidden' }}>
+              <div style={{ background: 'var(--bg-glass)', border: '1px solid var(--bg-glass-hover)', borderRadius: 18, overflow: 'hidden' }}>
                 {activities.map((act, i) => {
                   const { color, bg, label } = getActivityColor(act.type);
                   const initial = act.message?.charAt(0)?.toUpperCase() || '?';
                   return (
-                    <div key={act.id} className="activity-item" style={{ borderBottom: i < activities.length - 1 ? '1px solid rgba(255,255,255,0.04)' : 'none' }}>
+                    <div key={act.id} className="activity-item" style={{ borderBottom: i < activities.length - 1 ? '1px solid var(--bg-glass)' : 'none' }}>
                       <div style={{ width: 34, height: 34, borderRadius: 10, background: bg, display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '0.85rem', fontWeight: 700, color, flexShrink: 0 }}>
                         {initial}
                       </div>
                       <div style={{ flex: 1, minWidth: 0 }}>
-                        <p style={{ fontSize: '0.85rem', color: act.isRead ? 'rgba(248,248,255,0.5)' : 'rgba(248,248,255,0.9)', lineHeight: 1.4, marginBottom: '0.15rem' }}>{act.message}</p>
-                        <p style={{ fontSize: '0.72rem', color: 'rgba(248,248,255,0.25)' }}>{formatTime(act.time)}</p>
+                        <p style={{ fontSize: '0.85rem', color: act.isRead ? 'var(--text-2)' : 'var(--text)', lineHeight: 1.4, marginBottom: '0.15rem' }}>{act.message}</p>
+                        <p style={{ fontSize: '0.72rem', color: 'var(--text-3)' }}>{formatTime(act.time)}</p>
                       </div>
                       <span style={{ fontSize: '0.72rem', padding: '2px 8px', borderRadius: 99, background: bg, color, fontWeight: 600, flexShrink: 0 }}>{label}</span>
                     </div>
@@ -243,11 +243,11 @@ export default function DashboardPage() {
                 <SkeletonCard /><SkeletonCard />
               </div>
             ) : myEvents.length === 0 ? (
-              <div style={{ textAlign: 'center', padding: '3rem', background: 'rgba(255,255,255,0.02)', border: '1px solid rgba(255,255,255,0.05)', borderRadius: 20 }}>
-                <div style={{ display: 'flex', justifyContent: 'center', marginBottom: '0.75rem', color: 'rgba(248,248,255,0.15)' }}>
+              <div style={{ textAlign: 'center', padding: '3rem', background: 'var(--bg-glass)', border: '1px solid var(--bg-glass-hover)', borderRadius: 20 }}>
+                <div style={{ display: 'flex', justifyContent: 'center', marginBottom: '0.75rem', color: 'var(--text-3)' }}>
                   <PartyPopper size={44} strokeWidth={1.25} />
                 </div>
-                <p style={{ color: 'rgba(248,248,255,0.35)', marginBottom: '1.25rem', fontSize: '0.95rem' }}>No events joined yet</p>
+                <p style={{ color: 'var(--text-3)', marginBottom: '1.25rem', fontSize: '0.95rem' }}>No events joined yet</p>
                 <Link to="/events"><button className="btn btn-primary">Discover Events</button></Link>
               </div>
             ) : (
@@ -261,10 +261,10 @@ export default function DashboardPage() {
                         <div style={{ width: 4, height: 48, borderRadius: 99, background: cat.color, flexShrink: 0, boxShadow: `0 0 12px ${cat.color}50` }} />
                         <div style={{ flex: 1, minWidth: 0 }}>
                           <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem', marginBottom: '0.35rem', flexWrap: 'wrap' }}>
-                            <span style={{ fontSize: '0.95rem', fontWeight: 700, color: '#F8F8FF', letterSpacing: '-0.01em' }}>{event.title}</span>
+                            <span style={{ fontSize: '0.95rem', fontWeight: 700, color: 'var(--text)', letterSpacing: '-0.01em' }}>{event.title}</span>
                             <span style={{ fontSize: '0.72rem', padding: '0.18rem 0.6rem', borderRadius: 99, background: cat.bg, color: cat.color, border: `1px solid ${cat.border}`, fontWeight: 600, flexShrink: 0 }}>{event.category}</span>
                           </div>
-                          <div style={{ display: 'flex', gap: '0.75rem', fontSize: '0.78rem', color: 'rgba(248,248,255,0.35)', flexWrap: 'wrap', alignItems: 'center' }}>
+                          <div style={{ display: 'flex', gap: '0.75rem', fontSize: '0.78rem', color: 'var(--text-3)', flexWrap: 'wrap', alignItems: 'center' }}>
                             <span>📅 {new Date(event.date).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })}</span>
                             <span>📍 {event.location}</span>
                             {/* Stacked avatar circles */}
@@ -276,14 +276,14 @@ export default function DashboardPage() {
                                   </div>
                                 ))}
                                 {participants.length > 4 && (
-                                  <div style={{ width: 18, height: 18, borderRadius: '50%', background: 'rgba(255,255,255,0.1)', border: '2px solid #080812', marginLeft: -6, display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '0.5rem', color: 'rgba(248,248,255,0.5)' }}>+{participants.length - 4}</div>
+                                  <div style={{ width: 18, height: 18, borderRadius: '50%', background: 'rgba(255,255,255,0.1)', border: '2px solid #080812', marginLeft: -6, display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '0.5rem', color: 'var(--text-2)' }}>+{participants.length - 4}</div>
                                 )}
                               </div>
                               <span>{participants.length} going</span>
                             </div>
                           </div>
                         </div>
-                        <ChevronRight size={16} style={{ color: 'rgba(248,248,255,0.2)', flexShrink: 0 }} />
+                        <ChevronRight size={16} style={{ color: 'var(--text-3)', flexShrink: 0 }} />
                       </div>
                     </Link>
                   );
@@ -314,15 +314,15 @@ export default function DashboardPage() {
                           </div>
                         )}
                         <div style={{ flex: 1, minWidth: 0 }}>
-                          <div style={{ fontWeight: 700, fontSize: '0.9rem', color: '#F8F8FF' }}>{s.name}</div>
-                          <div style={{ fontSize: '0.75rem', color: 'rgba(248,248,255,0.35)' }}>
+                          <div style={{ fontWeight: 700, fontSize: '0.9rem', color: 'var(--text)' }}>{s.name}</div>
+                          <div style={{ fontSize: '0.75rem', color: 'var(--text-3)' }}>
                             {s.faculty || 'SLIIT'}{s.year ? ` · Year ${s.year}` : ''}
                           </div>
                         </div>
                         <div style={{ fontSize: '1rem', fontWeight: 800, color: matchColor }}>{pct}%</div>
                       </div>
                       {/* Match bar */}
-                      <div style={{ height: 4, background: 'rgba(255,255,255,0.06)', borderRadius: 99, overflow: 'hidden', marginBottom: '0.6rem' }}>
+                      <div style={{ height: 4, background: 'var(--bg-glass-hover)', borderRadius: 99, overflow: 'hidden', marginBottom: '0.6rem' }}>
                         <div style={{ height: '100%', width: `${pct}%`, background: matchColor, borderRadius: 99, transition: 'width 0.8s cubic-bezier(0.34,1.56,0.64,1)' }} />
                       </div>
                       {/* Shared interests */}
@@ -350,16 +350,16 @@ export default function DashboardPage() {
                   <div className="qa-icon"><Icon size={17} strokeWidth={1.75} style={{ color: '#A78BFA' }} /></div>
                   <div>
                     <div style={{ fontWeight: 600, fontSize: '0.88rem' }}>{label}</div>
-                    <div style={{ fontSize: '0.75rem', color: 'rgba(248,248,255,0.3)', marginTop: '0.1rem' }}>{sub}</div>
+                    <div style={{ fontSize: '0.75rem', color: 'var(--text-3)', marginTop: '0.1rem' }}>{sub}</div>
                   </div>
-                  <ChevronRight size={14} style={{ marginLeft: 'auto', color: 'rgba(248,248,255,0.2)' }} />
+                  <ChevronRight size={14} style={{ marginLeft: 'auto', color: 'var(--text-3)' }} />
                 </Link>
               ))}
             </div>
 
             {user?.interests?.length > 0 && (
               <div style={{ padding: '1.25rem', background: 'rgba(124,58,237,0.06)', border: '1px solid rgba(124,58,237,0.12)', borderRadius: 18 }}>
-                <p style={{ fontSize: '0.78rem', color: 'rgba(248,248,255,0.35)', fontWeight: 600, letterSpacing: '0.05em', marginBottom: '0.75rem' }}>YOUR INTERESTS</p>
+                <p style={{ fontSize: '0.78rem', color: 'var(--text-3)', fontWeight: 600, letterSpacing: '0.05em', marginBottom: '0.75rem' }}>YOUR INTERESTS</p>
                 <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.4rem' }}>
                   {user.interests.map(i => (
                     <span key={i} style={{ padding: '0.25rem 0.65rem', background: 'rgba(124,58,237,0.12)', border: '1px solid rgba(124,58,237,0.2)', borderRadius: 99, fontSize: '0.75rem', color: '#A78BFA', fontWeight: 600, textTransform: 'capitalize' }}>{i}</span>

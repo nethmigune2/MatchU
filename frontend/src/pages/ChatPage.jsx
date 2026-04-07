@@ -147,7 +147,7 @@ export default function ChatPage() {
 
   if (loading) return (
     <div style={{ height: '100vh', display: 'flex', alignItems: 'center', justifyContent: 'center', background: '#080812' }}>
-      <div style={{ textAlign: 'center', color: 'rgba(248,248,255,0.4)' }}>
+      <div style={{ textAlign: 'center', color: 'var(--text-3)' }}>
         <div style={{ width: 32, height: 32, borderRadius: '50%', border: '3px solid rgba(124,58,237,0.3)', borderTopColor: '#7C3AED', animation: 'spin 0.8s linear infinite', margin: '0 auto 1rem' }} />
         Loading chat...
         <style>{`@keyframes spin{from{transform:rotate(0deg);}to{transform:rotate(360deg);}}`}</style>
@@ -162,9 +162,9 @@ export default function ChatPage() {
         @keyframes fadeUp{from{opacity:0;transform:translateY(8px);}to{opacity:1;transform:translateY(0);}}
         @keyframes bounce{0%,80%,100%{transform:scale(0);}40%{transform:scale(1);}}
         @keyframes slideUp{from{opacity:0;transform:translateY(10px);}to{opacity:1;transform:translateY(0);}}
-        .msg-input{flex:1;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);border-radius:14px;color:#F8F8FF;padding:0.85rem 1rem;font-size:0.95rem;outline:none;resize:none;font-family:inherit;transition:all 0.2s;max-height:120px;}
+        .msg-input{flex:1;background:var(--bg-glass-hover);border:1px solid rgba(255,255,255,0.1);border-radius:14px;color:var(--text);padding:0.85rem 1rem;font-size:0.95rem;outline:none;resize:none;font-family:inherit;transition:all 0.2s;max-height:120px;}
         .msg-input:focus{border-color:#7C3AED;background:rgba(124,58,237,0.08);box-shadow:0 0 0 3px rgba(124,58,237,0.12);}
-        .msg-input::placeholder{color:rgba(248,248,255,0.25);}
+        .msg-input::placeholder{color:var(--text-3);}
         .send-btn{width:44px;height:44px;border-radius:12px;border:none;background:linear-gradient(135deg,#7C3AED,#EC4899);color:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all 0.2s;flex-shrink:0;box-shadow:0 4px 12px rgba(124,58,237,0.3);}
         .send-btn:hover:not(:disabled){transform:scale(1.08);}
         .send-btn:disabled{opacity:0.4;cursor:not-allowed;}
@@ -174,8 +174,8 @@ export default function ChatPage() {
       `}</style>
 
       {/* Chat header */}
-      <div style={{ background: 'rgba(15,15,26,0.95)', borderBottom: '1px solid rgba(255,255,255,0.07)', padding: '0.85rem 1.5rem', display: 'flex', alignItems: 'center', gap: '1rem', backdropFilter: 'blur(20px)' }}>
-        <button onClick={() => navigate('/my-buddies')} style={{ background: 'none', border: 'none', color: 'rgba(248,248,255,0.4)', cursor: 'pointer', fontSize: '1.2rem', padding: '0.25rem', display: 'flex', alignItems: 'center' }}>←</button>
+      <div style={{ background: 'rgba(15,15,26,0.95)', borderBottom: '1px solid var(--border)', padding: '0.85rem 1.5rem', display: 'flex', alignItems: 'center', gap: '1rem', backdropFilter: 'blur(20px)' }}>
+        <button onClick={() => navigate('/my-buddies')} style={{ background: 'none', border: 'none', color: 'var(--text-3)', cursor: 'pointer', fontSize: '1.2rem', padding: '0.25rem', display: 'flex', alignItems: 'center' }}>←</button>
 
         {/* Buddy avatar */}
         <div style={{ position: 'relative', flexShrink: 0 }}>
@@ -190,8 +190,8 @@ export default function ChatPage() {
         </div>
 
         <div style={{ flex: 1 }}>
-          <div style={{ fontWeight: 700, fontSize: '0.95rem', color: '#F8F8FF' }}>{buddy?.name || 'Loading...'}</div>
-          <div style={{ fontSize: '0.75rem', color: 'rgba(248,248,255,0.35)', marginTop: '0.1rem' }}>
+          <div style={{ fontWeight: 700, fontSize: '0.95rem', color: 'var(--text)' }}>{buddy?.name || 'Loading...'}</div>
+          <div style={{ fontSize: '0.75rem', color: 'var(--text-3)', marginTop: '0.1rem' }}>
             {isTyping ? <span style={{ color: '#A78BFA' }}>typing...</span>
               : <span style={{ color: '#10B981' }}>● Online</span>}
           </div>
@@ -212,8 +212,8 @@ export default function ChatPage() {
           <div style={{ flex: 1, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: '1rem' }}>
             <div style={{ width: 72, height: 72, borderRadius: 22, background: 'rgba(124,58,237,0.1)', border: '1px solid rgba(124,58,237,0.2)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '2rem' }}>💬</div>
             <div style={{ textAlign: 'center' }}>
-              <p style={{ color: '#F8F8FF', fontWeight: 700, marginBottom: '0.3rem', fontSize: '1.1rem' }}>Start chatting with {buddy?.name || 'your buddy'}!</p>
-              <p style={{ color: 'rgba(248,248,255,0.35)', fontSize: '0.88rem' }}>You're event buddies — say hi! 👋</p>
+              <p style={{ color: 'var(--text)', fontWeight: 700, marginBottom: '0.3rem', fontSize: '1.1rem' }}>Start chatting with {buddy?.name || 'your buddy'}!</p>
+              <p style={{ color: 'var(--text-3)', fontSize: '0.88rem' }}>You're event buddies — say hi! 👋</p>
             </div>
             {/* Quick reply suggestions for empty state */}
             <div style={{ display: 'flex', gap: '0.5rem', flexWrap: 'wrap', justifyContent: 'center', marginTop: '0.5rem' }}>
@@ -227,9 +227,9 @@ export default function ChatPage() {
             <div key={date}>
               {/* Date separator */}
               <div style={{ display: 'flex', alignItems: 'center', gap: '1rem', margin: '1rem 0' }}>
-                <div style={{ flex: 1, height: 1, background: 'rgba(255,255,255,0.06)' }} />
-                <span style={{ fontSize: '0.72rem', color: 'rgba(248,248,255,0.25)', fontWeight: 600, padding: '0.2rem 0.75rem', background: 'rgba(255,255,255,0.04)', borderRadius: 99 }}>{date}</span>
-                <div style={{ flex: 1, height: 1, background: 'rgba(255,255,255,0.06)' }} />
+                <div style={{ flex: 1, height: 1, background: 'var(--bg-glass-hover)' }} />
+                <span style={{ fontSize: '0.72rem', color: 'var(--text-3)', fontWeight: 600, padding: '0.2rem 0.75rem', background: 'var(--bg-glass)', borderRadius: 99 }}>{date}</span>
+                <div style={{ flex: 1, height: 1, background: 'var(--bg-glass-hover)' }} />
               </div>
 
               {msgs.map((msg, i) => {
@@ -260,14 +260,14 @@ export default function ChatPage() {
                     <div style={{ maxWidth: '65%' }}>
                       {/* Sender name for first in group (not me) */}
                       {!isMe && isFirstInGroup && (
-                        <div style={{ fontSize: '0.72rem', color: 'rgba(248,248,255,0.35)', marginBottom: '0.25rem', paddingLeft: '0.5rem' }}>{buddy?.name}</div>
+                        <div style={{ fontSize: '0.72rem', color: 'var(--text-3)', marginBottom: '0.25rem', paddingLeft: '0.5rem' }}>{buddy?.name}</div>
                       )}
                       <div style={{
                         padding: '0.7rem 1rem',
                         borderRadius: isMe ? (isFirstInGroup ? '18px 18px 4px 18px' : '18px 4px 4px 18px') : (isFirstInGroup ? '18px 18px 18px 4px' : '4px 18px 18px 4px'),
-                        background: isMe ? 'linear-gradient(135deg,#7C3AED,#EC4899)' : 'rgba(255,255,255,0.08)',
-                        border: isMe ? 'none' : '1px solid rgba(255,255,255,0.09)',
-                        color: '#F8F8FF',
+                        background: isMe ? 'linear-gradient(135deg,#7C3AED,#EC4899)' : 'var(--border)',
+                        border: isMe ? 'none' : '1px solid var(--border)',
+                        color: 'var(--text)',
                         fontSize: '0.92rem',
                         lineHeight: 1.5,
                         wordBreak: 'break-word',
@@ -277,7 +277,7 @@ export default function ChatPage() {
                         {msg.content}
                       </div>
                       {isLastInGroup && (
-                        <div style={{ fontSize: '0.65rem', color: 'rgba(248,248,255,0.2)', marginTop: '0.25rem', textAlign: isMe ? 'right' : 'left', paddingLeft: isMe ? 0 : '0.5rem' }}>
+                        <div style={{ fontSize: '0.65rem', color: 'var(--text-3)', marginTop: '0.25rem', textAlign: isMe ? 'right' : 'left', paddingLeft: isMe ? 0 : '0.5rem' }}>
                           {formatTime(msg.createdAt)}
                           {isMe && msg.isOptimistic && ' · Sending...'}
                           {isMe && !msg.isOptimistic && ' · Sent'}
@@ -297,7 +297,7 @@ export default function ChatPage() {
             <div style={{ width: 30, height: 30, borderRadius: 9, background: 'linear-gradient(135deg,#06B6D4,#7C3AED)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '0.72rem', fontWeight: 700, color: '#fff', flexShrink: 0 }}>
               {buddy?.name?.charAt(0).toUpperCase()}
             </div>
-            <div style={{ padding: '0.65rem 1rem', borderRadius: '18px 18px 18px 4px', background: 'rgba(255,255,255,0.08)', border: '1px solid rgba(255,255,255,0.09)', display: 'flex', gap: '0.3rem', alignItems: 'center' }}>
+            <div style={{ padding: '0.65rem 1rem', borderRadius: '18px 18px 18px 4px', background: 'var(--border)', border: '1px solid var(--border)', display: 'flex', gap: '0.3rem', alignItems: 'center' }}>
               {[0, 0.2, 0.4].map((delay, i) => (
                 <div key={i} className="typing-dot" style={{ animation: `bounce 1.4s ${delay}s ease-in-out infinite` }} />
               ))}
@@ -309,7 +309,7 @@ export default function ChatPage() {
 
       {/* Quick replies */}
       {showQuickReplies && (
-        <div style={{ padding: '0.6rem 1.5rem', background: 'rgba(15,15,26,0.95)', borderTop: '1px solid rgba(255,255,255,0.05)', display: 'flex', gap: '0.5rem', overflowX: 'auto', animation: 'slideUp 0.2s ease' }}>
+        <div style={{ padding: '0.6rem 1.5rem', background: 'rgba(15,15,26,0.95)', borderTop: '1px solid var(--bg-glass-hover)', display: 'flex', gap: '0.5rem', overflowX: 'auto', animation: 'slideUp 0.2s ease' }}>
           {QUICK_REPLIES.map(qr => (
             <button key={qr} className="quick-reply-btn" onClick={() => handleSend(qr)}>{qr}</button>
           ))}
@@ -317,10 +317,10 @@ export default function ChatPage() {
       )}
 
       {/* Input */}
-      <div style={{ padding: '1rem 1.5rem', background: 'rgba(15,15,26,0.95)', borderTop: '1px solid rgba(255,255,255,0.07)', backdropFilter: 'blur(20px)' }}>
+      <div style={{ padding: '1rem 1.5rem', background: 'rgba(15,15,26,0.95)', borderTop: '1px solid var(--border)', backdropFilter: 'blur(20px)' }}>
         <div style={{ display: 'flex', gap: '0.6rem', alignItems: 'flex-end', maxWidth: 900, margin: '0 auto' }}>
           {/* Quick reply toggle */}
-          <button onClick={() => setShowQuickReplies(!showQuickReplies)} style={{ width: 44, height: 44, borderRadius: 12, border: '1px solid rgba(255,255,255,0.1)', background: showQuickReplies ? 'rgba(124,58,237,0.15)' : 'rgba(255,255,255,0.04)', color: showQuickReplies ? '#A78BFA' : 'rgba(248,248,255,0.4)', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '1.1rem', flexShrink: 0, transition: 'all 0.2s' }}>
+          <button onClick={() => setShowQuickReplies(!showQuickReplies)} style={{ width: 44, height: 44, borderRadius: 12, border: '1px solid rgba(255,255,255,0.1)', background: showQuickReplies ? 'rgba(124,58,237,0.15)' : 'var(--bg-glass)', color: showQuickReplies ? '#A78BFA' : 'var(--text-3)', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '1.1rem', flexShrink: 0, transition: 'all 0.2s' }}>
             ⚡
           </button>
           <textarea
@@ -338,7 +338,7 @@ export default function ChatPage() {
             </svg>
           </button>
         </div>
-        <p style={{ textAlign: 'center', fontSize: '0.7rem', color: 'rgba(248,248,255,0.15)', marginTop: '0.4rem' }}>Press Enter to send · Shift+Enter for new line</p>
+        <p style={{ textAlign: 'center', fontSize: '0.7rem', color: 'var(--text-3)', marginTop: '0.4rem' }}>Press Enter to send · Shift+Enter for new line</p>
       </div>
     </div>
   );

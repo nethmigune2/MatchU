@@ -32,7 +32,7 @@ export default function Navbar() {
       <style>{`
         .nav-link-item{font-size:.875rem;font-weight:500;color:rgba(248,248,255,.4);padding:.4rem .75rem;border-radius:8px;transition:all .2s;white-space:nowrap;letter-spacing:-.01em;display:flex;align-items:center;gap:.4rem;}
         .nav-link-item:hover{color:rgba(248,248,255,.8);background:rgba(255,255,255,.05);}
-        .nav-link-item.active{color:#F8F8FF;background:rgba(124,58,237,.15);font-weight:600;}
+        .nav-link-item.active{color:var(--text);background:rgba(124,58,237,.15);font-weight:600;}
         .nav-link-item.active svg{color:#A78BFA;}
         .notif-panel{position:absolute;right:0;top:calc(100% + 12px);width:340px;background:rgba(15,15,26,.98);border:1px solid rgba(124,58,237,.2);border-radius:18px;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.6);backdrop-filter:blur(20px);z-index:200;animation:slideDown .2s ease forwards;}
         @keyframes slideDown{from{opacity:0;transform:translateY(-8px);}to{opacity:1;transform:translateY(0);}}
@@ -63,7 +63,7 @@ export default function Navbar() {
                 <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>
               </svg>
             </div>
-            <span style={{ fontSize:'1.3rem', fontWeight:800, letterSpacing:'-0.03em', color:'#F8F8FF' }}>
+            <span style={{ fontSize:'1.3rem', fontWeight:800, letterSpacing:'-0.03em', color:'var(--text)' }}>
               Match<span style={{ background:'linear-gradient(135deg,#A78BFA,#EC4899)', WebkitBackgroundClip:'text', WebkitTextFillColor:'transparent' }}>U</span>
             </span>
           </Link>
@@ -106,21 +106,21 @@ export default function Navbar() {
                   <div className="notif-panel">
                     <div style={{ padding:'1rem 1.1rem', borderBottom:'1px solid rgba(255,255,255,.06)', display:'flex', alignItems:'center', justifyContent:'space-between' }}>
                       <span style={{ fontWeight:700, fontSize:'0.95rem' }}>Notifications</span>
-                      {notifications.length > 0 && <span style={{ fontSize:'0.75rem', color:'rgba(248,248,255,.3)', cursor:'pointer' }} onClick={markAllRead}>Mark all read</span>}
+                      {notifications.length > 0 && <span style={{ fontSize:'0.75rem', color:'var(--text-3)', cursor:'pointer' }} onClick={markAllRead}>Mark all read</span>}
                     </div>
                     {notifications.length === 0 ? (
                       <div style={{ padding:'2rem', textAlign:'center' }}>
                         <div style={{ display:'flex', justifyContent:'center', marginBottom:'0.75rem', opacity:0.3 }}><Bell size={32} strokeWidth={1.5} /></div>
-                        <p style={{ color:'rgba(248,248,255,.3)', fontSize:'0.88rem' }}>No notifications yet</p>
+                        <p style={{ color:'var(--text-3)', fontSize:'0.88rem' }}>No notifications yet</p>
                       </div>
                     ) : (
                       notifications.slice(0, 8).map((n, i) => (
                         <div key={i} className="notif-item">
                           <div style={{ display:'flex', gap:'0.6rem', alignItems:'flex-start' }}>
-                            <div style={{ width:8, height:8, borderRadius:'50%', background: n.isRead ? 'rgba(255,255,255,.15)' : '#7C3AED', flexShrink:0, marginTop:5 }} />
+                            <div style={{ width:8, height:8, borderRadius:'50%', background: n.isRead ? 'var(--border)' : '#7C3AED', flexShrink:0, marginTop:5 }} />
                             <div>
-                              <p style={{ fontSize:'0.85rem', color: n.isRead ? 'rgba(248,248,255,.45)' : 'rgba(248,248,255,.85)', lineHeight:1.4, marginBottom:'0.2rem' }}>{n.message}</p>
-                              <p style={{ fontSize:'0.72rem', color:'rgba(248,248,255,.25)' }}>
+                              <p style={{ fontSize:'0.85rem', color: n.isRead ? 'var(--text-2)' : 'var(--text)', lineHeight:1.4, marginBottom:'0.2rem' }}>{n.message}</p>
+                              <p style={{ fontSize:'0.72rem', color:'var(--text-3)' }}>
                                 {new Date(n.createdAt).toLocaleString('en-US', { month:'short', day:'numeric', hour:'2-digit', minute:'2-digit' })}
                               </p>
                             </div>

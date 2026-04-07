@@ -107,7 +107,7 @@ export default function EventDetailPage() {
   const categoryColors = {
     sports: '#10B981', music: '#EC4899', tech: '#06B6D4',
     art: '#F59E0B', gaming: '#A78BFA', photography: '#F87171',
-    food: '#FB923C', other: 'rgba(248,248,255,0.4)',
+    food: '#FB923C', other: 'var(--text-3)',
   };
 
   if (loading) return (
@@ -132,7 +132,7 @@ export default function EventDetailPage() {
         @keyframes spin{from{transform:rotate(0deg);}to{transform:rotate(360deg);}}
         @keyframes fadeUp{from{opacity:0;transform:translateY(12px);}to{opacity:1;transform:translateY(0);}}
         .participant-row-item { display:flex; align-items:center; gap:0.75rem; padding:0.75rem; border-radius:12px; transition:background 0.15s; }
-        .participant-row-item:hover { background:rgba(255,255,255,0.03); }
+        .participant-row-item:hover { background:var(--bg-glass); }
         .match-bar-fill { height:100%; border-radius:99px; transition:width 0.8s cubic-bezier(0.34,1.56,0.64,1); }
       `}</style>
 
@@ -144,18 +144,18 @@ export default function EventDetailPage() {
         <div style={{ display: 'flex', flexDirection: 'column', gap: '1.25rem' }}>
 
           {/* Event info card */}
-          <div style={{ background: 'rgba(255,255,255,0.02)', border: '1px solid rgba(255,255,255,0.07)', borderRadius: 20, overflow: 'hidden' }}>
+          <div style={{ background: 'var(--bg-glass)', border: '1px solid var(--border)', borderRadius: 20, overflow: 'hidden' }}>
             {/* Color top bar */}
             <div style={{ height: 4, background: `linear-gradient(90deg, ${catColor}, transparent)` }} />
             <div style={{ padding: '1.5rem' }}>
               <div style={{ display: 'flex', gap: '0.6rem', marginBottom: '1rem', flexWrap: 'wrap', alignItems: 'center' }}>
                 <span style={{ fontSize: '0.75rem', padding: '0.25rem 0.75rem', borderRadius: 99, background: `${catColor}20`, color: catColor, border: `1px solid ${catColor}40`, fontWeight: 600 }}>{event.category}</span>
-                {isPast && <span style={{ fontSize: '0.75rem', padding: '0.25rem 0.75rem', borderRadius: 99, background: 'rgba(255,255,255,0.06)', color: 'rgba(248,248,255,0.4)', border: '1px solid rgba(255,255,255,0.1)' }}>Past Event</span>}
+                {isPast && <span style={{ fontSize: '0.75rem', padding: '0.25rem 0.75rem', borderRadius: 99, background: 'var(--bg-glass-hover)', color: 'var(--text-3)', border: '1px solid rgba(255,255,255,0.1)' }}>Past Event</span>}
                 {isJoined && <span style={{ fontSize: '0.8rem', color: '#10B981', fontWeight: 600 }}>✓ You're attending</span>}
               </div>
 
               <h1 style={{ fontSize: '1.7rem', fontWeight: 800, letterSpacing: '-0.03em', marginBottom: '0.75rem' }}>{event.title}</h1>
-              <p style={{ color: 'rgba(248,248,255,0.5)', marginBottom: '1.25rem', lineHeight: 1.7, fontSize: '0.95rem' }}>{event.description}</p>
+              <p style={{ color: 'var(--text-2)', marginBottom: '1.25rem', lineHeight: 1.7, fontSize: '0.95rem' }}>{event.description}</p>
 
               <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem', marginBottom: '1.5rem' }}>
                 {[
@@ -164,7 +164,7 @@ export default function EventDetailPage() {
                   { icon: '👥', label: `${event.participants?.length} / ${event.maxParticipants} participants` },
                   { icon: '🧑', label: `Organized by ${event.createdBy?.name}` },
                 ].map(({ icon, label }) => (
-                  <div key={label} style={{ display: 'flex', alignItems: 'center', gap: '0.6rem', fontSize: '0.88rem', color: 'rgba(248,248,255,0.5)' }}>
+                  <div key={label} style={{ display: 'flex', alignItems: 'center', gap: '0.6rem', fontSize: '0.88rem', color: 'var(--text-2)' }}>
                     <span style={{ fontSize: '1rem' }}>{icon}</span> {label}
                   </div>
                 ))}
@@ -172,14 +172,14 @@ export default function EventDetailPage() {
 
               {/* Capacity bar */}
               <div style={{ marginBottom: '1.5rem' }}>
-                <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.8rem', color: 'rgba(248,248,255,0.4)', marginBottom: '0.4rem' }}>
+                <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.8rem', color: 'var(--text-3)', marginBottom: '0.4rem' }}>
                   <span>Capacity</span>
-                  <span style={{ color: event.participants?.length >= event.maxParticipants ? '#EF4444' : 'rgba(248,248,255,0.4)' }}>
+                  <span style={{ color: event.participants?.length >= event.maxParticipants ? '#EF4444' : 'var(--text-3)' }}>
                     {event.participants?.length} / {event.maxParticipants}
                     {event.participants?.length >= event.maxParticipants && ' — FULL'}
                   </span>
                 </div>
-                <div style={{ height: 6, background: 'rgba(255,255,255,0.06)', borderRadius: 99 }}>
+                <div style={{ height: 6, background: 'var(--bg-glass-hover)', borderRadius: 99 }}>
                   <div className="match-bar-fill" style={{
                     width: `${Math.min((event.participants?.length / event.maxParticipants) * 100, 100)}%`,
                     background: event.participants?.length >= event.maxParticipants
@@ -204,7 +204,7 @@ export default function EventDetailPage() {
           </div>
 
           {/* Participants */}
-          <div style={{ background: 'rgba(255,255,255,0.02)', border: '1px solid rgba(255,255,255,0.07)', borderRadius: 20, padding: '1.5rem' }}>
+          <div style={{ background: 'var(--bg-glass)', border: '1px solid var(--border)', borderRadius: 20, padding: '1.5rem' }}>
             <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '1.25rem' }}>
               <h2 style={{ fontSize: '1rem', fontWeight: 700 }}>Participants ({event.participants?.length})</h2>
               {/* Stacked avatars */}
@@ -220,7 +220,7 @@ export default function EventDetailPage() {
                   }}>{p.name?.charAt(0).toUpperCase()}</div>
                 ))}
                 {event.participants?.length > 5 && (
-                  <div style={{ width: 28, height: 28, borderRadius: '50%', background: 'rgba(255,255,255,0.1)', border: '2px solid #080812', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '0.65rem', color: 'rgba(248,248,255,0.6)', marginLeft: -8 }}>+{event.participants.length - 5}</div>
+                  <div style={{ width: 28, height: 28, borderRadius: '50%', background: 'rgba(255,255,255,0.1)', border: '2px solid #080812', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '0.65rem', color: 'var(--text-2)', marginLeft: -8 }}>+{event.participants.length - 5}</div>
                 )}
               </div>
             </div>
@@ -239,11 +239,11 @@ export default function EventDetailPage() {
                     <div style={{ flex: 1, minWidth: 0 }}>
                       <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', marginBottom: '0.25rem' }}>
                         <span style={{ fontWeight: 600, fontSize: '0.9rem' }}>{participant.name}</span>
-                        {isMe && <span style={{ fontSize: '0.75rem', color: 'rgba(248,248,255,0.3)' }}>(you)</span>}
+                        {isMe && <span style={{ fontSize: '0.75rem', color: 'var(--text-3)' }}>(you)</span>}
                       </div>
                       <div style={{ display: 'flex', gap: '0.3rem', flexWrap: 'wrap' }}>
                         {participant.interests?.slice(0, 3).map(i => (
-                          <span key={i} style={{ fontSize: '0.7rem', padding: '0.1rem 0.5rem', borderRadius: 99, background: 'rgba(255,255,255,0.05)', border: '1px solid rgba(255,255,255,0.08)', color: 'rgba(248,248,255,0.4)' }}>{i}</span>
+                          <span key={i} style={{ fontSize: '0.7rem', padding: '0.1rem 0.5rem', borderRadius: 99, background: 'var(--bg-glass-hover)', border: '1px solid var(--border)', color: 'var(--text-3)' }}>{i}</span>
                         ))}
                       </div>
                     </div>
@@ -252,7 +252,7 @@ export default function EventDetailPage() {
                         <div>
                           {status === 'pending' && <span style={{ fontSize: '0.78rem', color: '#F59E0B', fontWeight: 600 }}>Pending</span>}
                           {status === 'accepted' && <span style={{ fontSize: '0.78rem', color: '#10B981', fontWeight: 600 }}>✓ Buddies</span>}
-                          {status === 'rejected' && <span style={{ fontSize: '0.78rem', color: 'rgba(248,248,255,0.3)' }}>Declined</span>}
+                          {status === 'rejected' && <span style={{ fontSize: '0.78rem', color: 'var(--text-3)' }}>Declined</span>}
                           {!status && (
                             <button onClick={() => openBuddyModal(participant._id, participant.name)}
                               className="btn btn-primary btn-xs"
@@ -278,7 +278,7 @@ export default function EventDetailPage() {
 
               <div style={{ marginBottom: '1.25rem' }}>
                 <h2 style={{ fontSize: '1rem', fontWeight: 700, marginBottom: '0.25rem' }}>✨ Suggested Buddies</h2>
-                <p style={{ fontSize: '0.8rem', color: 'rgba(248,248,255,0.35)' }}>Ranked by shared interests</p>
+                <p style={{ fontSize: '0.8rem', color: 'var(--text-3)' }}>Ranked by shared interests</p>
               </div>
 
               <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
@@ -289,9 +289,9 @@ export default function EventDetailPage() {
                   const pct = Math.round((sharedInterests.length / maxInterests) * 100);
 
                   return (
-                    <div key={suggestion._id} style={{ padding: '1rem', background: 'rgba(255,255,255,0.03)', borderRadius: 14, border: '1px solid rgba(255,255,255,0.06)', transition: 'border-color 0.2s' }}
+                    <div key={suggestion._id} style={{ padding: '1rem', background: 'var(--bg-glass)', borderRadius: 14, border: '1px solid var(--bg-glass-hover)', transition: 'border-color 0.2s' }}
                       onMouseEnter={e => e.currentTarget.style.borderColor = 'rgba(124,58,237,0.3)'}
-                      onMouseLeave={e => e.currentTarget.style.borderColor = 'rgba(255,255,255,0.06)'}>
+                      onMouseLeave={e => e.currentTarget.style.borderColor = 'var(--bg-glass-hover)'}>
 
                       <div style={{ display: 'flex', alignItems: 'center', gap: '0.65rem', marginBottom: '0.6rem' }}>
                         <div style={{ width: 34, height: 34, borderRadius: 9, background: `hsl(${suggestion._id.charCodeAt(0) * 7 % 360},60%,50%)`, display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '0.85rem', fontWeight: 700, color: '#fff', flexShrink: 0 }}>
@@ -301,12 +301,12 @@ export default function EventDetailPage() {
                           <div style={{ fontWeight: 700, fontSize: '0.9rem' }}>{suggestion.name}</div>
                           <div style={{ fontSize: '0.75rem', color: '#A78BFA', fontWeight: 600 }}>{sharedInterests.length} shared interest{sharedInterests.length !== 1 ? 's' : ''}</div>
                         </div>
-                        <div style={{ fontSize: '0.85rem', fontWeight: 800, color: pct >= 70 ? '#10B981' : pct >= 40 ? '#F59E0B' : 'rgba(248,248,255,0.4)' }}>{pct}%</div>
+                        <div style={{ fontSize: '0.85rem', fontWeight: 800, color: pct >= 70 ? '#10B981' : pct >= 40 ? '#F59E0B' : 'var(--text-3)' }}>{pct}%</div>
                       </div>
 
                       {/* Match percentage bar */}
                       <div style={{ marginBottom: '0.75rem' }}>
-                        <div style={{ height: 5, background: 'rgba(255,255,255,0.06)', borderRadius: 99, overflow: 'hidden' }}>
+                        <div style={{ height: 5, background: 'var(--bg-glass-hover)', borderRadius: 99, overflow: 'hidden' }}>
                           <div className="match-bar-fill" style={{
                             width: `${pct}%`,
                             background: pct >= 70
@@ -341,9 +341,9 @@ export default function EventDetailPage() {
               </div>
             </div>
           ) : !isJoined && !isPast ? (
-            <div style={{ background: 'rgba(255,255,255,0.02)', border: '1px solid rgba(255,255,255,0.07)', borderRadius: 20, padding: '2rem', textAlign: 'center' }}>
+            <div style={{ background: 'var(--bg-glass)', border: '1px solid var(--border)', borderRadius: 20, padding: '2rem', textAlign: 'center' }}>
               <div style={{ fontSize: '2.5rem', marginBottom: '0.75rem' }}>🤝</div>
-              <p style={{ color: 'rgba(248,248,255,0.4)', marginBottom: '1.25rem', fontSize: '0.9rem', lineHeight: 1.6 }}>
+              <p style={{ color: 'var(--text-3)', marginBottom: '1.25rem', fontSize: '0.9rem', lineHeight: 1.6 }}>
                 Join this event to see buddy suggestions based on shared interests!
               </p>
               <button onClick={handleJoin} className="btn btn-primary" style={{ width: '100%', justifyContent: 'center' }} disabled={actionLoading === 'join'}>
@@ -368,13 +368,13 @@ export default function EventDetailPage() {
               to { opacity: 1; transform: scale(1) translateY(0); }
             }
             .buddy-input {
-              width: 100%; background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08);
-              border-radius: 12px; color: #F8F8FF; padding: 0.85rem 1.1rem; font-size: 0.95rem;
+              width: 100%; background: var(--bg-glass); border: 1px solid var(--border);
+              border-radius: 12px; color: var(--text); padding: 0.85rem 1.1rem; font-size: 0.95rem;
               transition: all 0.2s; outline: none; font-family: 'Plus Jakarta Sans', sans-serif;
               resize: vertical; min-height: 80px;
             }
             .buddy-input:focus { border-color: #7C3AED; background: rgba(124,58,237,0.08); box-shadow: 0 0 0 3px rgba(124,58,237,0.15); }
-            .buddy-input::placeholder { color: rgba(248,248,255,0.25); }
+            .buddy-input::placeholder { color: var(--text-3); }
           `}</style>
           <div style={{
             background: '#0F0F1A',
@@ -402,17 +402,17 @@ export default function EventDetailPage() {
               }}>
                 🤝
               </div>
-              <h3 style={{ fontSize: '1.2rem', fontWeight: 800, color: '#F8F8FF', marginBottom: '0.5rem', letterSpacing: '-0.02em' }}>
+              <h3 style={{ fontSize: '1.2rem', fontWeight: 800, color: 'var(--text)', marginBottom: '0.5rem', letterSpacing: '-0.02em' }}>
                 Send Buddy Request
               </h3>
-              <p style={{ fontSize: '0.9rem', color: 'rgba(248,248,255,0.5)', lineHeight: 1.6 }}>
+              <p style={{ fontSize: '0.9rem', color: 'var(--text-2)', lineHeight: 1.6 }}>
                 Add a personal message to connect with <strong>{buddyModal.receiverName}</strong>
               </p>
             </div>
 
             <div style={{ marginBottom: '1.5rem' }}>
-              <label style={{ display: 'block', marginBottom: '0.5rem', fontSize: '0.83rem', fontWeight: 600, color: 'rgba(248,248,255,0.5)' }}>
-                Personal Message <span style={{ fontWeight: 400, color: 'rgba(248,248,255,0.25)' }}>(optional)</span>
+              <label style={{ display: 'block', marginBottom: '0.5rem', fontSize: '0.83rem', fontWeight: 600, color: 'var(--text-2)' }}>
+                Personal Message <span style={{ fontWeight: 400, color: 'var(--text-3)' }}>(optional)</span>
               </label>
               <textarea
                 className="buddy-input"
@@ -422,7 +422,7 @@ export default function EventDetailPage() {
                 maxLength={200}
                 rows={3}
               />
-              <div style={{ fontSize: '0.75rem', color: 'rgba(248,248,255,0.3)', textAlign: 'right', marginTop: '0.25rem' }}>
+              <div style={{ fontSize: '0.75rem', color: 'var(--text-3)', textAlign: 'right', marginTop: '0.25rem' }}>
                 {buddyModal.message.length}/200
               </div>
             </div>
@@ -433,13 +433,13 @@ export default function EventDetailPage() {
                 style={{
                   flex: 1, padding: '0.85rem', borderRadius: 12,
                   border: '1px solid rgba(255,255,255,0.1)',
-                  background: 'rgba(255,255,255,0.04)',
-                  color: 'rgba(248,248,255,0.6)', fontSize: '0.95rem', fontWeight: 600,
+                  background: 'var(--bg-glass)',
+                  color: 'var(--text-2)', fontSize: '0.95rem', fontWeight: 600,
                   cursor: 'pointer', fontFamily: 'inherit',
                   transition: 'all 0.2s',
                 }}
-                onMouseEnter={e => e.target.style.background = 'rgba(255,255,255,0.08)'}
-                onMouseLeave={e => e.target.style.background = 'rgba(255,255,255,0.04)'}
+                onMouseEnter={e => e.target.style.background = 'var(--border)'}
+                onMouseLeave={e => e.target.style.background = 'var(--bg-glass)'}
               >
                 Cancel
               </button>

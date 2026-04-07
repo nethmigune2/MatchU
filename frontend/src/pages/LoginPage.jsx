@@ -58,9 +58,9 @@ export default function LoginPage() {
         @keyframes grid-scroll { 0%{transform:translateY(0);} 100%{transform:translateY(40px);} }
         @keyframes fadeUp { from{opacity:0;transform:translateY(16px);} to{opacity:1;transform:translateY(0);} }
         @keyframes ping { 0%{transform:scale(1);opacity:1;} 75%,100%{transform:scale(2);opacity:0;} }
-        .login-input { width:100%; background:rgba(255,255,255,0.04); border:1px solid rgba(255,255,255,0.08); border-radius:12px; color:#F8F8FF; padding:0.9rem 1.1rem; font-size:0.95rem; transition:all 0.25s; outline:none; font-family:inherit; box-sizing:border-box; }
+        .login-input { width:100%; background:var(--bg-glass); border:1px solid var(--border); border-radius:12px; color:var(--text); padding:0.9rem 1.1rem; font-size:0.95rem; transition:all 0.25s; outline:none; font-family:inherit; box-sizing:border-box; }
         .login-input:focus { border-color:#7C3AED; background:rgba(124,58,237,0.08); box-shadow:0 0 0 3px rgba(124,58,237,0.15); }
-        .login-input::placeholder { color:rgba(248,248,255,0.25); }
+        .login-input::placeholder { color:var(--text-3); }
         .sign-in-btn { width:100%; padding:0.95rem; border-radius:12px; border:none; background:linear-gradient(135deg,#7C3AED 0%,#EC4899 100%); color:#fff; font-size:1rem; font-weight:700; cursor:pointer; transition:all 0.25s; font-family:inherit; box-shadow:0 4px 24px rgba(124,58,237,0.4); display:flex; align-items:center; justify-content:center; gap:0.5rem; }
         .sign-in-btn:hover:not(:disabled) { transform:translateY(-2px); box-shadow:0 8px 40px rgba(124,58,237,0.55); }
         .sign-in-btn:disabled { opacity:0.5; cursor:not-allowed; }
@@ -88,7 +88,7 @@ export default function LoginPage() {
             Stop attending<br />events{' '}
             <span style={{ background:'linear-gradient(135deg,#A78BFA,#EC4899)', WebkitBackgroundClip:'text', WebkitTextFillColor:'transparent' }}>alone.</span>
           </h1>
-          <p style={{ fontSize:'0.97rem', color:'rgba(248,248,255,0.5)', lineHeight:1.7, marginBottom:'1.75rem', maxWidth:360 }}>
+          <p style={{ fontSize:'0.97rem', color:'var(--text-2)', lineHeight:1.7, marginBottom:'1.75rem', maxWidth:360 }}>
             MatchU connects you with students who share your interests.
           </p>
 
@@ -96,7 +96,7 @@ export default function LoginPage() {
             {stats.map(({ value, label }) => (
               <div key={label}>
                 <div style={{ fontSize:'1.8rem', fontWeight:800, color:'#fff', letterSpacing:'-0.03em' }}>{value}</div>
-                <div style={{ fontSize:'0.78rem', color:'rgba(248,248,255,0.35)', fontWeight:500 }}>{label}</div>
+                <div style={{ fontSize:'0.78rem', color:'var(--text-3)', fontWeight:500 }}>{label}</div>
               </div>
             ))}
           </div>
@@ -106,20 +106,20 @@ export default function LoginPage() {
               <div style={{ width:30, height:30, borderRadius:'50%', background:'linear-gradient(135deg,#7C3AED,#EC4899)', display:'flex', alignItems:'center', justifyContent:'center', fontSize:'0.72rem', fontWeight:700, color:'#fff', flexShrink:0 }}>K</div>
               <div style={{ flex:1 }}>
                 <div style={{ display:'flex', alignItems:'center', justifyContent:'space-between' }}>
-                  <span style={{ fontSize:'0.82rem', fontWeight:600, color:'#F8F8FF' }}>Kavya S.</span>
+                  <span style={{ fontSize:'0.82rem', fontWeight:600, color:'var(--text)' }}>Kavya S.</span>
                   <StarRating />
                 </div>
-                <p style={{ fontSize:'0.76rem', color:'rgba(248,248,255,0.45)', marginTop:2 }}>"Found my study buddy in 5 mins!"</p>
+                <p style={{ fontSize:'0.76rem', color:'var(--text-2)', marginTop:2 }}>"Found my study buddy in 5 mins!"</p>
               </div>
             </div>
             <div style={{ background:'rgba(15,15,26,0.9)', border:'1px solid rgba(255,255,255,0.1)', borderRadius:14, padding:'10px 14px', display:'flex', alignItems:'center', gap:'0.75rem' }}>
               <div style={{ width:30, height:30, borderRadius:'50%', background:'linear-gradient(135deg,#06B6D4,#7C3AED)', display:'flex', alignItems:'center', justifyContent:'center', fontSize:'0.72rem', fontWeight:700, color:'#fff', flexShrink:0 }}>R</div>
               <div style={{ flex:1 }}>
                 <div style={{ display:'flex', alignItems:'center', justifyContent:'space-between' }}>
-                  <span style={{ fontSize:'0.82rem', fontWeight:600, color:'#F8F8FF' }}>Roshan M.</span>
+                  <span style={{ fontSize:'0.82rem', fontWeight:600, color:'var(--text)' }}>Roshan M.</span>
                   <StarRating count={4} />
                 </div>
-                <p style={{ fontSize:'0.76rem', color:'rgba(248,248,255,0.45)', marginTop:2 }}>"Never went to an event alone again!"</p>
+                <p style={{ fontSize:'0.76rem', color:'var(--text-2)', marginTop:2 }}>"Never went to an event alone again!"</p>
               </div>
             </div>
           </div>
@@ -127,11 +127,11 @@ export default function LoginPage() {
       </div>
 
       {/* RIGHT PANEL */}
-      <div style={{ display:'flex', alignItems:'center', justifyContent:'center', padding:'2rem', background:'rgba(8,8,18,0.6)', borderLeft:'1px solid rgba(255,255,255,0.04)' }}>
+      <div style={{ display:'flex', alignItems:'center', justifyContent:'center', padding:'2rem', background:'rgba(8,8,18,0.6)', borderLeft:'1px solid var(--bg-glass)' }}>
         <div style={{ width:'100%', maxWidth:420 }}>
           <div style={{ marginBottom:'2rem', animation:'fadeUp 0.5s ease forwards' }}>
             <h2 style={{ fontSize:'1.9rem', fontWeight:800, letterSpacing:'-0.03em', marginBottom:'0.4rem' }}>Welcome back</h2>
-            <p style={{ color:'rgba(248,248,255,0.4)', fontSize:'0.95rem' }}>Sign in to find your event buddy</p>
+            <p style={{ color:'var(--text-3)', fontSize:'0.95rem' }}>Sign in to find your event buddy</p>
           </div>
 
           {error && (
@@ -148,7 +148,7 @@ export default function LoginPage() {
             style={{ display:'flex', flexDirection:'column', gap:'1rem' }}
           >
             <div style={{ animation:'fadeUp 0.5s 0.1s ease both' }}>
-              <label style={{ display:'block', marginBottom:'0.5rem', fontSize:'0.85rem', fontWeight:600, color:'rgba(248,248,255,0.6)' }}>
+              <label style={{ display:'block', marginBottom:'0.5rem', fontSize:'0.85rem', fontWeight:600, color:'var(--text-2)' }}>
                 Email address
               </label>
               <input
@@ -165,7 +165,7 @@ export default function LoginPage() {
 
             <div style={{ animation:'fadeUp 0.5s 0.2s ease both' }}>
               <div style={{ display:'flex', justifyContent:'space-between', alignItems:'center', marginBottom:'0.5rem' }}>
-                <label style={{ fontSize:'0.85rem', fontWeight:600, color:'rgba(248,248,255,0.6)' }}>Password</label>
+                <label style={{ fontSize:'0.85rem', fontWeight:600, color:'var(--text-2)' }}>Password</label>
                 <Link to="/forgot-password" style={{ fontSize:'0.82rem', color:'#A78BFA', fontWeight:600 }}>Forgot password?</Link>
               </div>
               <input
@@ -192,9 +192,9 @@ export default function LoginPage() {
           </form>
 
           <div style={{ display:'flex', alignItems:'center', gap:'1rem', margin:'1.5rem 0', animation:'fadeUp 0.5s 0.4s ease both' }}>
-            <div style={{ flex:1, height:1, background:'rgba(255,255,255,0.06)' }} />
-            <span style={{ fontSize:'0.8rem', color:'rgba(248,248,255,0.25)', fontWeight:500 }}>New to MatchU?</span>
-            <div style={{ flex:1, height:1, background:'rgba(255,255,255,0.06)' }} />
+            <div style={{ flex:1, height:1, background:'var(--bg-glass-hover)' }} />
+            <span style={{ fontSize:'0.8rem', color:'var(--text-3)', fontWeight:500 }}>New to MatchU?</span>
+            <div style={{ flex:1, height:1, background:'var(--bg-glass-hover)' }} />
           </div>
 
           <div style={{ animation:'fadeUp 0.5s 0.5s ease both' }}>

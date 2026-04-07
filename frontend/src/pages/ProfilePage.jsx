@@ -114,12 +114,12 @@ export default function ProfilePage() {
       <style>{`
         @keyframes fadeUp{from{opacity:0;transform:translateY(12px);}to{opacity:1;transform:translateY(0);}}
         @keyframes spin{from{transform:rotate(0deg);}to{transform:rotate(360deg);}}
-        .p-input{width:100%;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08);border-radius:12px;color:#F8F8FF;padding:0.85rem 1rem;font-size:0.95rem;transition:all 0.2s;outline:none;font-family:inherit;}
+        .p-input{width:100%;background:var(--bg-glass);border:1px solid var(--border);border-radius:12px;color:var(--text);padding:0.85rem 1rem;font-size:0.95rem;transition:all 0.2s;outline:none;font-family:inherit;}
         .p-input:focus{border-color:#7C3AED;background:rgba(124,58,237,0.08);box-shadow:0 0 0 3px rgba(124,58,237,0.12);}
-        .p-input::placeholder{color:rgba(248,248,255,0.25);}
+        .p-input::placeholder{color:var(--text-3);}
         .p-input.err{border-color:rgba(239,68,68,0.5);}
-        .p-label{display:block;margin-bottom:0.5rem;font-size:0.85rem;font-weight:600;color:rgba(248,248,255,0.55);}
-        .interest-btn{display:flex;flex-direction:column;align-items:center;gap:0.4rem;padding:0.85rem 0.5rem;border-radius:14px;border:1px solid rgba(255,255,255,0.07);background:rgba(255,255,255,0.03);cursor:pointer;transition:all 0.2s;font-family:inherit;color:rgba(248,248,255,0.5);font-size:0.78rem;font-weight:500;}
+        .p-label{display:block;margin-bottom:0.5rem;font-size:0.85rem;font-weight:600;color:var(--text-2);}
+        .interest-btn{display:flex;flex-direction:column;align-items:center;gap:0.4rem;padding:0.85rem 0.5rem;border-radius:14px;border:1px solid var(--border);background:var(--bg-glass);cursor:pointer;transition:all 0.2s;font-family:inherit;color:var(--text-2);font-size:0.78rem;font-weight:500;}
         .interest-btn:hover{border-color:rgba(124,58,237,0.3);background:rgba(124,58,237,0.06);}
         .interest-btn.sel{border-color:rgba(124,58,237,0.6);background:rgba(124,58,237,0.15);color:#A78BFA;}
         .photo-drop{border:2px dashed rgba(124,58,237,0.3);border-radius:14px;padding:1.25rem;text-align:center;cursor:pointer;transition:all 0.2s;background:rgba(124,58,237,0.03);}
@@ -127,14 +127,14 @@ export default function ProfilePage() {
         .save-btn{width:100%;padding:1rem;border-radius:14px;border:none;background:linear-gradient(135deg,#7C3AED,#EC4899);color:#fff;font-size:1rem;font-weight:700;cursor:pointer;transition:all 0.25s;font-family:inherit;box-shadow:0 4px 24px rgba(124,58,237,0.4);}
         .save-btn:hover:not(:disabled){transform:translateY(-2px);box-shadow:0 8px 40px rgba(124,58,237,0.55);}
         .save-btn:disabled{opacity:0.5;cursor:not-allowed;}
-        .section{background:rgba(255,255,255,0.02);border:1px solid rgba(255,255,255,0.07);border-radius:20px;padding:1.5rem;margin-bottom:1.25rem;}
-        .section-title{font-size:1rem;font-weight:700;color:#F8F8FF;margin-bottom:1.25rem;display:flex;align-items:center;gap:0.5rem;}
+        .section{background:var(--bg-glass);border:1px solid var(--border);border-radius:20px;padding:1.5rem;margin-bottom:1.25rem;}
+        .section-title{font-size:1rem;font-weight:700;color:var(--text);margin-bottom:1.25rem;display:flex;align-items:center;gap:0.5rem;}
       `}</style>
 
       {/* Header */}
       <div style={{ marginBottom: '2rem' }}>
         <h1 style={{ fontSize: '1.8rem', fontWeight: 800, letterSpacing: '-0.03em', marginBottom: '0.3rem' }}>Your Profile</h1>
-        <p style={{ color: 'rgba(248,248,255,0.4)', fontSize: '0.9rem' }}>A complete profile gets better buddy matches</p>
+        <p style={{ color: 'var(--text-3)', fontSize: '0.9rem' }}>A complete profile gets better buddy matches</p>
       </div>
 
       {/* Completion steps */}
@@ -148,9 +148,9 @@ export default function ProfilePage() {
         </div>
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3,1fr)', gap: '0.5rem' }}>
           {steps.map(({ label, done, icon }) => (
-            <div key={label} style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', padding: '0.5rem', borderRadius: 10, background: done ? 'rgba(16,185,129,0.06)' : 'rgba(255,255,255,0.02)', border: `1px solid ${done ? 'rgba(16,185,129,0.2)' : 'rgba(255,255,255,0.06)'}` }}>
+            <div key={label} style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', padding: '0.5rem', borderRadius: 10, background: done ? 'rgba(16,185,129,0.06)' : 'var(--bg-glass)', border: `1px solid ${done ? 'rgba(16,185,129,0.2)' : 'var(--bg-glass-hover)'}` }}>
               <span style={{ fontSize: '0.9rem' }}>{done ? '✅' : icon}</span>
-              <span style={{ fontSize: '0.78rem', color: done ? '#10B981' : 'rgba(248,248,255,0.4)', fontWeight: done ? 600 : 400 }}>{label}</span>
+              <span style={{ fontSize: '0.78rem', color: done ? '#10B981' : 'var(--text-3)', fontWeight: done ? 600 : 400 }}>{label}</span>
             </div>
           ))}
         </div>
@@ -185,8 +185,8 @@ export default function ProfilePage() {
             <input ref={fileInputRef} type="file" accept="image/*" style={{ display: 'none' }} onChange={e => processPhoto(e.target.files[0])} />
             <div className={`photo-drop ${isDragging ? 'drag' : ''}`} onClick={() => fileInputRef.current?.click()} onDrop={e => { e.preventDefault(); setIsDragging(false); processPhoto(e.dataTransfer.files[0]); }} onDragOver={e => { e.preventDefault(); setIsDragging(true); }} onDragLeave={() => setIsDragging(false)}>
               <div style={{ fontSize: '1.5rem', marginBottom: '0.4rem' }}>📸</div>
-              <p style={{ fontSize: '0.85rem', color: 'rgba(248,248,255,0.6)', fontWeight: 600, marginBottom: '0.2rem' }}>Click or drag & drop</p>
-              <p style={{ fontSize: '0.75rem', color: 'rgba(248,248,255,0.3)' }}>JPG, PNG · Max 2MB</p>
+              <p style={{ fontSize: '0.85rem', color: 'var(--text-2)', fontWeight: 600, marginBottom: '0.2rem' }}>Click or drag & drop</p>
+              <p style={{ fontSize: '0.75rem', color: 'var(--text-3)' }}>JPG, PNG · Max 2MB</p>
             </div>
             {previewPhoto && (
               <button onClick={removePhoto} disabled={photoUploading} style={{ marginTop: '0.5rem', width: '100%', padding: '0.45rem', borderRadius: 8, border: '1px solid rgba(239,68,68,0.25)', background: 'rgba(239,68,68,0.06)', color: '#FCA5A5', fontSize: '0.8rem', fontWeight: 600, cursor: 'pointer', fontFamily: 'inherit' }}>
@@ -207,7 +207,7 @@ export default function ProfilePage() {
             {errors.name && <p style={{ fontSize: '0.78rem', color: '#FCA5A5', marginTop: '0.3rem' }}>⚠ {errors.name}</p>}
           </div>
           <div>
-            <label className="p-label">Bio <span style={{ color: 'rgba(248,248,255,0.3)', fontWeight: 400 }}>({form.bio.length}/200)</span></label>
+            <label className="p-label">Bio <span style={{ color: 'var(--text-3)', fontWeight: 400 }}>({form.bio.length}/200)</span></label>
             <textarea className={`p-input ${errors.bio ? 'err' : ''}`} value={form.bio} onChange={e => { setForm({ ...form, bio: e.target.value }); setErrors(p => ({ ...p, bio: '' })); }} placeholder="Tell other students about yourself..." rows={3} style={{ resize: 'vertical', minHeight: 80 }} />
             {errors.bio && <p style={{ fontSize: '0.78rem', color: '#FCA5A5', marginTop: '0.3rem' }}>⚠ {errors.bio}</p>}
           </div>
@@ -238,7 +238,7 @@ export default function ProfilePage() {
             <span style={{ fontSize: '0.82rem', color: '#10B981', fontWeight: 600 }}>✓ {form.interests.length} selected</span>
           )}
         </div>
-        <p style={{ fontSize: '0.82rem', color: 'rgba(248,248,255,0.35)', marginBottom: '1rem' }}>Used for buddy matching — the more accurate, the better your matches!</p>
+        <p style={{ fontSize: '0.82rem', color: 'var(--text-3)', marginBottom: '1rem' }}>Used for buddy matching — the more accurate, the better your matches!</p>
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4,1fr)', gap: '0.6rem', marginBottom: '0.75rem' }}>
           {INTERESTS.map(({ id, label, emoji }) => (
             <button key={id} type="button" className={`interest-btn ${form.interests.includes(id) ? 'sel' : ''}`} onClick={() => toggleInterest(id)}>
