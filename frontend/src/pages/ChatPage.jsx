@@ -66,7 +66,14 @@ export default function ChatPage() {
     socketRef.current.on('receive_message', (message) => {
       setMessages(prev => {
         if (prev.find(m => m._id?.toString() === message._id?.toString())) return prev;
-        return [...prev, message];
+        // Remove the matching optimistic placeholder so it isn't duplicated
+        const isMine = message.sender?._id?.toString() === user?._id?.toString();
+        let filtered = prev;
+        if (isMine) {
+          const idx = prev.findIndex(m => m.isOptimistic && m.content === message.content);
+          if (idx !== -1) filtered = [...prev.slice(0, idx), ...prev.slice(idx + 1)];
+        }
+        return [...filtered, message];
       });
     });
     socketRef.current.on('user_typing', ({ userName, isTyping }) => {
@@ -80,7 +87,7 @@ export default function ChatPage() {
 
   const handleSend = async (content = input) => {
     const text = content.trim();
-    if (!text || sending) return;
+    if (!text || sending || !buddy?._id) return;
     setInput('');
     setShowQuickReplies(false);
     setSending(true);
