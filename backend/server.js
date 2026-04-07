@@ -33,17 +33,28 @@ app.use('/api/events',        require('./routes/events'));
 app.use('/api/buddy',         require('./routes/buddy'));
 app.use('/api/notifications', require('./routes/notifications'));
 app.use('/api/chat',          require('./routes/chat'));
+app.use('/api/reviews',       require('./routes/reviews'));
+app.use('/api/groupchat',     require('./routes/groupchat'));
 
 app.get('/', (req, res) => res.json({ message: 'MatchU API is running 🚀' }));
+
+// ── Online presence tracking ────────────────────────────────────────────────
+const onlineUsers = new Map(); // userId → socketId
 
 // ── Socket.io ──────────────────────────────────────────────────────────────
 io.on('connection', (socket) => {
   console.log('✅ User connected:', socket.id);
 
-  // Join personal notification room
+  // Join personal notification room + mark online
   socket.on('join', (userId) => {
     if (!userId) return;
     socket.join(userId.toString());
+    socket.userId = userId.toString();
+    onlineUsers.set(userId.toString(), socket.id);
+    // Broadcast to everyone that this user is online
+    io.emit('user_online', userId.toString());
+    // Send current online list to the joining user
+    socket.emit('online_users', Array.from(onlineUsers.keys()));
     console.log(`User ${userId} joined personal room`);
   });
 
@@ -123,6 +134,44 @@ io.on('connection', (socket) => {
     }
   });
 
+  // Join event group chat room
+  socket.on('join_group_chat', (eventId) => {
+    if (eventId) socket.join(`group_${eventId}`);
+  });
+
+  socket.on('leave_group_chat', (eventId) => {
+    if (eventId) socket.leave(`group_${eventId}`);
+  });
+
+  // Send group chat message
+  socket.on('send_group_message', async (data) => {
+    try {
+      const GroupMessage = require('./models/GroupMessage');
+      const Event = require('./models/Event');
+      const { eventId, senderId, content } = data;
+
+      if (!eventId || !senderId || !content?.trim()) return;
+      if (content.trim().length > 1000) return;
+
+      const event = await Event.findById(eventId);
+      if (!event) return;
+
+      const isParticipant = event.participants.some(p => p.toString() === senderId.toString());
+      if (!isParticipant) return;
+
+      const message = await GroupMessage.create({
+        eventId,
+        sender: senderId,
+        content: content.trim(),
+      });
+      await message.populate('sender', 'name profilePhoto');
+
+      io.to(`group_${eventId}`).emit('receive_group_message', message);
+    } catch (err) {
+      console.error('❌ Group message error:', err.message);
+    }
+  });
+
   // Typing indicator
   socket.on('typing', ({ roomId, userName, isTyping }) => {
     if (roomId) {
@@ -132,6 +181,10 @@ io.on('connection', (socket) => {
 
   socket.on('disconnect', () => {
     console.log('❌ User disconnected:', socket.id);
+    if (socket.userId) {
+      onlineUsers.delete(socket.userId);
+      io.emit('user_offline', socket.userId);
+    }
   });
 });
 

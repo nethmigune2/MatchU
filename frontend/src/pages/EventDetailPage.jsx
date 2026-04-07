@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { useParams, useNavigate } from 'react-router-dom';
+import { useParams, useNavigate, Link } from 'react-router-dom';
 import api from '../utils/api';
 import { useAuth } from '../context/AuthContext';
 import { useToast } from '../context/ToastContext';
@@ -18,6 +18,22 @@ export default function EventDetailPage() {
   const [loading, setLoading] = useState(true);
   const [actionLoading, setActionLoading] = useState('');
   const [buddyModal, setBuddyModal] = useState(null);
+  const [reviews, setReviews] = useState([]);
+  const [avgRating, setAvgRating] = useState(0);
+  const [myReview, setMyReview] = useState(null);
+  const [reviewForm, setReviewForm] = useState({ rating: 0, comment: '' });
+  const [showReviewForm, setShowReviewForm] = useState(false);
+  const [reviewLoading, setReviewLoading] = useState(false);
+
+  const fetchReviews = async () => {
+    try {
+      const { data } = await api.get(`/reviews/${id}`);
+      setReviews(data.reviews);
+      setAvgRating(data.avgRating);
+      const mine = data.reviews.find(r => r.author?._id === user?._id);
+      setMyReview(mine || null);
+    } catch {}
+  };
 
   const fetchData = async () => {
     try {
@@ -37,7 +53,31 @@ export default function EventDetailPage() {
     }
   };
 
-  useEffect(() => { fetchData(); }, [id]);
+  useEffect(() => { fetchData(); fetchReviews(); }, [id]);
+
+  const submitReview = async () => {
+    if (!reviewForm.rating) return toast.error('Please select a star rating');
+    setReviewLoading(true);
+    try {
+      await api.post(`/reviews/${id}`, reviewForm);
+      toast.success('Review submitted! ⭐');
+      setShowReviewForm(false);
+      setReviewForm({ rating: 0, comment: '' });
+      await fetchReviews();
+    } catch (err) {
+      toast.error(err.response?.data?.message || 'Failed to submit review');
+    } finally { setReviewLoading(false); }
+  };
+
+  const deleteReview = async () => {
+    const confirmed = await confirm({ title: 'Delete your review?', message: 'This cannot be undone.', confirmLabel: 'Delete', danger: true });
+    if (!confirmed) return;
+    try {
+      await api.delete(`/reviews/${id}`);
+      toast.info('Review deleted');
+      await fetchReviews();
+    } catch { toast.error('Failed to delete review'); }
+  };
 
   const handleJoin = async () => {
     setActionLoading('join');
@@ -189,17 +229,29 @@ export default function EventDetailPage() {
                 </div>
               </div>
 
-              {!isPast && !isCreator && (
-                isJoined ? (
-                  <button onClick={handleLeave} className="btn btn-outline" disabled={actionLoading === 'leave'}>
-                    {actionLoading === 'leave' ? 'Leaving...' : 'Leave Event'}
-                  </button>
-                ) : (
-                  <button onClick={handleJoin} className="btn btn-primary" disabled={actionLoading === 'join'}>
-                    {actionLoading === 'join' ? 'Joining...' : '+ Join Event'}
-                  </button>
-                )
-              )}
+              <div style={{ display: 'flex', gap: '0.75rem', flexWrap: 'wrap' }}>
+                {!isPast && !isCreator && (
+                  isJoined ? (
+                    <button onClick={handleLeave} className="btn btn-outline" disabled={actionLoading === 'leave'}>
+                      {actionLoading === 'leave' ? 'Leaving...' : 'Leave Event'}
+                    </button>
+                  ) : (
+                    <button onClick={handleJoin} className="btn btn-primary" disabled={actionLoading === 'join'}>
+                      {actionLoading === 'join' ? 'Joining...' : '+ Join Event'}
+                    </button>
+                  )
+                )}
+                {isJoined && (
+                  <Link to={`/group-chat/${id}`} className="btn btn-ghost" style={{ display: 'inline-flex', alignItems: 'center', gap: '0.4rem' }}>
+                    💬 Group Chat
+                    {event.participants?.length > 0 && (
+                      <span style={{ fontSize: '0.72rem', background: 'rgba(124,58,237,0.2)', color: '#A78BFA', borderRadius: 99, padding: '0.1rem 0.45rem', fontWeight: 700 }}>
+                        {event.participants.length}
+                      </span>
+                    )}
+                  </Link>
+                )}
+              </div>
             </div>
           </div>
 
@@ -268,6 +320,99 @@ export default function EventDetailPage() {
               })}
             </div>
           </div>
+
+          {/* Reviews section */}
+          {(isPast || reviews.length > 0) && (
+            <div style={{ background: 'var(--bg-glass)', border: '1px solid var(--border)', borderRadius: 20, padding: '1.5rem' }}>
+              <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '1.25rem', flexWrap: 'wrap', gap: '0.75rem' }}>
+                <div>
+                  <h2 style={{ fontSize: '1rem', fontWeight: 700, marginBottom: '0.25rem' }}>
+                    ⭐ Reviews {reviews.length > 0 && `(${reviews.length})`}
+                  </h2>
+                  {avgRating > 0 && (
+                    <div style={{ display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
+                      {[1,2,3,4,5].map(s => (
+                        <span key={s} style={{ fontSize: '0.9rem', color: s <= Math.round(avgRating) ? '#F59E0B' : 'var(--border)' }}>★</span>
+                      ))}
+                      <span style={{ fontSize: '0.85rem', fontWeight: 700, color: '#F59E0B' }}>{avgRating}</span>
+                      <span style={{ fontSize: '0.8rem', color: 'var(--text-3)' }}>/ 5</span>
+                    </div>
+                  )}
+                </div>
+                {isPast && isJoined && !myReview && !showReviewForm && (
+                  <button className="btn btn-outline btn-sm" onClick={() => setShowReviewForm(true)}>+ Write a Review</button>
+                )}
+                {myReview && (
+                  <button className="btn btn-outline btn-sm" style={{ color: '#EF4444', borderColor: 'rgba(239,68,68,0.3)' }} onClick={deleteReview}>Delete My Review</button>
+                )}
+              </div>
+
+              {/* Review form */}
+              {showReviewForm && (
+                <div style={{ background: 'rgba(124,58,237,0.06)', border: '1px solid rgba(124,58,237,0.15)', borderRadius: 14, padding: '1.25rem', marginBottom: '1.25rem' }}>
+                  <p style={{ fontSize: '0.88rem', fontWeight: 600, marginBottom: '0.75rem' }}>Your Rating</p>
+                  <div style={{ display: 'flex', gap: '0.4rem', marginBottom: '1rem' }}>
+                    {[1,2,3,4,5].map(s => (
+                      <button key={s} onClick={() => setReviewForm(p => ({ ...p, rating: s }))}
+                        style={{ fontSize: '1.6rem', background: 'none', border: 'none', cursor: 'pointer', color: s <= reviewForm.rating ? '#F59E0B' : 'var(--border)', transition: 'transform 0.15s' }}
+                        onMouseEnter={e => e.target.style.transform = 'scale(1.2)'}
+                        onMouseLeave={e => e.target.style.transform = 'scale(1)'}>
+                        ★
+                      </button>
+                    ))}
+                  </div>
+                  <textarea
+                    placeholder="Share your experience at this event... (optional)"
+                    value={reviewForm.comment}
+                    onChange={e => setReviewForm(p => ({ ...p, comment: e.target.value }))}
+                    maxLength={300}
+                    rows={3}
+                    style={{ width: '100%', background: 'var(--bg-glass)', border: '1px solid var(--border)', borderRadius: 10, color: 'var(--text)', padding: '0.75rem 1rem', fontSize: '0.88rem', fontFamily: 'inherit', resize: 'vertical', outline: 'none', marginBottom: '0.75rem', boxSizing: 'border-box' }}
+                  />
+                  <div style={{ display: 'flex', gap: '0.6rem' }}>
+                    <button className="btn btn-outline btn-sm" onClick={() => setShowReviewForm(false)}>Cancel</button>
+                    <button className="btn btn-primary btn-sm" onClick={submitReview} disabled={reviewLoading}>
+                      {reviewLoading ? 'Submitting...' : 'Submit Review'}
+                    </button>
+                  </div>
+                </div>
+              )}
+
+              {/* Review list */}
+              {reviews.length === 0 ? (
+                <p style={{ color: 'var(--text-3)', fontSize: '0.88rem', textAlign: 'center', padding: '1rem' }}>
+                  {isPast && isJoined ? 'Be the first to review this event!' : 'No reviews yet.'}
+                </p>
+              ) : (
+                <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
+                  {reviews.map(r => (
+                    <div key={r._id} style={{ padding: '1rem', background: r.author?._id === user?._id ? 'rgba(124,58,237,0.05)' : 'var(--bg-glass)', border: `1px solid ${r.author?._id === user?._id ? 'rgba(124,58,237,0.15)' : 'var(--border)'}`, borderRadius: 12 }}>
+                      <div style={{ display: 'flex', alignItems: 'center', gap: '0.65rem', marginBottom: '0.5rem' }}>
+                        <div style={{ width: 32, height: 32, borderRadius: 9, background: `hsl(${r.author?._id?.charCodeAt(0) * 7 % 360},60%,50%)`, display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '0.8rem', fontWeight: 700, color: '#fff', flexShrink: 0 }}>
+                          {r.author?.name?.charAt(0).toUpperCase()}
+                        </div>
+                        <div style={{ flex: 1 }}>
+                          <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
+                            <span style={{ fontWeight: 600, fontSize: '0.88rem' }}>{r.author?.name}</span>
+                            {r.author?._id === user?._id && <span style={{ fontSize: '0.7rem', color: '#A78BFA', fontWeight: 600 }}>you</span>}
+                          </div>
+                          <div style={{ display: 'flex', gap: '0.2rem' }}>
+                            {[1,2,3,4,5].map(s => (
+                              <span key={s} style={{ fontSize: '0.78rem', color: s <= r.rating ? '#F59E0B' : 'var(--border)' }}>★</span>
+                            ))}
+                          </div>
+                        </div>
+                        <span style={{ fontSize: '0.72rem', color: 'var(--text-3)' }}>
+                          {new Date(r.createdAt).toLocaleDateString('en-US', { month: 'short', day: 'numeric' })}
+                        </span>
+                      </div>
+                      {r.comment && <p style={{ fontSize: '0.85rem', color: 'var(--text-2)', lineHeight: 1.5, margin: 0 }}>{r.comment}</p>}
+                    </div>
+                  ))}
+                </div>
+              )}
+            </div>
+          )}
         </div>
 
         {/* RIGHT — Suggestions */}

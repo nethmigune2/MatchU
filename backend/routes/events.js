@@ -17,6 +17,35 @@ router.get('/', protect, async (req, res) => {
   }
 });
 
+// GET /api/events/recommended — events based on user interests & past joins
+router.get('/recommended', protect, async (req, res) => {
+  try {
+    const userInterests = req.user.interests || [];
+    const joinedEventIds = (await Event.find({ participants: req.user._id }).select('_id')).map(e => e._id);
+
+    // Upcoming events not already joined, matching user's interests
+    const recommended = await Event.find({
+      _id: { $nin: joinedEventIds },
+      date: { $gte: new Date() },
+      category: userInterests.length > 0 ? { $in: userInterests } : { $exists: true },
+    })
+      .populate('createdBy', 'name profilePhoto')
+      .populate('participants', 'name profilePhoto')
+      .sort({ date: 1 })
+      .limit(6);
+
+    // Score by interest match + participant count popularity
+    const scored = recommended.map(event => ({
+      event,
+      score: (userInterests.includes(event.category) ? 10 : 0) + (event.participants?.length || 0),
+    })).sort((a, b) => b.score - a.score);
+
+    res.json(scored.map(s => s.event));
+  } catch (error) {
+    res.status(500).json({ message: error.message });
+  }
+});
+
 // GET /api/events/my-events - get events created by logged-in user
 router.get('/my-events', protect, async (req, res) => {
   try {

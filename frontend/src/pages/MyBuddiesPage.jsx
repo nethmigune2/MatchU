@@ -2,9 +2,11 @@ import { useEffect, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import api from '../utils/api';
 import { useAuth } from '../context/AuthContext';
+import { useSocket } from '../context/SocketContext';
 
 export default function MyBuddiesPage() {
   const { user } = useAuth();
+  const { isOnline } = useSocket();
   const navigate = useNavigate();
   const [buddies, setBuddies] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -136,13 +138,21 @@ export default function MyBuddiesPage() {
                           {buddy?.name?.charAt(0).toUpperCase()}
                         </div>
                       )}
-                      <div style={{ position: 'absolute', bottom: -2, right: -2, width: 14, height: 14, borderRadius: '50%', background: '#10B981', border: '2px solid #080812' }} />
+                      {isOnline(buddy?._id) && (
+                        <div style={{ position: 'absolute', bottom: -2, right: -2, width: 14, height: 14, borderRadius: '50%', background: '#10B981', border: '2px solid var(--bg)' }} />
+                      )}
                     </div>
                     <div style={{ flex: 1 }}>
                       <div style={{ fontWeight: 700, fontSize: '1rem', color: 'var(--text)', marginBottom: '0.2rem' }}>{buddy?.name}</div>
                       <div style={{ fontSize: '0.78rem', color: 'var(--text-3)' }}>
                         {buddy?.faculty || 'SLIIT'}{buddy?.year ? ` · Year ${buddy.year}` : ''}
                       </div>
+                      {isOnline(buddy?._id) && (
+                        <div style={{ display: 'inline-flex', alignItems: 'center', gap: '0.3rem', marginTop: '0.25rem', fontSize: '0.7rem', color: '#10B981', fontWeight: 600 }}>
+                          <div style={{ width: 6, height: 6, borderRadius: '50%', background: '#10B981' }} />
+                          Online now
+                        </div>
+                      )}
                     </div>
                     <div style={{ textAlign: 'right', fontSize: '0.7rem', color: 'var(--text-3)' }}>
                       Since<br />

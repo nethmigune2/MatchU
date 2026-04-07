@@ -17,6 +17,7 @@ import MyEventsPage from './pages/MyEventsPage';
 import BuddyRequestsPage from './pages/BuddyRequestsPage';
 import MyBuddiesPage from './pages/MyBuddiesPage';
 import ChatPage from './pages/ChatPage';
+import GroupChatPage from './pages/GroupChatPage';
 import ProfilePage from './pages/ProfilePage';
 
 const PrivateRoute = ({ children }) => {
@@ -58,6 +59,7 @@ function AppLayout() {
           <Route path="/buddy-requests" element={<PrivateRoute><BuddyRequestsPage /></PrivateRoute>} />
           <Route path="/my-buddies" element={<PrivateRoute><MyBuddiesPage /></PrivateRoute>} />
           <Route path="/chat/:roomId" element={<PrivateRoute><ChatPage /></PrivateRoute>} />
+          <Route path="/group-chat/:eventId" element={<PrivateRoute><GroupChatPage /></PrivateRoute>} />
           <Route path="/profile" element={<PrivateRoute><ProfilePage /></PrivateRoute>} />
           <Route path="*" element={<Navigate to="/dashboard" />} />
         </Routes>

@@ -25,18 +25,20 @@ export default function DashboardPage() {
   const [myEvents, setMyEvents] = useState([]);
   const [suggestions, setSuggestions] = useState([]);
   const [activities, setActivities] = useState([]);
+  const [recommended, setRecommended] = useState([]);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
     const fetchAll = async () => {
       try {
-        const [eventsRes, notifsRes] = await Promise.all([
+        const [eventsRes, notifsRes, recRes] = await Promise.all([
           api.get('/users/me/events'),
           api.get('/notifications'),
+          api.get('/events/recommended').catch(() => ({ data: [] })),
         ]);
         setMyEvents(eventsRes.data);
+        setRecommended(recRes.data.slice(0, 3));
 
-        // Build activity feed from notifications
         const acts = notifsRes.data.slice(0, 5).map(n => ({
           id: n._id,
           message: n.message,
@@ -46,7 +48,6 @@ export default function DashboardPage() {
         }));
         setActivities(acts);
 
-        // Get suggestions from first joined event
         if (eventsRes.data.length > 0) {
           try {
             const sugRes = await api.get(`/buddy/suggestions/${eventsRes.data[0]._id}`);
@@ -343,6 +344,32 @@ export default function DashboardPage() {
 
           {/* ── QUICK ACTIONS ── */}
           <div>
+            {/* ── RECOMMENDED FOR YOU ── */}
+            {recommended.length > 0 && (
+              <div style={{ marginBottom: '1.5rem' }}>
+                <h2 style={{ fontSize: '1.1rem', fontWeight: 700, letterSpacing: '-0.02em', marginBottom: '1rem' }}>Recommended for you</h2>
+                <div style={{ display: 'flex', flexDirection: 'column', gap: '0.6rem' }}>
+                  {recommended.map(event => {
+                    const cat = categoryColors[event.category] || categoryColors.other;
+                    return (
+                      <Link key={event._id} to={`/events/${event._id}`} style={{ display: 'block', padding: '0.9rem 1rem', background: 'var(--bg-glass)', border: '1px solid var(--border)', borderRadius: 14, textDecoration: 'none', transition: 'all 0.2s' }}
+                        onMouseEnter={e => { e.currentTarget.style.borderColor = cat.color + '50'; e.currentTarget.style.background = cat.bg; }}
+                        onMouseLeave={e => { e.currentTarget.style.borderColor = 'var(--border)'; e.currentTarget.style.background = 'var(--bg-glass)'; }}>
+                        <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem', marginBottom: '0.3rem' }}>
+                          <div style={{ width: 8, height: 8, borderRadius: '50%', background: cat.color, flexShrink: 0 }} />
+                          <span style={{ fontWeight: 700, fontSize: '0.85rem', color: 'var(--text)', flex: 1, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{event.title}</span>
+                          <span style={{ fontSize: '0.7rem', padding: '0.1rem 0.5rem', borderRadius: 99, background: cat.bg, color: cat.color, border: `1px solid ${cat.border}`, fontWeight: 600, flexShrink: 0 }}>{event.category}</span>
+                        </div>
+                        <div style={{ fontSize: '0.75rem', color: 'var(--text-3)', paddingLeft: '1.1rem' }}>
+                          📅 {new Date(event.date).toLocaleDateString('en-US', { month: 'short', day: 'numeric' })} · 👥 {event.participants?.length || 0} going
+                        </div>
+                      </Link>
+                    );
+                  })}
+                </div>
+              </div>
+            )}
+
             <h2 style={{ fontSize: '1.1rem', fontWeight: 700, letterSpacing: '-0.02em', marginBottom: '1.25rem' }}>Quick Actions</h2>
             <div style={{ display: 'flex', flexDirection: 'column', gap: '0.6rem', marginBottom: '1rem' }}>
               {quickActions.map(({ to, Icon, label, sub }) => (
