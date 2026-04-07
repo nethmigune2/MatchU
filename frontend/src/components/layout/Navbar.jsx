@@ -4,12 +4,14 @@ import { useSocket } from '../../context/SocketContext';
 import { useState } from 'react';
 import {
   LayoutDashboard, CalendarDays, BookMarked,
-  Users, Bell, LogOut, Heart,
+  Users, Bell, LogOut, Heart, Sun, Moon,
 } from 'lucide-react';
+import { useTheme } from '../../context/ThemeContext';
 
 export default function Navbar() {
   const { user, logout } = useAuth();
   const { unreadCount, notifications, markAllRead } = useSocket();
+  const { isDark, toggle } = useTheme();
   const navigate = useNavigate();
   const location = useLocation();
   const [showNotifs, setShowNotifs] = useState(false);
@@ -82,6 +84,15 @@ export default function Navbar() {
 
           {user && (
             <div style={{ display:'flex', alignItems:'center', gap:'0.6rem', marginLeft:'auto', flexShrink:0 }}>
+              {/* Theme toggle */}
+              <button
+                className="bell-btn"
+                onClick={toggle}
+                title={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
+              >
+                {isDark ? <Sun size={16} strokeWidth={2} /> : <Moon size={16} strokeWidth={2} />}
+              </button>
+
               {/* Notification bell */}
               <div style={{ position:'relative' }}>
                 <button className="bell-btn" onClick={() => { setShowNotifs(!showNotifs); if (!showNotifs) markAllRead(); }}>
