@@ -136,7 +136,7 @@ function EventCard({ event, onDelete, deletingId, navigate, isPast }) {
     <div className="card" style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
       {/* Top row */}
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start' }}>
-        <span className="badge">{event.category}</span>
+        <span className="badge">{event.category?.charAt(0).toUpperCase() + event.category?.slice(1)}</span>
         {isFull && !isPast && (
           <span style={{ fontSize: '0.75rem', color: 'var(--accent)', fontWeight: 600 }}>FULL</span>
         )}

@@ -97,7 +97,7 @@ export default function CreateEventPage() {
               <label style={{ display: 'block', marginBottom: '0.4rem', fontSize: '0.85rem', color: 'var(--text-muted)' }}>
                 Category *
               </label>
-              <select required value={form.category} onChange={(e) => setForm({ ...form, category: e.target.value })}>
+              <select required value={form.category} onChange={(e) => setForm({ ...form, category: e.target.value })} style={{ textTransform: 'capitalize' }}>
                 <option value="">Select category</option>
                 {CATEGORIES.map((c) => (
                   <option key={c} value={c} style={{ textTransform: 'capitalize' }}>{c}</option>
