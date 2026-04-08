@@ -105,15 +105,15 @@ export default function VerifyEmailPage() {
     <div style={{ minHeight: '100vh', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '2rem', background: '#080812' }}>
       <style>{`
         @keyframes fadeUp { from{opacity:0;transform:translateY(16px);} to{opacity:1;transform:translateY(0);} }
-        .otp-box { width:52px; height:64px; text-align:center; font-size:1.8rem; font-weight:800; border-radius:14px; border:2px solid rgba(255,255,255,0.1); background:rgba(255,255,255,0.05); color:#F8F8FF; outline:none; transition:all 0.2s; font-family:inherit; }
+        .otp-box { width:52px; height:64px; text-align:center; font-size:1.8rem; font-weight:800; border-radius:14px; border:2px solid rgba(255,255,255,0.1); background:var(--bg-glass-hover); color:var(--text); outline:none; transition:all 0.2s; font-family:inherit; }
         .otp-box:focus { border-color:#7C3AED; background:rgba(124,58,237,0.12); box-shadow:0 0 0 4px rgba(124,58,237,0.15); }
         .otp-box.has-value { border-color:rgba(124,58,237,0.6); background:rgba(124,58,237,0.1); }
         .verify-btn { width:100%; padding:1rem; border-radius:14px; border:none; background:linear-gradient(135deg,#7C3AED,#EC4899); color:#fff; font-size:1.05rem; font-weight:700; cursor:pointer; transition:all 0.25s; font-family:inherit; letter-spacing:-0.01em; box-shadow:0 4px 24px rgba(124,58,237,0.4); }
         .verify-btn:hover { transform:translateY(-2px); box-shadow:0 8px 40px rgba(124,58,237,0.55); }
         .verify-btn:disabled { opacity:0.4; cursor:not-allowed; transform:none; }
-        .email-input { width:100%; background:rgba(255,255,255,0.04); border:1px solid rgba(255,255,255,0.1); border-radius:12px; color:#F8F8FF; padding:0.85rem 1rem; font-size:0.95rem; outline:none; transition:all 0.2s; font-family:inherit; }
+        .email-input { width:100%; background:var(--bg-glass); border:1px solid rgba(255,255,255,0.1); border-radius:12px; color:var(--text); padding:0.85rem 1rem; font-size:0.95rem; outline:none; transition:all 0.2s; font-family:inherit; }
         .email-input:focus { border-color:#7C3AED; background:rgba(124,58,237,0.08); box-shadow:0 0 0 3px rgba(124,58,237,0.15); }
-        .email-input::placeholder { color:rgba(248,248,255,0.25); }
+        .email-input::placeholder { color:var(--text-3); }
       `}</style>
 
       {/* Background */}
@@ -125,13 +125,13 @@ export default function VerifyEmailPage() {
         {/* Logo */}
         <div style={{ textAlign:'center', marginBottom:'2rem' }}>
           <Link to="/login" style={{ textDecoration:'none' }}>
-            <h1 style={{ fontSize:'2rem', fontWeight:800, letterSpacing:'-0.03em', color:'#F8F8FF' }}>
+            <h1 style={{ fontSize:'2rem', fontWeight:800, letterSpacing:'-0.03em', color:'var(--text)' }}>
               Match<span style={{ background:'linear-gradient(135deg,#A78BFA,#EC4899)', WebkitBackgroundClip:'text', WebkitTextFillColor:'transparent' }}>U</span>
             </h1>
           </Link>
         </div>
 
-        <div style={{ background:'rgba(255,255,255,0.02)', border:'1px solid rgba(255,255,255,0.08)', borderRadius:24, padding:'2rem', position:'relative', overflow:'hidden' }}>
+        <div style={{ background:'var(--bg-glass)', border:'1px solid var(--border)', borderRadius:24, padding:'2rem', position:'relative', overflow:'hidden' }}>
           {/* Top glow line */}
           <div style={{ position:'absolute', top:0, left:0, right:0, height:1, background:'linear-gradient(90deg,transparent,rgba(124,58,237,0.5),transparent)' }} />
 
@@ -140,10 +140,10 @@ export default function VerifyEmailPage() {
             <div style={{ width:68, height:68, borderRadius:20, background:'rgba(124,58,237,0.1)', border:'1px solid rgba(124,58,237,0.25)', display:'flex', alignItems:'center', justifyContent:'center', margin:'0 auto 1rem', fontSize:'2rem' }}>
               📧
             </div>
-            <h2 style={{ fontSize:'1.5rem', fontWeight:800, color:'#F8F8FF', letterSpacing:'-0.02em', marginBottom:'0.5rem' }}>
+            <h2 style={{ fontSize:'1.5rem', fontWeight:800, color:'var(--text)', letterSpacing:'-0.02em', marginBottom:'0.5rem' }}>
               Verify your email
             </h2>
-            <p style={{ color:'rgba(248,248,255,0.4)', fontSize:'0.9rem', lineHeight:1.6 }}>
+            <p style={{ color:'var(--text-3)', fontSize:'0.9rem', lineHeight:1.6 }}>
               Enter the 6-digit code sent to your email
             </p>
           </div>
@@ -165,7 +165,7 @@ export default function VerifyEmailPage() {
           {/* Email input — show if no email from state */}
           {!emailFromState && (
             <div style={{ marginBottom:'1.25rem' }}>
-              <label style={{ display:'block', marginBottom:'0.5rem', fontSize:'0.85rem', fontWeight:600, color:'rgba(248,248,255,0.5)' }}>
+              <label style={{ display:'block', marginBottom:'0.5rem', fontSize:'0.85rem', fontWeight:600, color:'var(--text-2)' }}>
                 Your email address
               </label>
               <input
@@ -181,7 +181,7 @@ export default function VerifyEmailPage() {
           {/* Show email being verified */}
           {email && (
             <div style={{ textAlign:'center', marginBottom:'1.5rem' }}>
-              <span style={{ fontSize:'0.85rem', color:'rgba(248,248,255,0.35)' }}>Code sent to </span>
+              <span style={{ fontSize:'0.85rem', color:'var(--text-3)' }}>Code sent to </span>
               <span style={{ fontSize:'0.85rem', color:'#A78BFA', fontWeight:600 }}>{email}</span>
             </div>
           )}
@@ -220,7 +220,7 @@ export default function VerifyEmailPage() {
           {/* Resend */}
           <div style={{ textAlign:'center', marginTop:'1.5rem' }}>
             {countdown > 0 ? (
-              <p style={{ fontSize:'0.85rem', color:'rgba(248,248,255,0.3)' }}>
+              <p style={{ fontSize:'0.85rem', color:'var(--text-3)' }}>
                 Resend code in{' '}
                 <span style={{ color:'#A78BFA', fontWeight:700 }}>{countdown}s</span>
               </p>
@@ -237,7 +237,7 @@ export default function VerifyEmailPage() {
 
           {/* Back to login */}
           <div style={{ textAlign:'center', marginTop:'1rem' }}>
-            <Link to="/login" style={{ fontSize:'0.85rem', color:'rgba(248,248,255,0.3)', fontWeight:500 }}>
+            <Link to="/login" style={{ fontSize:'0.85rem', color:'var(--text-3)', fontWeight:500 }}>
               ← Back to login
             </Link>
           </div>

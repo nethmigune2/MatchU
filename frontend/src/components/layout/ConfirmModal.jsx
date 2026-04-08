@@ -28,8 +28,8 @@ export function useConfirmModal() {
           }
         `}</style>
         <div style={{
-          background: '#0F0F1A',
-          border: '1px solid rgba(255,255,255,0.1)',
+          background: 'var(--bg-1)',
+          border: '1px solid var(--border)',
           borderRadius: 20,
           padding: '2rem',
           maxWidth: 400,
@@ -55,10 +55,10 @@ export function useConfirmModal() {
             }}>
               {modal.danger ? '🗑️' : '❓'}
             </div>
-            <h3 style={{ fontSize: '1.2rem', fontWeight: 800, color: '#F8F8FF', marginBottom: '0.5rem', letterSpacing: '-0.02em' }}>
+            <h3 style={{ fontSize: '1.2rem', fontWeight: 800, color: 'var(--text)', marginBottom: '0.5rem', letterSpacing: '-0.02em' }}>
               {modal.title}
             </h3>
-            <p style={{ fontSize: '0.9rem', color: 'rgba(248,248,255,0.5)', lineHeight: 1.6 }}>
+            <p style={{ fontSize: '0.9rem', color: 'var(--text-2)', lineHeight: 1.6 }}>
               {modal.message}
             </p>
           </div>
@@ -66,9 +66,9 @@ export function useConfirmModal() {
           <div style={{ display: 'flex', gap: '0.75rem' }}>
             <button onClick={handleCancel} style={{
               flex: 1, padding: '0.85rem', borderRadius: 12,
-              border: '1px solid rgba(255,255,255,0.1)',
-              background: 'rgba(255,255,255,0.04)',
-              color: 'rgba(248,248,255,0.6)', fontSize: '0.95rem', fontWeight: 600,
+              border: '1px solid var(--border)',
+              background: 'var(--bg-glass)',
+              color: 'var(--text-2)', fontSize: '0.95rem', fontWeight: 600,
               cursor: 'pointer', fontFamily: 'inherit',
               transition: 'all 0.2s',
             }}
