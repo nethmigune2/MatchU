@@ -10,6 +10,8 @@ export default function MyBuddiesPage() {
   const navigate = useNavigate();
   const [buddies, setBuddies] = useState([]);
   const [loading, setLoading] = useState(true);
+  const [search, setSearch] = useState('');
+  const [categoryFilter, setCategoryFilter] = useState('');
 
   useEffect(() => {
     api.get('/buddy/buddies')
@@ -45,6 +47,15 @@ export default function MyBuddiesPage() {
     art: '#F59E0B', gaming: '#A78BFA', photography: '#F87171',
     food: '#FB923C', other: 'var(--text-3)',
   };
+
+  const filteredBuddies = buddies.filter(({ buddy, event }) => {
+    const q = search.toLowerCase();
+    const matchesSearch = !q ||
+      buddy?.name?.toLowerCase().includes(q) ||
+      event?.title?.toLowerCase().includes(q);
+    const matchesCategory = !categoryFilter || event?.category === categoryFilter;
+    return matchesSearch && matchesCategory;
+  });
 
   return (
     <div className="page fade-up">
@@ -85,6 +96,37 @@ export default function MyBuddiesPage() {
         </div>
       </div>
 
+      {/* Filter bar */}
+      {!loading && buddies.length > 0 && (
+        <div style={{ display: 'flex', gap: '0.75rem', marginBottom: '1.5rem', flexWrap: 'wrap' }}>
+          <input
+            type="text"
+            placeholder="Search by name or event..."
+            value={search}
+            onChange={e => setSearch(e.target.value)}
+            style={{ flex: 1, minWidth: 200, padding: '0.6rem 1rem', borderRadius: 10, border: '1px solid var(--border)', background: 'var(--bg-glass)', color: 'var(--text)', fontSize: '0.88rem', outline: 'none', fontFamily: 'inherit' }}
+          />
+          <select
+            value={categoryFilter}
+            onChange={e => setCategoryFilter(e.target.value)}
+            style={{ padding: '0.6rem 1rem', borderRadius: 10, border: '1px solid var(--border)', background: 'var(--bg-glass)', color: 'var(--text)', fontSize: '0.88rem', outline: 'none', fontFamily: 'inherit', cursor: 'pointer' }}
+          >
+            <option value="">All Categories</option>
+            {Object.keys(categoryColors).filter(c => c !== 'other').map(cat => (
+              <option key={cat} value={cat}>{cat.charAt(0).toUpperCase() + cat.slice(1)}</option>
+            ))}
+          </select>
+          {(search || categoryFilter) && (
+            <button
+              onClick={() => { setSearch(''); setCategoryFilter(''); }}
+              style={{ padding: '0.6rem 1rem', borderRadius: 10, border: '1px solid var(--border)', background: 'var(--bg-glass)', color: 'var(--text-3)', fontSize: '0.88rem', cursor: 'pointer', fontFamily: 'inherit' }}
+            >
+              Clear
+            </button>
+          )}
+        </div>
+      )}
+
       {loading ? (
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill,minmax(280px,1fr))', gap: '1.25rem' }}>
           {[1,2,3].map(i => <div key={i} style={{ height: 280, borderRadius: 22, background: 'var(--bg-glass)', border: '1px solid var(--bg-glass-hover)', animation: 'pulse 1.5s ease-in-out infinite' }} />)}
@@ -96,9 +138,14 @@ export default function MyBuddiesPage() {
           <p style={{ color: 'var(--text-3)', marginBottom: '1.5rem', fontSize: '0.95rem' }}>Join events and send buddy requests to connect with students.</p>
           <Link to="/events"><button className="btn btn-primary">Browse Events</button></Link>
         </div>
+      ) : filteredBuddies.length === 0 ? (
+        <div style={{ textAlign: 'center', padding: '3rem 2rem', background: 'var(--bg-glass)', border: '1px solid var(--bg-glass-hover)', borderRadius: 20 }}>
+          <div style={{ fontSize: '2rem', marginBottom: '0.75rem' }}>🔍</div>
+          <p style={{ color: 'var(--text-3)', fontSize: '0.95rem' }}>No buddies match your search.</p>
+        </div>
       ) : (
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill,minmax(280px,1fr))', gap: '1.25rem' }}>
-          {buddies.map(({ requestId, buddy, event, since }, idx) => {
+          {filteredBuddies.map(({ requestId, buddy, event, since }, idx) => {
             const matchPct = getMatchPct(buddy);
             const sharedInterests = getSharedInterests(buddy);
             const ms = getMatchStyle(matchPct);

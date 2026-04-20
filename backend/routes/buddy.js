@@ -69,13 +69,21 @@ router.post('/request', protect, async (req, res) => {
       return res.status(400).json({ message: 'Both users must be participants of this event' });
 
     const existingRequest = await BuddyRequest.findOne({
-      sender: req.user._id,
-      receiver: receiverId,
       event: eventId,
+      $or: [
+        { sender: req.user._id, receiver: receiverId },
+        { sender: receiverId, receiver: req.user._id },
+      ],
     });
 
     if (existingRequest) {
-      if (existingRequest.status === 'rejected') {
+      if (existingRequest.status === 'accepted') {
+        return res.status(400).json({ message: 'You are already buddies with this user for this event' });
+      }
+      if (
+        existingRequest.status === 'rejected' &&
+        existingRequest.sender.toString() === req.user._id.toString()
+      ) {
         existingRequest.status = 'pending';
         existingRequest.message = message || '';
         await existingRequest.save();
@@ -95,7 +103,7 @@ router.post('/request', protect, async (req, res) => {
         io.to(receiverId).emit('notification', notification);
         return res.status(201).json(existingRequest);
       }
-      return res.status(400).json({ message: 'You already sent a buddy request to this user for this event' });
+      return res.status(400).json({ message: 'A buddy request already exists between you and this user for this event' });
     }
 
     const buddyRequest = await BuddyRequest.create({
@@ -230,15 +238,21 @@ router.get('/buddies', protect, async (req, res) => {
       .sort({ updatedAt: -1 });
 
     const currentUserId = req.user._id.toString();
-    const buddyList = buddies.map((buddyReq) => {
+    const seen = new Set();
+    const buddyList = [];
+    for (const buddyReq of buddies) {
       const isSender = buddyReq.sender._id.toString() === currentUserId;
-      return {
+      const buddy = isSender ? buddyReq.receiver : buddyReq.sender;
+      const key = `${buddy._id}-${buddyReq.event._id}`;
+      if (seen.has(key)) continue;
+      seen.add(key);
+      buddyList.push({
         requestId: buddyReq._id,
-        buddy: isSender ? buddyReq.receiver : buddyReq.sender,
+        buddy,
         event: buddyReq.event,
         since: buddyReq.updatedAt,
-      };
-    });
+      });
+    }
 
     res.json(buddyList);
   } catch (error) {
