@@ -121,13 +121,17 @@ io.on('connection', (socket) => {
       // Emit to everyone in the chat room (both sender and receiver)
       io.to(`chat_${roomId}`).emit('receive_message', message);
 
-      // Also send chat notification to receiver's personal room
+      // Save chat notification to DB and emit to receiver's notification bell
+      const Notification = require('./models/Notification');
       const sender = await User.findById(senderId).select('name');
-      io.to(receiverId.toString()).emit('chat_notification', {
-        roomId,
-        senderName: sender?.name,
-        preview: content.trim().slice(0, 50),
+      const preview = content.trim().slice(0, 50);
+      const notification = await Notification.create({
+        recipient: receiverId,
+        type: 'chat_message',
+        message: `${sender?.name} sent you a message: ${preview}`,
+        relatedBuddyRequest: roomId,
       });
+      io.to(receiverId.toString()).emit('notification', notification);
 
     } catch (err) {
       console.error('❌ Socket message error:', err.message);

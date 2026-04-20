@@ -13,8 +13,9 @@ const notificationSchema = new mongoose.Schema(
         'buddy_request_received',
         'buddy_request_accepted',
         'buddy_request_rejected',
-        'event_joined',       // Someone joined an event you're in
+        'event_joined',
         'event_reminder',
+        'chat_message',
       ],
       required: true,
     },
