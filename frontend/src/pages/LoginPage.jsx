@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import { useToast } from '../context/ToastContext';
-import { Star, Zap, AlertCircle, ArrowRight } from 'lucide-react';
+import { Star, AlertCircle, ArrowRight } from 'lucide-react';
 
 const stats = [
   { value: '500+', label: 'Students' },
@@ -27,11 +27,6 @@ export default function LoginPage() {
   const toast = useToast();
   const navigate = useNavigate();
 
-  const fillDemoData = () => {
-    setForm({ email: 'nethmi20020622@gmail.com', password: 'nethmi123' });
-    toast.info('Demo data filled! Click Sign In to continue.');
-  };
-
   const handleSubmit = async (e) => {
     e.preventDefault();
     setError('');
@@ -52,7 +47,7 @@ export default function LoginPage() {
   };
 
   return (
-    <div style={{ minHeight: '100vh', display: 'grid', gridTemplateColumns: '1fr 1fr', position: 'relative', overflow: 'hidden' }}>
+    <div className="login-grid" style={{ minHeight: '100vh', display: 'grid', gridTemplateColumns: '1fr 1fr', position: 'relative', overflow: 'hidden' }}>
       <style>{`
         @keyframes orb-float { 0%,100%{transform:translate(0,0) scale(1);} 33%{transform:translate(30px,-20px) scale(1.05);} 66%{transform:translate(-20px,15px) scale(0.97);} }
         @keyframes grid-scroll { 0%{transform:translateY(0);} 100%{transform:translateY(40px);} }
@@ -64,12 +59,14 @@ export default function LoginPage() {
         .sign-in-btn { width:100%; padding:0.95rem; border-radius:12px; border:none; background:linear-gradient(135deg,#7C3AED 0%,#EC4899 100%); color:#fff; font-size:1rem; font-weight:700; cursor:pointer; transition:all 0.25s; font-family:inherit; box-shadow:0 4px 24px rgba(124,58,237,0.4); display:flex; align-items:center; justify-content:center; gap:0.5rem; }
         .sign-in-btn:hover:not(:disabled) { transform:translateY(-2px); box-shadow:0 8px 40px rgba(124,58,237,0.55); }
         .sign-in-btn:disabled { opacity:0.5; cursor:not-allowed; }
-        .demo-btn { width:100%; padding:0.8rem; border-radius:12px; border:1px dashed rgba(124,58,237,0.4); background:rgba(124,58,237,0.06); color:#A78BFA; font-size:0.88rem; font-weight:600; cursor:pointer; transition:all 0.2s; font-family:inherit; display:flex; align-items:center; justify-content:center; gap:0.5rem; }
-        .demo-btn:hover { background:rgba(124,58,237,0.12); border-color:rgba(124,58,237,0.6); }
+        @media (max-width: 768px) {
+          .login-grid { grid-template-columns: 1fr !important; }
+          .login-left-panel { display: none !important; }
+        }
       `}</style>
 
       {/* LEFT PANEL */}
-      <div style={{ position:'relative', overflow:'hidden', display:'flex', flexDirection:'column', justifyContent:'center', padding:'3rem', background:'linear-gradient(135deg,#080812 0%,#0f0820 100%)' }}>
+      <div className="login-left-panel" style={{ position:'relative', overflow:'hidden', display:'flex', flexDirection:'column', justifyContent:'center', padding:'3rem', background:'linear-gradient(135deg,#080812 0%,#0f0820 100%)' }}>
         <div style={{ position:'absolute', top:'15%', left:'10%', width:320, height:320, borderRadius:'50%', background:'radial-gradient(circle,rgba(124,58,237,0.25) 0%,transparent 70%)', animation:'orb-float 8s ease-in-out infinite', filter:'blur(40px)' }} />
         <div style={{ position:'absolute', bottom:'20%', right:'5%', width:240, height:240, borderRadius:'50%', background:'radial-gradient(circle,rgba(236,72,153,0.2) 0%,transparent 70%)', animation:'orb-float 10s 2s ease-in-out infinite', filter:'blur(40px)' }} />
         <div style={{ position:'absolute', inset:0, backgroundImage:'linear-gradient(rgba(124,58,237,0.05) 1px,transparent 1px),linear-gradient(90deg,rgba(124,58,237,0.05) 1px,transparent 1px)', backgroundSize:'40px 40px', animation:'grid-scroll 4s linear infinite', opacity:0.5 }} />
@@ -181,12 +178,8 @@ export default function LoginPage() {
             </div>
 
             <div style={{ animation:'fadeUp 0.5s 0.3s ease both', display:'flex', flexDirection:'column', gap:'0.6rem' }}>
-              <button type="submit" className="sign-in-btn" disabled={loading}>
+              <button type="submit" className="sign-in-btn" disabled={loading} aria-label="Sign in to your account">
                 {loading ? 'Signing in...' : <><span>Sign In</span><ArrowRight size={16} /></>}
-              </button>
-              <button type="button" className="demo-btn" onClick={fillDemoData}>
-                <Zap size={14} />
-                Fill Demo Data
               </button>
             </div>
           </form>

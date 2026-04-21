@@ -154,7 +154,7 @@ export default function EventsPage() {
                   {/* Top row */}
                   <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: '0.85rem' }}>
                     <span style={{ fontSize: '0.78rem', padding: '0.25rem 0.7rem', borderRadius: 99, background: cat.bg, color: cat.color, border: `1px solid ${cat.border}`, fontWeight: 600, display: 'flex', alignItems: 'center', gap: '0.3rem' }}>
-                      {cat.emoji} {event.category}
+                      {cat.emoji} {event.category ? event.category.charAt(0).toUpperCase() + event.category.slice(1) : ''}
                     </span>
                     <div style={{ display: 'flex', gap: '0.4rem', alignItems: 'center', flexWrap: 'wrap' }}>
                       {isJoined && <span className="join-badge">✓ Joined</span>}
