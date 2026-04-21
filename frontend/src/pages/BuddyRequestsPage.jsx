@@ -3,6 +3,7 @@ import { Link, useNavigate } from 'react-router-dom';
 import api from '../utils/api';
 import { useToast } from '../context/ToastContext';
 import { useConfirmModal } from '../components/layout/ConfirmModal';
+import { useSocket } from '../context/SocketContext';
 
 export default function BuddyRequestsPage() {
   const [received, setReceived] = useState([]);
@@ -13,6 +14,7 @@ export default function BuddyRequestsPage() {
   const toast = useToast();
   const navigate = useNavigate();
   const { confirm, ConfirmModal } = useConfirmModal();
+  const { isOnline } = useSocket();
 
   const fetchRequests = async () => {
     const [recRes, sentRes] = await Promise.all([
@@ -194,7 +196,9 @@ export default function BuddyRequestsPage() {
                       </div>
                     )}
                     {/* Online dot */}
-                    <div style={{ position: 'absolute', bottom: -2, right: -2, width: 12, height: 12, borderRadius: '50%', background: '#10B981', border: '2px solid #080812' }} />
+                    {isOnline(otherUser?._id) && (
+                      <div style={{ position: 'absolute', bottom: -2, right: -2, width: 12, height: 12, borderRadius: '50%', background: '#10B981', border: '2px solid #080812' }} />
+                    )}
                   </div>
 
                   {/* Info */}
@@ -203,6 +207,12 @@ export default function BuddyRequestsPage() {
                     <div style={{ fontSize: '0.8rem', color: 'var(--text-3)', marginBottom: '0.3rem' }}>
                       {otherUser?.faculty || 'SLIIT'}{otherUser?.year ? ` · Year ${otherUser.year}` : ''}
                     </div>
+                    {isOnline(otherUser?._id) && (
+                      <div style={{ display: 'inline-flex', alignItems: 'center', gap: '0.3rem', fontSize: '0.7rem', color: '#10B981', fontWeight: 600, marginBottom: '0.3rem' }}>
+                        <div style={{ width: 6, height: 6, borderRadius: '50%', background: '#10B981' }} />
+                        Online now
+                      </div>
+                    )}
                     <div style={{ fontSize: '0.82rem', color: 'var(--text-3)', marginBottom: '0.6rem' }}>
                       For: <Link to={`/events/${req.event?._id}`} style={{ color: '#A78BFA', fontWeight: 600 }}>{req.event?.title}</Link>
                     </div>
@@ -251,6 +261,7 @@ export default function BuddyRequestsPage() {
                       <button className="decline-btn" onClick={() => respond(req._id, 'rejected', otherUser?.name)} disabled={!!actionLoading}>
                         {actionLoading === req._id + 'rejected' ? '...' : 'Decline'}
                       </button>
+                      <Link to={`/users/${otherUser?._id}`} className="view-btn">👤 Profile</Link>
                       <Link to={`/events/${req.event?._id}`} className="view-btn">View Event</Link>
                     </>
                   ) : tab === 'sent' && req.status === 'pending' ? (
@@ -261,9 +272,10 @@ export default function BuddyRequestsPage() {
                       </button>
                     </>
                   ) : req.status === 'accepted' ? (
-                    <div style={{ display: 'flex', gap: '0.5rem', alignItems: 'center' }}>
+                    <div style={{ display: 'flex', gap: '0.5rem', alignItems: 'center', flexWrap: 'wrap' }}>
                       {statusBadge(req.status)}
                       <Link to={`/chat/${req._id}`} className="chat-btn">💬 Chat</Link>
+                      <Link to={`/users/${otherUser?._id}`} className="view-btn">👤 Profile</Link>
                     </div>
                   ) : statusBadge(req.status)}
                 </div>
