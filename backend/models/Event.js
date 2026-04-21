@@ -47,17 +47,6 @@ const eventSchema = new mongoose.Schema(
       type: Number,
       default: 100,
     },
-    waitlist: [
-      {
-        type: mongoose.Schema.Types.ObjectId,
-        ref: 'User',
-      },
-    ],
-    status: {
-      type: String,
-      enum: ['open', 'cancelled'],
-      default: 'open',
-    },
   },
   { timestamps: true }
 );
