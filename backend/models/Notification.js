@@ -14,7 +14,6 @@ const notificationSchema = new mongoose.Schema(
         'buddy_request_accepted',
         'buddy_request_rejected',
         'event_joined',       // Someone joined an event you're in
-        'event_cancelled',    // An event you joined/waitlisted was cancelled
         'event_reminder',
       ],
       required: true,

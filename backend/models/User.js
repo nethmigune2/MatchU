@@ -21,7 +21,7 @@ const userSchema = new mongoose.Schema(
       type: String,
       required: [true, 'Password is required'],
       minlength: 6,
-      select: false, // Don't return password by default
+      select: false,
     },
     profilePhoto: {
       type: String,
@@ -32,11 +32,9 @@ const userSchema = new mongoose.Schema(
       maxlength: 200,
       default: '',
     },
-    // Interests drive the buddy matching algorithm
     interests: {
       type: [String],
       default: [],
-      // e.g. ['sports', 'music', 'tech', 'art', 'gaming', 'photography']
     },
     faculty: {
       type: String,
@@ -46,6 +44,36 @@ const userSchema = new mongoose.Schema(
       type: Number,
       min: 1,
       max: 5,
+    },
+
+    // ── Admin ───────────────────────────────
+    isAdmin: {
+      type: Boolean,
+      default: false,
+    },
+
+    // ── Email Verification ──────────────────
+    isVerified: {
+      type: Boolean,
+      default: false,
+    },
+    verificationOTP: {
+      type: String,
+      default: null,
+    },
+    verificationOTPExpiry: {
+      type: Date,
+      default: null,
+    },
+
+    // ── Password Reset ──────────────────────
+    resetPasswordOTP: {
+      type: String,
+      default: null,
+    },
+    resetPasswordOTPExpiry: {
+      type: Date,
+      default: null,
     },
   },
   { timestamps: true }

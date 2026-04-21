@@ -1,12 +1,16 @@
-import { createContext, useContext, useState, useEffect } from 'react';
+import { createContext, useContext, useState } from 'react';
 import api from '../utils/api';
 
 const AuthContext = createContext(null);
 
 export const AuthProvider = ({ children }) => {
   const [user, setUser] = useState(() => {
-    const saved = localStorage.getItem('matchu_user');
-    return saved ? JSON.parse(saved) : null;
+    try {
+      const saved = localStorage.getItem('matchu_user');
+      return saved ? JSON.parse(saved) : null;
+    } catch {
+      return null;
+    }
   });
   const [loading, setLoading] = useState(false);
 
@@ -19,7 +23,17 @@ export const AuthProvider = ({ children }) => {
       setUser(data);
       return { success: true };
     } catch (err) {
-      return { success: false, message: err.response?.data?.message || 'Login failed' };
+      const data = err.response?.data;
+      // Handle unverified email — redirect to verify page
+      if (err.response?.status === 403 && data?.requiresVerification) {
+        return {
+          success: false,
+          requiresVerification: true,
+          email: data.email,
+          message: data.message,
+        };
+      }
+      return { success: false, message: data?.message || 'Login failed' };
     } finally {
       setLoading(false);
     }
@@ -29,10 +43,7 @@ export const AuthProvider = ({ children }) => {
     setLoading(true);
     try {
       const { data } = await api.post('/auth/register', formData);
-      localStorage.setItem('matchu_token', data.token);
-      localStorage.setItem('matchu_user', JSON.stringify(data));
-      setUser(data);
-      return { success: true };
+      return { success: true, data };
     } catch (err) {
       return { success: false, message: err.response?.data?.message || 'Registration failed' };
     } finally {
