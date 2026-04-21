@@ -243,7 +243,9 @@ router.get('/buddies', protect, async (req, res) => {
     for (const buddyReq of buddies) {
       const isSender = buddyReq.sender._id.toString() === currentUserId;
       const buddy = isSender ? buddyReq.receiver : buddyReq.sender;
-      const key = `${buddy._id}-${buddyReq.event._id}`;
+      // Guard against orphaned requests where the event was deleted
+      const eventId = buddyReq.event ? buddyReq.event._id.toString() : buddyReq._id.toString();
+      const key = `${buddy._id}-${eventId}`;
       if (seen.has(key)) continue;
       seen.add(key);
       buddyList.push({

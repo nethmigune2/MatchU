@@ -123,8 +123,8 @@ test.describe('Profile Management', () => {
   test('TC48 - Navbar should show profile avatar linking to profile page', async ({ page }) => {
     await login(page);
     await expect(page.locator('nav')).toBeVisible({ timeout: 5000 });
-    // Avatar button should link to profile
-    const avatarLink = page.locator('a[href="/profile"]');
+    // Navbar avatar/username link should point to profile page
+    const avatarLink = page.locator('nav a[href="/profile"]').first();
     await expect(avatarLink).toBeVisible({ timeout: 5000 });
   });
 
