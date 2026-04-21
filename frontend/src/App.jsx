@@ -1,4 +1,4 @@
-import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
+import { BrowserRouter, Routes, Route, Navigate, useLocation } from 'react-router-dom';
 import { AuthProvider, useAuth } from './context/AuthContext';
 import { SocketProvider } from './context/SocketContext';
 import { ToastProvider } from './context/ToastContext';
@@ -37,7 +37,8 @@ function ChatLayout() {
 
 function AppLayout() {
   const { user } = useAuth();
-  const isChatPage = window.location.pathname.startsWith('/chat/');
+  const { pathname } = useLocation();
+  const isChatPage = pathname.startsWith('/chat/');
 
   return (
     <SocketProvider>

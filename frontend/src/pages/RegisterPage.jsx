@@ -243,7 +243,7 @@ export default function RegisterPage() {
               )}
               <div style={{ display:'flex', gap:'0.75rem' }}>
                 <button type="button" className="back-btn" onClick={() => setStep(1)}>← Back</button>
-                <button className="next-btn" style={{ flex:2 }} onClick={handleSubmit} disabled={loading || form.interests.length === 0} type="button">
+                <button className="next-btn" style={{ flex:2 }} onClick={handleSubmit} disabled={loading} type="button">
                   {loading ? 'Creating account...' : 'Create Account 🎉'}
                 </button>
               </div>

@@ -9,6 +9,7 @@ import {
 
 const greetings = ['Hey', 'Welcome back', "What's up", 'Good to see you'];
 const randomGreeting = greetings[Math.floor(Math.random() * greetings.length)];
+const cap = s => s ? s.charAt(0).toUpperCase() + s.slice(1) : '';
 
 function SkeletonCard() {
   return (
@@ -24,6 +25,7 @@ export default function DashboardPage() {
   const { user } = useAuth();
   const [myEvents, setMyEvents] = useState([]);
   const [suggestions, setSuggestions] = useState([]);
+  const [suggestionsEventId, setSuggestionsEventId] = useState(null);
   const [activities, setActivities] = useState([]);
   const [recommended, setRecommended] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -49,8 +51,10 @@ export default function DashboardPage() {
         setActivities(acts);
 
         if (eventsRes.data.length > 0) {
+          const firstEventId = eventsRes.data[0]._id;
+          setSuggestionsEventId(firstEventId);
           try {
-            const sugRes = await api.get(`/buddy/suggestions/${eventsRes.data[0]._id}`);
+            const sugRes = await api.get(`/buddy/suggestions/${firstEventId}`);
             setSuggestions(sugRes.data.slice(0, 3));
           } catch {}
         }
@@ -263,7 +267,7 @@ export default function DashboardPage() {
                         <div style={{ flex: 1, minWidth: 0 }}>
                           <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem', marginBottom: '0.35rem', flexWrap: 'wrap' }}>
                             <span style={{ fontSize: '0.95rem', fontWeight: 700, color: 'var(--text)', letterSpacing: '-0.01em' }}>{event.title}</span>
-                            <span style={{ fontSize: '0.72rem', padding: '0.18rem 0.6rem', borderRadius: 99, background: cat.bg, color: cat.color, border: `1px solid ${cat.border}`, fontWeight: 600, flexShrink: 0 }}>{event.category}</span>
+                            <span style={{ fontSize: '0.72rem', padding: '0.18rem 0.6rem', borderRadius: 99, background: cat.bg, color: cat.color, border: `1px solid ${cat.border}`, fontWeight: 600, flexShrink: 0 }}>{cap(event.category)}</span>
                           </div>
                           <div style={{ display: 'flex', gap: '0.75rem', fontSize: '0.78rem', color: 'var(--text-3)', flexWrap: 'wrap', alignItems: 'center' }}>
                             <span>📅 {new Date(event.date).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })}</span>
@@ -332,8 +336,8 @@ export default function DashboardPage() {
                           <span key={i} style={{ fontSize: '0.7rem', padding: '0.15rem 0.5rem', borderRadius: 99, background: `${matchColor}15`, border: `1px solid ${matchColor}30`, color: matchColor, fontWeight: 600 }}>✓ {i}</span>
                         ))}
                       </div>
-                      <Link to="/events">
-                        <button className="send-btn">Find at an Event →</button>
+                      <Link to={suggestionsEventId ? `/events/${suggestionsEventId}` : '/events'}>
+                        <button className="send-btn">View Shared Event →</button>
                       </Link>
                     </div>
                   );
@@ -358,7 +362,7 @@ export default function DashboardPage() {
                         <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem', marginBottom: '0.3rem' }}>
                           <div style={{ width: 8, height: 8, borderRadius: '50%', background: cat.color, flexShrink: 0 }} />
                           <span style={{ fontWeight: 700, fontSize: '0.85rem', color: 'var(--text)', flex: 1, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{event.title}</span>
-                          <span style={{ fontSize: '0.7rem', padding: '0.1rem 0.5rem', borderRadius: 99, background: cat.bg, color: cat.color, border: `1px solid ${cat.border}`, fontWeight: 600, flexShrink: 0 }}>{event.category}</span>
+                          <span style={{ fontSize: '0.7rem', padding: '0.1rem 0.5rem', borderRadius: 99, background: cat.bg, color: cat.color, border: `1px solid ${cat.border}`, fontWeight: 600, flexShrink: 0 }}>{cap(event.category)}</span>
                         </div>
                         <div style={{ fontSize: '0.75rem', color: 'var(--text-3)', paddingLeft: '1.1rem' }}>
                           📅 {new Date(event.date).toLocaleDateString('en-US', { month: 'short', day: 'numeric' })} · 👥 {event.participants?.length || 0} going

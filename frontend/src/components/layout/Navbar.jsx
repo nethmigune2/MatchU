@@ -88,6 +88,7 @@ export default function Navbar() {
               <button
                 className="bell-btn"
                 onClick={toggle}
+                aria-label={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
                 title={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
               >
                 {isDark ? <Sun size={16} strokeWidth={2} /> : <Moon size={16} strokeWidth={2} />}
@@ -95,7 +96,7 @@ export default function Navbar() {
 
               {/* Notification bell */}
               <div style={{ position:'relative' }}>
-                <button className="bell-btn" onClick={() => { setShowNotifs(!showNotifs); if (!showNotifs) markAllRead(); }}>
+                <button className="bell-btn" aria-label={`Notifications${unreadCount > 0 ? `, ${unreadCount} unread` : ''}`} onClick={() => { setShowNotifs(!showNotifs); if (!showNotifs) markAllRead(); }}>
                   <Bell size={16} strokeWidth={2} />
                   {unreadCount > 0 && (
                     <span style={{ position:'absolute', top:-5, right:-5, background:'linear-gradient(135deg,#EC4899,#7C3AED)', color:'#fff', borderRadius:'99px', fontSize:'0.6rem', padding:'1px 5px', fontWeight:800, minWidth:16, textAlign:'center', boxShadow:'0 2px 8px rgba(236,72,153,.5)' }}>{unreadCount}</span>
@@ -139,11 +140,11 @@ export default function Navbar() {
                     <img src={user.profilePhoto} alt={user.name} />
                   </div>
                 ) : (
-                  <button className="avatar-initials">{user.name?.charAt(0).toUpperCase()}</button>
+                  <div className="avatar-initials">{user.name?.charAt(0).toUpperCase()}</div>
                 )}
               </Link>
 
-              <button className="logout-btn" onClick={handleLogout}>
+              <button className="logout-btn" onClick={handleLogout} aria-label="Sign out">
                 <LogOut size={13} strokeWidth={2} />
                 Sign out
               </button>

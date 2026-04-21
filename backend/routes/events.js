@@ -163,11 +163,15 @@ router.post('/:id/join', protect, async (req, res) => {
     if (event.participants.length >= event.maxParticipants) return res.status(400).json({ message: 'This event is full' });
     if (new Date(event.date) < new Date()) return res.status(400).json({ message: 'Cannot join a past event' });
 
+    // Snapshot populated participants before push so the notification loop only
+    // sees fully-populated documents (which have ._id). The pushed raw ObjectId
+    // would cause participant._id to be undefined and crash the loop.
+    const existingParticipants = [...event.participants];
     event.participants.push(req.user._id);
     await event.save();
 
     const io = req.app.get('io');
-    for (const participant of event.participants) {
+    for (const participant of existingParticipants) {
       if (participant._id.toString() !== req.user._id.toString()) {
         const notification = await Notification.create({
           recipient: participant._id,
