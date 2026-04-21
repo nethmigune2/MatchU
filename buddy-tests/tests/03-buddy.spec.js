@@ -20,7 +20,7 @@ test.describe('Buddy Matching and Requests', () => {
   test('TC18 - Buddy Requests page should show correct heading', async ({ page }) => {
     await login(page);
     await page.goto('/buddy-requests');
-    await expect(page.locator('text=Buddy Requests')).toBeVisible({ timeout: 5000 });
+    await expect(page.getByRole('heading', { name: 'Buddy Requests' })).toBeVisible({ timeout: 5000 });
   });
 
   // TC19 - Buddy Requests page shows Received and Sent tabs
@@ -35,9 +35,9 @@ test.describe('Buddy Matching and Requests', () => {
   test('TC20 - Buddy Requests page should show Pending, Accepted and Sent stats', async ({ page }) => {
     await login(page);
     await page.goto('/buddy-requests');
-    await expect(page.locator('text=Pending')).toBeVisible({ timeout: 5000 });
-    await expect(page.locator('text=Accepted')).toBeVisible({ timeout: 5000 });
-    await expect(page.locator('text=Sent')).toBeVisible({ timeout: 5000 });
+    await expect(page.getByText('Pending', { exact: true }).first()).toBeVisible({ timeout: 5000 });
+    await expect(page.getByText('Accepted', { exact: true }).first()).toBeVisible({ timeout: 5000 });
+    await expect(page.getByText('Sent', { exact: true }).first()).toBeVisible({ timeout: 5000 });
   });
 
   // TC21 - Clicking Sent tab switches view
@@ -87,7 +87,7 @@ test.describe('Buddy Matching and Requests', () => {
   test('TC24 - My Buddies page should show correct heading', async ({ page }) => {
     await login(page);
     await page.goto('/my-buddies');
-    await expect(page.locator('text=My Buddies')).toBeVisible({ timeout: 5000 });
+    await expect(page.getByRole('heading', { name: 'My Buddies' })).toBeVisible({ timeout: 5000 });
   });
 
   // TC25 - My Buddies page shows stats bar

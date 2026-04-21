@@ -48,9 +48,9 @@ test.describe('Login and Register', () => {
   // TC05 - Register page shows 3 step wizard
   test('TC05 - Register page should show 3-step wizard (Account, Profile, Interests)', async ({ page }) => {
     await page.goto('/register');
-    await expect(page.locator('text=Account')).toBeVisible();
-    await expect(page.locator('text=Profile')).toBeVisible();
-    await expect(page.locator('text=Interests')).toBeVisible();
+    await expect(page.getByText('Account', { exact: true }).first()).toBeVisible();
+    await expect(page.getByText('Profile', { exact: true }).first()).toBeVisible();
+    await expect(page.getByText('Interests', { exact: true }).first()).toBeVisible();
   });
 
   // TC06 - Register step 1 validates empty name
@@ -65,18 +65,20 @@ test.describe('Login and Register', () => {
   // TC07 - Register step 3 validates interests selection
   test('TC07 - Register should show error when no interests selected', async ({ page }) => {
     await page.goto('/register');
-    // Fill step 1
+    // Fill step 1 (Account)
     await page.locator('input[placeholder="Your full name"]').fill('Test Student');
     await page.locator('input[placeholder="you@gmail.com"]').fill('teststudent999@gmail.com');
     await page.locator('input[placeholder="Minimum 6 characters"]').fill('test1234');
     await page.locator('button.next-btn').click();
     await page.waitForTimeout(500);
-    // Fill step 2 - skip by clicking next
+    // Fill step 2 (Profile) — faculty and year are required before advancing
+    await page.locator('select').first().selectOption('Faculty of Computing');
+    await page.locator('select').nth(1).selectOption('1');
     await page.locator('button.next-btn').click();
     await page.waitForTimeout(500);
-    // On step 3 - try to submit without selecting interests
+    // On step 3 (Interests) - try to submit without selecting any interests
     await page.locator('button.next-btn').click();
-    // Should show interest error
+    // Should show interest validation error
     await expect(page.locator('text=/Please select at least one interest/i')).toBeVisible({ timeout: 3000 });
   });
 
