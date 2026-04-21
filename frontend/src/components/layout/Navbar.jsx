@@ -133,6 +133,16 @@ export default function Navbar() {
                 )}
               </div>
 
+              {/* Admin link — only visible to admins */}
+              {user.isAdmin && (
+                <Link to="/admin" style={{
+                  fontSize: 12, padding: '4px 12px', borderRadius: 20,
+                  background: 'linear-gradient(135deg,rgba(124,58,237,0.25),rgba(236,72,153,0.15))',
+                  border: '1px solid rgba(124,58,237,0.4)',
+                  color: '#A78BFA', textDecoration: 'none', fontWeight: 600,
+                }}>⚡ Admin</Link>
+              )}
+
               {/* Avatar — shows photo or initials */}
               <Link to="/profile">
                 {user.profilePhoto ? (

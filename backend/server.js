@@ -34,6 +34,7 @@ app.use('/api/buddy',         require('./routes/buddy'));
 app.use('/api/notifications', require('./routes/notifications'));
 app.use('/api/chat',          require('./routes/chat'));
 app.use('/api/reviews',       require('./routes/reviews'));
+app.use('/api/admin',         require('./routes/admin'));
 app.use('/api/groupchat',     require('./routes/groupchat'));
 
 app.get('/', (req, res) => res.json({ message: 'MatchU API is running 🚀' }));
