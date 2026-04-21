@@ -46,6 +46,12 @@ const userSchema = new mongoose.Schema(
       max: 5,
     },
 
+    // ── Admin ───────────────────────────────
+    isAdmin: {
+      type: Boolean,
+      default: false,
+    },
+
     // ── Email Verification ──────────────────
     isVerified: {
       type: Boolean,

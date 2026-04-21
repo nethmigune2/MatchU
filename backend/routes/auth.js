@@ -167,6 +167,7 @@ router.post('/login', async (req, res) => {
       email: user.email,
       interests: user.interests,
       profilePhoto: user.profilePhoto,
+      isAdmin: user.isAdmin,
       token: generateToken(user._id),
     });
   } catch (error) {

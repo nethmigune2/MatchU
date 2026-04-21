@@ -20,6 +20,7 @@ import ChatPage from './pages/ChatPage';
 import GroupChatPage from './pages/GroupChatPage';
 import ProfilePage from './pages/ProfilePage';
 import UserProfilePage from './pages/UserProfilePage';
+import AdminPage from './pages/AdminPage';
 
 const PrivateRoute = ({ children }) => {
   const { user } = useAuth();
@@ -64,6 +65,7 @@ function AppLayout() {
           <Route path="/group-chat/:eventId" element={<PrivateRoute><GroupChatPage /></PrivateRoute>} />
           <Route path="/profile" element={<PrivateRoute><ProfilePage /></PrivateRoute>} />
           <Route path="/users/:id" element={<PrivateRoute><UserProfilePage /></PrivateRoute>} />
+          <Route path="/admin" element={<PrivateRoute><AdminPage /></PrivateRoute>} />
           <Route path="*" element={<Navigate to="/dashboard" />} />
         </Routes>
       </ToastProvider>
@@ -82,6 +84,9 @@ export default function App() {
     </ThemeProvider>
   );
 }
+
+
+
 
 
 
