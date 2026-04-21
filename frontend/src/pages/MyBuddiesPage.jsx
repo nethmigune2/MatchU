@@ -3,21 +3,45 @@ import { Link, useNavigate } from 'react-router-dom';
 import api from '../utils/api';
 import { useAuth } from '../context/AuthContext';
 import { useSocket } from '../context/SocketContext';
+import { useToast } from '../context/ToastContext';
+import { useConfirmModal } from '../components/layout/ConfirmModal';
 
 export default function MyBuddiesPage() {
   const { user } = useAuth();
   const { isOnline } = useSocket();
   const navigate = useNavigate();
+  const toast = useToast();
+  const { confirm, ConfirmModal } = useConfirmModal();
   const [buddies, setBuddies] = useState([]);
   const [loading, setLoading] = useState(true);
   const [search, setSearch] = useState('');
   const [categoryFilter, setCategoryFilter] = useState('');
 
-  useEffect(() => {
+  const fetchBuddies = () => {
     api.get('/buddy/buddies')
       .then(({ data }) => setBuddies(data))
       .finally(() => setLoading(false));
-  }, []);
+  };
+
+  useEffect(() => { fetchBuddies(); }, []);
+
+  const removeBuddy = async (requestId, buddyName) => {
+    const confirmed = await confirm({
+      title: `Remove ${buddyName}?`,
+      message: `${buddyName} will be removed from your buddies. Your chat history will be lost.`,
+      confirmLabel: 'Remove Buddy',
+      cancelLabel: 'Keep',
+      danger: true,
+    });
+    if (!confirmed) return;
+    try {
+      await api.delete(`/buddy/buddies/${requestId}`);
+      toast.info(`${buddyName} removed from your buddies`);
+      fetchBuddies();
+    } catch (err) {
+      toast.error(err.response?.data?.message || 'Failed to remove buddy');
+    }
+  };
 
   const getMatchPct = (buddy) => {
     const myInterests = user?.interests || [];
@@ -59,6 +83,7 @@ export default function MyBuddiesPage() {
 
   return (
     <div className="page fade-up">
+      <ConfirmModal />
       <style>{`
         @keyframes fadeUp{from{opacity:0;transform:translateY(12px);}to{opacity:1;transform:translateY(0);}}
         @keyframes pulse{0%,100%{opacity:1;}50%{opacity:0.5;}}
@@ -68,6 +93,8 @@ export default function MyBuddiesPage() {
         .chat-btn:hover{transform:translateY(-1px);box-shadow:0 6px 20px rgba(124,58,237,0.45);}
         .event-btn{display:flex;align-items:center;justify-content:center;gap:0.4rem;padding:0.7rem;border-radius:10px;border:1px solid rgba(255,255,255,0.1);background:var(--bg-glass);color:var(--text-2);font-size:0.88rem;font-weight:600;cursor:pointer;transition:all 0.2s;font-family:inherit;text-decoration:none;}
         .event-btn:hover{background:var(--border);color:var(--text);}
+        .remove-btn{display:flex;align-items:center;justify-content:center;padding:0.7rem 0.85rem;border-radius:10px;border:1px solid rgba(239,68,68,0.2);background:rgba(239,68,68,0.06);color:#FCA5A5;font-size:0.82rem;font-weight:600;cursor:pointer;transition:all 0.2s;font-family:inherit;}
+        .remove-btn:hover{background:rgba(239,68,68,0.15);border-color:rgba(239,68,68,0.35);}
       `}</style>
 
       {/* Header */}
@@ -237,11 +264,17 @@ export default function MyBuddiesPage() {
                     <button className="chat-btn" onClick={() => navigate(`/chat/${requestId}`)}>
                       💬 Chat
                     </button>
+                    <Link to={`/users/${buddy?._id}`} className="event-btn">
+                      👤 Profile
+                    </Link>
                     {event && (
                       <Link to={`/events/${event._id}`} className="event-btn">
                         📅 Event
                       </Link>
                     )}
+                    <button className="remove-btn" onClick={() => removeBuddy(requestId, buddy?.name)} title="Remove buddy">
+                      ✕
+                    </button>
                   </div>
                 </div>
               </div>

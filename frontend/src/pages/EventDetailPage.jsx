@@ -24,6 +24,8 @@ export default function EventDetailPage() {
   const [reviewForm, setReviewForm] = useState({ rating: 0, comment: '' });
   const [showReviewForm, setShowReviewForm] = useState(false);
   const [reviewLoading, setReviewLoading] = useState(false);
+  const [suggestionSort, setSuggestionSort] = useState('match'); // 'match' | 'interests' | 'name'
+  const [suggestionFilter, setSuggestionFilter] = useState(''); // faculty filter
 
   const fetchReviews = async () => {
     try {
@@ -421,13 +423,57 @@ export default function EventDetailPage() {
             <div style={{ background: 'rgba(124,58,237,0.06)', border: '1px solid rgba(124,58,237,0.2)', borderRadius: 20, padding: '1.5rem', position: 'relative', overflow: 'hidden' }}>
               <div style={{ position: 'absolute', top: 0, left: 0, right: 0, height: 1, background: 'linear-gradient(90deg,transparent,rgba(124,58,237,0.5),transparent)' }} />
 
-              <div style={{ marginBottom: '1.25rem' }}>
+              <div style={{ marginBottom: '1rem' }}>
                 <h2 style={{ fontSize: '1rem', fontWeight: 700, marginBottom: '0.25rem' }}>✨ Suggested Buddies</h2>
-                <p style={{ fontSize: '0.8rem', color: 'var(--text-3)' }}>Ranked by shared interests</p>
+                <p style={{ fontSize: '0.8rem', color: 'var(--text-3)' }}>{suggestions.length} potential matches in this event</p>
               </div>
 
+              {/* Sort & Filter controls */}
+              <div style={{ display: 'flex', gap: '0.5rem', marginBottom: '1rem', flexWrap: 'wrap' }}>
+                <select
+                  value={suggestionSort}
+                  onChange={e => setSuggestionSort(e.target.value)}
+                  style={{ flex: 1, minWidth: 100, padding: '0.4rem 0.65rem', borderRadius: 8, border: '1px solid var(--border)', background: 'var(--bg-glass)', color: 'var(--text)', fontSize: '0.78rem', outline: 'none', fontFamily: 'inherit', cursor: 'pointer' }}
+                >
+                  <option value="match">Sort: Best Match</option>
+                  <option value="interests">Sort: Shared Interests</option>
+                  <option value="name">Sort: Name A–Z</option>
+                </select>
+                <select
+                  value={suggestionFilter}
+                  onChange={e => setSuggestionFilter(e.target.value)}
+                  style={{ flex: 1, minWidth: 100, padding: '0.4rem 0.65rem', borderRadius: 8, border: '1px solid var(--border)', background: 'var(--bg-glass)', color: 'var(--text)', fontSize: '0.78rem', outline: 'none', fontFamily: 'inherit', cursor: 'pointer' }}
+                >
+                  <option value="">All Faculties</option>
+                  {[...new Set(suggestions.map(s => s.user?.faculty).filter(Boolean))].map(f => (
+                    <option key={f} value={f}>{f.replace('Faculty of ', '')}</option>
+                  ))}
+                </select>
+              </div>
+
+              {(() => {
+                let filtered = suggestions;
+                if (suggestionFilter) filtered = filtered.filter(s => s.user?.faculty === suggestionFilter);
+                const sorted = [...filtered].sort((a, b) => {
+                  if (suggestionSort === 'interests') return b.sharedInterests.length - a.sharedInterests.length;
+                  if (suggestionSort === 'name') return a.user.name.localeCompare(b.user.name);
+                  return b.matchScore - a.matchScore;
+                });
+                return sorted.length === 0 ? (
+                  <p style={{ color: 'var(--text-3)', fontSize: '0.85rem', textAlign: 'center', padding: '1rem 0' }}>No matches for this filter.</p>
+                ) : null;
+              })()}
+
               <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
-                {suggestions.slice(0, 5).map(({ user: suggestion, sharedInterests, matchScore }) => {
+                {(() => {
+                  let filtered = suggestions;
+                  if (suggestionFilter) filtered = filtered.filter(s => s.user?.faculty === suggestionFilter);
+                  const sorted = [...filtered].sort((a, b) => {
+                    if (suggestionSort === 'interests') return b.sharedInterests.length - a.sharedInterests.length;
+                    if (suggestionSort === 'name') return a.user.name.localeCompare(b.user.name);
+                    return b.matchScore - a.matchScore;
+                  });
+                  return sorted.slice(0, 5).map(({ user: suggestion, sharedInterests, matchScore }) => {
                   const status = getRequestStatus(suggestion._id);
                   const matchPct = getMatchPercent(suggestion.interests);
                   const maxInterests = Math.max(user?.interests?.length || 1, suggestion.interests?.length || 1);
@@ -470,19 +516,23 @@ export default function EventDetailPage() {
                         ))}
                       </div>
 
-                      {status === 'pending' && <div style={{ fontSize: '0.82rem', color: '#F59E0B', fontWeight: 600 }}>⏳ Request sent</div>}
-                      {status === 'accepted' && <div style={{ fontSize: '0.82rem', color: '#10B981', fontWeight: 600 }}>✓ You're buddies!</div>}
-                      {!status && (
-                        <button onClick={() => openBuddyModal(suggestion._id, suggestion.name)}
-                          className="btn btn-primary btn-sm"
-                          style={{ width: '100%', justifyContent: 'center' }}
-                          disabled={actionLoading === suggestion._id}>
-                          {actionLoading === suggestion._id ? 'Sending...' : 'Send Buddy Request'}
-                        </button>
-                      )}
+                      {status === 'pending' && <div style={{ fontSize: '0.82rem', color: '#F59E0B', fontWeight: 600, marginBottom: '0.5rem' }}>⏳ Request sent</div>}
+                      {status === 'accepted' && <div style={{ fontSize: '0.82rem', color: '#10B981', fontWeight: 600, marginBottom: '0.5rem' }}>✓ You're buddies!</div>}
+                      <div style={{ display: 'flex', gap: '0.5rem' }}>
+                        {!status && (
+                          <button onClick={() => openBuddyModal(suggestion._id, suggestion.name)}
+                            className="btn btn-primary btn-sm"
+                            style={{ flex: 1, justifyContent: 'center' }}
+                            disabled={actionLoading === suggestion._id}>
+                            {actionLoading === suggestion._id ? 'Sending...' : 'Add Buddy'}
+                          </button>
+                        )}
+                        <Link to={`/users/${suggestion._id}`} className="btn btn-ghost btn-sm" style={{ flexShrink: 0 }}>👤</Link>
+                      </div>
                     </div>
                   );
-                })}
+                  });
+                })()}
               </div>
             </div>
           ) : !isJoined && !isPast ? (

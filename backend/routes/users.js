@@ -80,6 +80,18 @@ router.patch('/me/photo', protect, async (req, res) => {
   }
 });
 
+// GET /api/users/:id/events — get public events a user has joined
+router.get('/:id/events', protect, async (req, res) => {
+  try {
+    const events = await Event.find({ participants: req.params.id })
+      .sort({ date: 1 })
+      .populate('createdBy', 'name');
+    res.json(events);
+  } catch (error) {
+    res.status(500).json({ message: error.message });
+  }
+});
+
 // GET /api/users/:id — get any user by ID
 router.get('/:id', protect, async (req, res) => {
   try {

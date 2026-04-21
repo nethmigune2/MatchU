@@ -260,6 +260,29 @@ router.get('/buddies', protect, async (req, res) => {
   }
 });
 
+// DELETE /api/buddy/buddies/:requestId — remove (unfriend) a buddy
+router.delete('/buddies/:requestId', protect, async (req, res) => {
+  try {
+    const buddyRequest = await BuddyRequest.findById(req.params.requestId);
+    if (!buddyRequest) return res.status(404).json({ message: 'Buddy connection not found' });
+
+    const userId = req.user._id.toString();
+    const isSender = buddyRequest.sender.toString() === userId;
+    const isReceiver = buddyRequest.receiver.toString() === userId;
+
+    if (!isSender && !isReceiver)
+      return res.status(403).json({ message: 'You are not part of this buddy connection' });
+
+    if (buddyRequest.status !== 'accepted')
+      return res.status(400).json({ message: 'Can only remove accepted buddies' });
+
+    await BuddyRequest.findByIdAndDelete(req.params.requestId);
+    res.json({ message: 'Buddy removed successfully' });
+  } catch (error) {
+    res.status(500).json({ message: error.message });
+  }
+});
+
 // GET /api/buddy/buddies/:eventId — get accepted buddies for specific event
 router.get('/buddies/:eventId', protect, async (req, res) => {
   try {
