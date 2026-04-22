@@ -1,6 +1,9 @@
 import axios from 'axios';
 
-const api = axios.create({ baseURL: '/api' });
+const api = axios.create({
+  baseURL: '/api',
+  timeout: 30000, // 30 second timeout
+});
 
 // Attach token to every request automatically
 api.interceptors.request.use((config) => {

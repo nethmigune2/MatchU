@@ -57,16 +57,21 @@ router.patch('/me/photo', protect, async (req, res) => {
   try {
     const { photoBase64 } = req.body;
 
-    if (!photoBase64)
+    if (!photoBase64) {
       return res.status(400).json({ message: 'No photo provided' });
+    }
 
     // Validate it's a valid base64 image
-    if (!photoBase64.startsWith('data:image/'))
+    if (!photoBase64.startsWith('data:image/')) {
       return res.status(400).json({ message: 'Invalid image format' });
+    }
 
     // Check size — base64 of 2MB image is about 2.7MB string
-    if (photoBase64.length > 3 * 1024 * 1024)
+    if (photoBase64.length > 3 * 1024 * 1024) {
       return res.status(400).json({ message: 'Image too large. Please use an image under 2MB.' });
+    }
+
+    console.log(`Uploading photo for user ${req.user._id}, size: ${photoBase64.length} bytes`);
 
     const updated = await User.findByIdAndUpdate(
       req.user._id,
@@ -74,9 +79,15 @@ router.patch('/me/photo', protect, async (req, res) => {
       { new: true }
     ).select('-password');
 
+    if (!updated) {
+      return res.status(404).json({ message: 'User not found' });
+    }
+
+    console.log(`Photo uploaded successfully for user ${req.user._id}`);
     res.json({ profilePhoto: updated.profilePhoto, message: 'Profile photo updated!' });
   } catch (error) {
-    res.status(500).json({ message: error.message });
+    console.error('Photo upload error:', error);
+    res.status(500).json({ message: 'Failed to upload photo. Please try again.' });
   }
 });
 

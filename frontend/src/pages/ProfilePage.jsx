@@ -52,15 +52,20 @@ export default function ProfilePage() {
   const uploadPhoto = async (base64) => {
     setPhotoUploading(true);
     try {
-      await api.patch('/users/me/photo', { photoBase64: base64 });
+      const response = await api.patch('/users/me/photo', { photoBase64: base64 });
       const stored = JSON.parse(localStorage.getItem('matchu_user') || '{}');
       stored.profilePhoto = base64;
       localStorage.setItem('matchu_user', JSON.stringify(stored));
       toast.success('Profile photo updated! 🎉');
     } catch (err) {
-      toast.error(err.response?.data?.message || 'Failed to upload photo');
+      console.error('Photo upload failed:', err);
+      const errorMessage = err.response?.data?.message ||
+                          (err.code === 'ECONNABORTED' ? 'Upload timed out. Please try again.' : 'Failed to upload photo');
+      toast.error(errorMessage);
       setPreviewPhoto(user?.profilePhoto || null);
-    } finally { setPhotoUploading(false); }
+    } finally {
+      setPhotoUploading(false);
+    }
   };
 
   const removePhoto = async () => {
