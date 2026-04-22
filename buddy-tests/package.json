@@ -1,0 +1,20 @@
+{
+  "name": "buddy-tests",
+  "version": "1.0.0",
+  "description": "Playwright automated tests - MatchU Buddy Matching Module - Nethmi",
+  "scripts": {
+    "test": "npx playwright test",
+    "test:headed": "npx playwright test --headed",
+    "test:report": "npx playwright show-report",
+    "test:auth": "npx playwright test tests/01-auth.spec.js --headed",
+    "test:events": "npx playwright test tests/02-events.spec.js --headed",
+    "test:buddy": "npx playwright test tests/03-buddy.spec.js --headed",
+    "test:chat": "npx playwright test tests/04-chat.spec.js --headed",
+    "test:profile": "npx playwright test tests/05-profile.spec.js --headed",
+    "test:lifecycle": "npx playwright test tests/06-buddy-lifecycle.spec.js --headed"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.42.0",
+    "dotenv": "^17.4.2"
+  }
+}
